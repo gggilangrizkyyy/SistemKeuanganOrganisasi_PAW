@@ -1,0 +1,71 @@
+# ---------------------------------------------------------------------------
+# Environment & secret
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!src/.env.example
+*.pem
+*.key
+!src/resources/**/*.key
+
+# ---------------------------------------------------------------------------
+# Dependency
+# ---------------------------------------------------------------------------
+/vendor/
+/src/vendor/
+/node_modules/
+/src/node_modules/
+composer.phar
+
+# ---------------------------------------------------------------------------
+# Laravel runtime (aplikasi berada di src/)
+# ---------------------------------------------------------------------------
+/src/storage/*.key
+/src/storage/logs/*
+!/src/storage/logs/.gitignore
+/src/storage/framework/cache/data/*
+!/src/storage/framework/cache/data/.gitignore
+/src/storage/framework/sessions/*
+!/src/storage/framework/sessions/.gitignore
+/src/storage/framework/testing/*
+!/src/storage/framework/testing/.gitignore
+/src/storage/framework/views/*
+!/src/storage/framework/views/.gitignore
+/src/bootstrap/cache/*
+!/src/bootstrap/cache/.gitignore
+
+# Bukti transaksi (disk privat) — jangan pernah masuk repository
+/src/storage/app/private/attachments/*
+!/src/storage/app/private/attachments/.gitkeep
+
+# Hasil build front-end
+/src/public/build/
+/src/public/hot
+/src/public/storage
+
+# ---------------------------------------------------------------------------
+# Database artefak lokal
+# ---------------------------------------------------------------------------
+/database/*.dump
+/database/*.sql.gz
+
+# ---------------------------------------------------------------------------
+# Docker
+# ---------------------------------------------------------------------------
+/docker/data/
+*.pid
+
+# ---------------------------------------------------------------------------
+# Log & OS/IDE
+# ---------------------------------------------------------------------------
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*~

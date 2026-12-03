@@ -5,6 +5,8 @@ Folder ini disediakan untuk aplikasi Laravel sesuai struktur minimum tugas (PRD 
 **Status:** kosong pada F0. Diisi pada **F1** dengan:
 
 ```bash
+# Composer create-project membutuhkan folder tujuan yang kosong
+rm src/README.md            # PowerShell: Remove-Item src/README.md
 composer create-project laravel/laravel src
 cd src && composer require laravel/breeze --dev
 php artisan breeze:install blade

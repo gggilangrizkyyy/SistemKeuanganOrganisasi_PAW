@@ -1,0 +1,15 @@
+# Konfigurasi Caddy untuk pengembangan lokal.
+# Produksi (F15): ganti ":80" dengan domain dan aktifkan HTTPS otomatis.
+{
+    auto_https off
+}
+
+:80 {
+    root * /var/www/html/public
+
+    encode gzip
+
+    php_fastcgi app:9000
+
+    file_server
+}

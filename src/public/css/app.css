@@ -1,0 +1,454 @@
+/* ==========================================================================
+   Kas HIMATIF — design tokens & komponen dasar
+   Sumber: design.md (warm, approachable finance)
+   ========================================================================== */
+
+:root,
+[data-bs-theme="light"] {
+    --bs-primary: #d96b27;
+    --bs-primary-rgb: 217, 107, 39;
+    --bs-secondary: #6e655f;
+    --bs-secondary-rgb: 110, 101, 95;
+    --bs-success: #2e7d5b;
+    --bs-success-rgb: 46, 125, 91;
+    --bs-danger: #c84b4b;
+    --bs-danger-rgb: 200, 75, 75;
+    --bs-warning: #d48817;
+    --bs-warning-rgb: 212, 136, 23;
+    --bs-info: #3b7a8c;
+    --bs-info-rgb: 59, 122, 140;
+    --bs-body-bg: #faf8f5;
+    --bs-body-color: #2b2623;
+    --bs-secondary-color: #6b625b;
+    --bs-border-color: #e6e0d8;
+    --bs-tertiary-bg: #f3efea;
+    --app-surface-card: #ffffff;
+    --app-surface-subtle: #f3efea;
+    --app-shadow-sm: 0 2px 8px rgba(43, 38, 35, 0.05);
+    --app-radius-card: 0.75rem;
+    --app-radius-control: 0.5rem;
+    --app-focus-ring: rgba(var(--bs-primary-rgb), 0.25);
+}
+
+[data-bs-theme="dark"] {
+    --bs-primary: #f08a4b;
+    --bs-primary-rgb: 240, 138, 75;
+    --bs-secondary: #9e958e;
+    --bs-secondary-rgb: 158, 149, 142;
+    --bs-success: #4caf82;
+    --bs-success-rgb: 76, 175, 130;
+    --bs-danger: #e56b6b;
+    --bs-danger-rgb: 229, 107, 107;
+    --bs-warning: #f2b043;
+    --bs-warning-rgb: 242, 176, 67;
+    --bs-info: #5fa8bd;
+    --bs-info-rgb: 95, 168, 189;
+    --bs-body-bg: #1a1817;
+    --bs-body-color: #f2efe9;
+    --bs-secondary-color: #a89f96;
+    --bs-border-color: #3a3531;
+    --bs-tertiary-bg: #2e2a27;
+    --app-surface-card: #24211f;
+    --app-surface-subtle: #2e2a27;
+    --app-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   Dasar
+   -------------------------------------------------------------------------- */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+a {
+    color: var(--bs-primary);
+}
+
+a:hover {
+    color: #b85214;
+}
+
+[data-bs-theme="dark"] a:hover {
+    color: #ffb37e;
+}
+
+:focus-visible {
+    outline: 3px solid var(--app-focus-ring);
+    outline-offset: 2px;
+}
+
+.font-monospace,
+.audit-id {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Utilitas keuangan (design.md §3.4)
+   -------------------------------------------------------------------------- */
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+.amount-income {
+    color: var(--bs-success);
+    font-weight: 600;
+}
+
+.amount-expense {
+    color: var(--bs-danger);
+    font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar & monogram
+   -------------------------------------------------------------------------- */
+.app-navbar {
+    background-color: var(--app-surface-card);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.app-navbar .navbar-brand {
+    font-weight: 700;
+    color: var(--bs-body-color);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.app-navbar .nav-link {
+    color: var(--bs-secondary-color);
+    font-weight: 500;
+    border-radius: var(--app-radius-control);
+    padding: 0.5rem 0.75rem;
+}
+
+.app-navbar .nav-link:hover {
+    color: var(--bs-body-color);
+    background-color: var(--app-surface-subtle);
+}
+
+.app-navbar .nav-link.active {
+    color: var(--bs-primary);
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+    font-weight: 600;
+}
+
+.navbar-toggler {
+    border-color: var(--bs-border-color);
+}
+
+[data-bs-theme="dark"] .navbar-toggler-icon {
+    filter: invert(1) grayscale(1);
+}
+
+.app-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--monogram-size, 36px);
+    height: var(--monogram-size, 36px);
+    border-radius: calc(var(--monogram-size, 36px) * 0.28);
+    background: linear-gradient(135deg, var(--bs-primary), #b85214);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: calc(var(--monogram-size, 36px) * 0.5);
+    letter-spacing: -0.03em;
+    flex: 0 0 auto;
+    user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Kartu, header halaman, KPI
+   -------------------------------------------------------------------------- */
+.card {
+    background-color: var(--app-surface-card);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--app-radius-card);
+    box-shadow: var(--app-shadow-sm);
+}
+
+.card-header {
+    background-color: var(--app-surface-subtle);
+    border-bottom: 1px solid var(--bs-border-color);
+    font-weight: 600;
+}
+
+.page-header {
+    padding: 1.25rem 0 0.5rem;
+}
+
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+    color: var(--bs-secondary-color);
+    font-size: 0.875rem;
+    margin-bottom: 0;
+}
+
+.kpi-card {
+    border-left: 4px solid var(--bs-border-color);
+    height: 100%;
+}
+
+.kpi-card--primary { border-left-color: var(--bs-primary); }
+.kpi-card--success { border-left-color: var(--bs-success); }
+.kpi-card--danger { border-left-color: var(--bs-danger); }
+.kpi-card--warning { border-left-color: var(--bs-warning); }
+
+.kpi-card__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--bs-secondary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.35rem;
+}
+
+.kpi-card__value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0;
+}
+
+.kpi-card__hint {
+    font-size: 0.75rem;
+    color: var(--bs-secondary-color);
+    margin-top: 0.35rem;
+    margin-bottom: 0;
+}
+
+.kpi-card--negative {
+    background-color: rgba(var(--bs-danger-rgb), 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   Tabel
+   -------------------------------------------------------------------------- */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--bs-body-color);
+    --bs-table-border-color: var(--bs-border-color);
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: var(--app-surface-subtle);
+    color: var(--bs-secondary-color);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--bs-border-color);
+    white-space: nowrap;
+}
+
+.table tbody td {
+    font-size: 0.9375rem;
+    vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   Form
+   -------------------------------------------------------------------------- */
+.form-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: var(--app-radius-control);
+    border-color: var(--bs-border-color);
+    background-color: var(--app-surface-card);
+    color: var(--bs-body-color);
+    min-height: 42px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem var(--app-focus-ring);
+    background-color: var(--app-surface-card);
+    color: var(--bs-body-color);
+}
+
+.form-control::placeholder {
+    color: var(--bs-secondary-color);
+    opacity: 0.8;
+}
+
+.form-text {
+    font-size: 0.75rem;
+}
+
+.input-group-text {
+    background-color: var(--app-surface-subtle);
+    border-color: var(--bs-border-color);
+    color: var(--bs-secondary-color);
+    border-radius: var(--app-radius-control) 0 0 var(--app-radius-control);
+}
+
+/* --------------------------------------------------------------------------
+   Tombol
+   -------------------------------------------------------------------------- */
+.btn {
+    border-radius: var(--app-radius-control);
+    font-weight: 600;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--bs-primary);
+    --bs-btn-border-color: var(--bs-primary);
+    --bs-btn-hover-bg: #b85214;
+    --bs-btn-hover-border-color: #b85214;
+    --bs-btn-active-bg: #a3480f;
+    --bs-btn-active-border-color: #a3480f;
+    --bs-btn-disabled-bg: var(--bs-primary);
+    --bs-btn-disabled-border-color: var(--bs-primary);
+}
+
+[data-bs-theme="dark"] .btn-primary {
+    --bs-btn-color: #1a1817;
+    --bs-btn-hover-color: #1a1817;
+    --bs-btn-active-color: #1a1817;
+    --bs-btn-disabled-color: #1a1817;
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--bs-secondary-color);
+    --bs-btn-border-color: var(--bs-border-color);
+    --bs-btn-hover-bg: var(--app-surface-subtle);
+    --bs-btn-hover-border-color: var(--bs-border-color);
+    --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-active-bg: var(--app-surface-subtle);
+    --bs-btn-active-border-color: var(--bs-border-color);
+    --bs-btn-active-color: var(--bs-body-color);
+}
+
+/* --------------------------------------------------------------------------
+   Badge status transaksi (design.md §4.3)
+   -------------------------------------------------------------------------- */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.badge-status--draft {
+    background-color: var(--app-surface-subtle);
+    color: var(--bs-secondary-color);
+}
+
+.badge-status--pending {
+    background-color: rgba(var(--bs-warning-rgb), 0.15);
+    color: var(--bs-warning);
+}
+
+.badge-status--verified {
+    background-color: rgba(var(--bs-success-rgb), 0.15);
+    color: var(--bs-success);
+}
+
+.badge-status--rejected {
+    background-color: rgba(var(--bs-danger-rgb), 0.15);
+    color: var(--bs-danger);
+}
+
+/* --------------------------------------------------------------------------
+   Halaman login
+   -------------------------------------------------------------------------- */
+.auth-shell {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 26rem;
+}
+
+.auth-theme {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+}
+
+/* --------------------------------------------------------------------------
+   Empty state & dropzone
+   -------------------------------------------------------------------------- */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--bs-secondary-color);
+}
+
+.empty-state i {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.75rem;
+    opacity: 0.7;
+}
+
+.dropzone {
+    border: 2px dashed var(--bs-border-color);
+    border-radius: var(--app-radius-card);
+    background-color: var(--app-surface-subtle);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--bs-secondary-color);
+}
+
+/* --------------------------------------------------------------------------
+   Responsif (FR-10)
+   -------------------------------------------------------------------------- */
+@media (max-width: 575.98px) {
+    .page-title {
+        font-size: 1.35rem;
+    }
+
+    .kpi-card__value {
+        font-size: 1.625rem;
+    }
+
+    .btn,
+    .nav-link,
+    .form-control,
+    .form-select {
+        min-height: 44px;
+    }
+
+    .btn-sm {
+        min-height: 40px;
+    }
+}

@@ -2,8 +2,8 @@
 
 Aplikasi web pencatatan keuangan organisasi mahasiswa (studi kasus **HIMATIF**, seluruh data fiktif). Mencatat pemasukan dan pengeluaran, melampirkan bukti, memverifikasi transaksi, menghitung saldo otomatis, serta menyajikan grafik dan laporan.
 
-> **Status:** F0 (fondasi proyek) selesai. Aplikasi Laravel belum di-scaffold — dikerjakan pada F1.
-> Papan progres lengkap ada di [`checkpoint.md`](checkpoint.md).
+> **Status:** F0–F1 selesai. Laravel 12 + Breeze + layout Bootstrap 5 sudah berjalan di Docker.
+> Data, fitur, dan pengujian dimulai pada F2. Papan progres lengkap ada di [`checkpoint.md`](checkpoint.md).
 
 ## Prinsip utama
 
@@ -52,24 +52,39 @@ Aplikasi web pencatatan keuangan organisasi mahasiswa (studi kasus **HIMATIF**, 
 
 ## Menjalankan secara lokal
 
-> Bagian ini dilengkapi pada F1 setelah `src/` dan `compose.yaml` tersedia.
-
-Rencana perintah:
+Prasyarat: **Docker Desktop** aktif.
 
 ```bash
-cp .env.example .env      # isi APP_KEY, DB_PASSWORD, password akun seed
+cp .env.example .env
+
+# Buat APP_KEY (salin hasilnya ke APP_KEY=... di .env):
+docker run --rm -v "$PWD/src:/app" -w /app composer:2 php artisan key:generate --show
+
+# Isi juga DB_PASSWORD di .env, lalu:
 docker compose up -d --build
-docker compose exec app php artisan migrate --seed
 ```
 
-Aplikasi: `http://localhost` · Login: lihat tabel akun demo.
+Aplikasi: `http://localhost` · halaman login: `http://localhost/login`.
+Migrasi berjalan otomatis saat container `app` start (`RUN_MIGRATIONS=true`).
+
+Akun demo dibuat oleh seeder pada **F2** (lihat `SEED_BENDAHARA_*` dan `SEED_KETUA_*` di `.env.example`).
+
+### Perintah harian
+
+```bash
+docker compose ps
+docker compose logs -f app
+docker compose exec app php artisan migrate
+docker compose exec app php artisan test
+docker compose exec app ./vendor/bin/pint
+```
 
 ## Akun demo (data fiktif)
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Bendahara | `bendahara@himatif.test` | dari `SEED_BENDAHARA_PASSWORD` di `.env` |
-| Ketua/Pengawas | `ketua@himatif.test` | dari `SEED_KETUA_PASSWORD` di `.env` |
+| Bendahara | `bendahara@himatif.test` | dari `SEED_BENDAHARA_PASSWORD` di `.env` (seeder F2) |
+| Ketua/Pengawas | `ketua@himatif.test` | dari `SEED_KETUA_PASSWORD` di `.env` (seeder F2) |
 
 Akun dibuat lewat seeder; tidak ada registrasi publik (BR-13).
 

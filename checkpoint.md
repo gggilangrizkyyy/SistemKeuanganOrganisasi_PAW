@@ -72,35 +72,42 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 **Tujuan:** kerangka aplikasi berjalan lokal (Docker) dengan login Breeze dan tampilan Bootstrap 5 sesuai `design.md`.
 
 ### 1.1 Laravel & dependensi
-- [ ] `composer create-project laravel/laravel src` (Laravel 11/12, PHP 8.3+).
-- [ ] Install `laravel/breeze` (Blade stack), lalu **nonaktifkan route registrasi publik** (BR-13, A-01).
-- [ ] Install `laravel/pint`, pastikan `phpunit` dan `fakerphp/faker` siap.
-- [ ] Commit `composer.lock`; pastikan `pdo_pgsql` tersedia di image (bukan Composer).
-- [ ] Set zona waktu `Asia/Jakarta` di `config/app.php` dan PostgreSQL (NFR-10).
+- [x] `composer create-project "laravel/laravel:^12.0" src` — Laravel 12.x, PHP 8.4 di image Docker.
+- [x] Install `laravel/breeze` (Blade stack); **registrasi publik dinonaktifkan** (BR-13, A-01). Route tersisa hanya login + logout; register/reset password/profil dihapus.
+- [x] `laravel/pint`, `phpunit`, dan `fakerphp/faker` siap.
+- [x] `composer.lock` ter-commit; `pdo_pgsql` dipasang sebagai ekstensi PHP di Dockerfile (bukan Composer).
+- [x] Zona waktu `Asia/Jakarta` (`APP_TIMEZONE` + `config/app.php`) dan locale `id` (NFR-10).
 
 ### 1.2 Konfigurasi database
-- [ ] `.env.example`: `DB_CONNECTION=pgsql`, `DB_HOST=db`, `DB_PORT=5432`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
-- [ ] Hapus/abaikan konfigurasi MySQL bawaan; pastikan `php artisan migrate` jalan ke PostgreSQL.
+- [x] `.env.example` (root & `src/`): `DB_CONNECTION=pgsql`, `DB_HOST=db`, `DB_PORT=5432`, kredensial dari env.
+- [x] Migrasi bawaan Laravel berhasil ke PostgreSQL 16 (`users`, `cache`, `jobs`).
 
 ### 1.3 Design token & aset (design.md §2–3)
-- [ ] Buat `resources/css/app.css` (atau `public/css/app.css`) berisi CSS variables `:root`/`[data-bs-theme="light"]` dan `[data-bs-theme="dark"]` persis design.md §2.3.
-- [ ] Tambah utilitas `.tabular-nums`, `.amount-income`, `.amount-expense`, `--app-surface-card`, `--app-surface-subtle`, `--app-shadow-sm`.
-- [ ] Muat font Plus Jakarta Sans + JetBrains Mono via Google Fonts dengan `preconnect` dan fallback sistem.
-- [ ] Pin versi Bootstrap 5.3+, Bootstrap Icons, dan Chart.js 4.x (CDN berversi atau salinan `public/vendor` — A-05).
-- [ ] Buat partial monogram "H" (36×36 navbar, 52×52 login) dengan gradien `--bs-primary` → `#b85214`.
-- [ ] Buat `public/js/app-theme.js`: baca `localStorage.theme`, dukung `light|dark|auto`, listener `matchMedia`, dispatch event `themeChanged`.
-- [ ] Pasang skrip anti-FOUC **inline di `<head>`** sebelum CSS dimuat.
-- [ ] Pastikan tidak ada sisa kelas Tailwind Breeze di layout (mitigasi R-07).
+- [x] `public/css/app.css` berisi token `:root`/`[data-bs-theme="light"]` dan `[data-bs-theme="dark"]` sesuai design.md §2.3.
+- [x] Utilitas `.tabular-nums`, `.amount-income`, `.amount-expense`, `--app-surface-card`, `--app-surface-subtle`, `--app-shadow-sm`.
+- [x] Font Plus Jakarta Sans + JetBrains Mono via Google Fonts (`preconnect` + fallback sistem).
+- [x] Bootstrap 5.3.3, Bootstrap Icons 1.11.3, Chart.js 4.4.1 — CDN versi dipin (A-05).
+- [x] Komponen `<x-monogram>` (36 px navbar, 52 px login) dengan gradien `--bs-primary` → `#b85214`.
+- [x] `public/js/app-theme.js`: `localStorage.theme`, mode `light|dark|auto`, listener `matchMedia`, event `themeChanged`.
+- [x] Skrip anti-FOUC inline di `<head>` sebelum CSS dimuat (`layouts/partials/head.blade.php`).
+- [x] Sisa Tailwind/Vite Breeze dihapus: `package.json`, `vite.config.js`, `postcss.config.js`, `tailwind.config.js`, `resources/css`, `resources/js` (mitigasi R-07).
 
 ### 1.4 Docker lokal
-- [ ] `Dockerfile` (PHP-FPM + ekstensi `pdo_pgsql`, `gd`/`fileinfo` bila perlu).
-- [ ] `compose.yaml`: service `app`, `web` (Caddy), `db` (postgres:16); `db` **tanpa** `ports:`.
-- [ ] `docker/Caddyfile` untuk lokal (`:80`) dan siap diubah untuk domain produksi.
-- [ ] `docker/entrypoint.sh`: buat `storage/framework/{cache,sessions,views}` + `logs`, `chown www-data`, jalankan migrasi.
-- [ ] `.dockerignore` (`.git`, `.env`, `vendor`, `node_modules`, `storage/logs`).
-- [ ] `docker compose up -d` → aplikasi terbuka, `docker compose ps` sehat.
+- [x] `Dockerfile` PHP-FPM + `pdo_pgsql`, `pgsql`, `pdo_sqlite`, `zip`, `intl`, `bcmath`.
+- [x] `compose.yaml`: service `app`, `web` (Caddy), `db` (postgres:16); `db` **tanpa** `ports:` + healthcheck.
+- [x] `docker/Caddyfile` untuk lokal (`:80`), siap diubah ke domain pada F15.
+- [x] `docker/entrypoint.sh`: buat folder storage, `chown www-data`, migrasi otomatis (`RUN_MIGRATIONS`).
+- [x] `.dockerignore` (`.git`, `.env`, `vendor`, `node_modules`, storage runtime).
+- [x] `docker compose up -d --build` → 3 service Up/healthy; `http://localhost/login` → 200.
 
-**DoD F1:** `docker compose up -d` menampilkan halaman login Breeze ber-Bootstrap 5, tema terang/gelap/sistem berfungsi tanpa flicker, dan `php artisan migrate` sukses ke PostgreSQL.
+**Catatan F1**
+- Composer tidak tersedia di host; scaffold dijalankan lewat image `composer:2`.
+- Base image memakai **PHP 8.4** (bukan 8.3) karena `composer.lock` mengunci Symfony 8 yang mensyaratkan PHP ≥ 8.4.1. PRD mensyaratkan PHP 8.3+, jadi tetap sesuai.
+- Compose pengembangan memakai bind mount `./src` + volume `vendor`/`storage` agar perubahan kode langsung terlihat. Compose produksi tanpa bind mount disiapkan pada F15.
+- Lingkungan test: `phpunit.xml` memakai `force="true"` dan `tests/TestCase.php` menyinkronkan `$_ENV` → `$_SERVER` agar env Docker tidak menimpa konfigurasi test.
+- Verifikasi: `php artisan test` **7 lulus (13 assertions)**; `pint --test` **35 file bersih**.
+
+**DoD F1:** `docker compose up -d` menampilkan halaman login Breeze ber-Bootstrap 5, tema terang/gelap/sistem berfungsi tanpa flicker, dan `php artisan migrate` sukses ke PostgreSQL. — **Terpenuhi.**
 
 ---
 

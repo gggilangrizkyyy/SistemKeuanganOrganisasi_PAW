@@ -1,15 +1,26 @@
 # `src/` — Aplikasi Laravel
 
-Folder ini disediakan untuk aplikasi Laravel sesuai struktur minimum tugas (PRD 13.3).
+Aplikasi **Kas HIMATIF** (Sistem Keuangan Organisasi). Fondasi F1: Laravel 12 + Breeze (Blade) dengan layout **Bootstrap 5** dan aset CDN — tanpa Vite/Tailwind/npm (PRD A-05).
 
-**Status:** kosong pada F0. Diisi pada **F1** dengan:
+## Struktur penting
+
+| Path | Isi |
+| --- | --- |
+| `app/Http/Controllers/Auth/` | Login & logout (registrasi publik dinonaktifkan, BR-13). |
+| `routes/web.php` | Redirect `/` → `/dashboard`, route dashboard. |
+| `routes/auth.php` | Hanya `login` (GET/POST) dan `logout`. |
+| `resources/views/layouts/` | `app`, `guest`, dan partial `head` (anti-FOUC tema). |
+| `resources/views/components/` | `monogram`, `theme-switcher`. |
+| `public/css/app.css` | Design token & komponen dari `design.md`. |
+| `public/js/app-theme.js` | Mode tema `light\|dark\|auto` + `localStorage`. |
+| `lang/id/` | Pesan validasi & autentikasi Bahasa Indonesia. |
+
+## Perintah (lewat Docker)
 
 ```bash
-# Composer create-project membutuhkan folder tujuan yang kosong
-rm src/README.md            # PowerShell: Remove-Item src/README.md
-composer create-project laravel/laravel src
-cd src && composer require laravel/breeze --dev
-php artisan breeze:install blade
+docker compose exec app php artisan migrate
+docker compose exec app php artisan test
+docker compose exec app ./vendor/bin/pint
 ```
 
-Setelah di-scaffold, `.gitignore` Laravel bawaan di `src/.gitignore` tetap dipakai; aturan tambahan ada di `.gitignore` akar repository.
+Konfigurasi environment ada di `.env` (root) dan dibaca oleh Compose. Salin dari `.env.example` di akar repo sebelum menjalankan stack.

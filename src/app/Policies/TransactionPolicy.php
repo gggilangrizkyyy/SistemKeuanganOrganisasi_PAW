@@ -48,13 +48,13 @@ class TransactionPolicy
     }
 
     /**
-     * Ajukan verifikasi hanya dari draft/ditolak dan wajib punya bukti (BR-09).
+     * Ajukan verifikasi hanya dari draft/ditolak. Syarat minimal satu bukti
+     * (BR-09) divalidasi di TransactionService agar pesannya jelas (NFR-04).
      */
     public function submit(User $user, Transaction $transaction): bool
     {
         return $user->isBendahara()
-            && in_array($transaction->status, [Transaction::STATUS_DRAFT, Transaction::STATUS_DITOLAK], true)
-            && $transaction->attachments()->exists();
+            && in_array($transaction->status, [Transaction::STATUS_DRAFT, Transaction::STATUS_DITOLAK], true);
     }
 
     /**

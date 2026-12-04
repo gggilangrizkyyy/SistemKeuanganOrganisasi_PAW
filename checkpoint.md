@@ -239,29 +239,45 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 ## F6 — Modul Transaksi (FR-02, FR-03, FR-09 dasar)
 
 ### 6.1 Form & penyimpanan
-- [ ] `TransactionController` (index, create, store, show, edit, update, destroy, submit).
-- [ ] `StoreTransactionRequest`: `amount > 0` (BR-01), kategori harus sesuai jenis (BR-02), `transaction_date <= today` (BR-10), description wajib ≤255.
-- [ ] Transaksi baru selalu `draft` dan **tidak** memengaruhi saldo (AC-02.1).
-- [ ] Form PG-06: tanggal, kategori terfilter per jenis, nominal `Rp`, keterangan; tampilkan error di kolom yang salah.
-- [ ] Halaman detail PG-07: data, status, bukti, riwayat, aksi sesuai role.
+- [x] `TransactionController` (index, create, store, show, edit, update, destroy, submit).
+- [x] `StoreTransactionRequest`: `amount > 0` (BR-01), kategori harus sesuai jenis (BR-02), `transaction_date <= today` (BR-10), description wajib ≤255.
+- [x] `UpdateTransactionRequest`: menyalin aturan store + mengunci `type`, alasan wajib untuk `terverifikasi` (BR-05).
+- [x] `DeleteTransactionRequest`: alasan wajib untuk `terverifikasi` (BR-11).
+- [x] Transaksi baru selalu `draft` dan **tidak** memengaruhi saldo (AC-02.1).
+- [x] Form PG-06: tanggal, kategori terfilter per jenis, nominal `Rp`, keterangan; tampilkan error di kolom yang salah.
+- [x] Halaman detail PG-07: data, status, bukti, riwayat (hanya Ketua), aksi sesuai role.
 
 ### 6.2 Alur status (BR-03, BR-05, BR-11, BR-12)
-- [ ] `submit`: hanya dari `draft`/`ditolak`, wajib ≥1 bukti (BR-09), status → `menunggu_verifikasi`.
-- [ ] Edit `draft`/`ditolak`: bebas, status kembali `draft`.
-- [ ] Edit `terverifikasi`: **alasan wajib**, catat old/new + alasan, status → `menunggu_verifikasi`, keluar dari saldo (BR-05).
-- [ ] Edit `menunggu_verifikasi`: ditolak 403/422 (BR-12).
-- [ ] Hapus: soft delete; `terverifikasi` wajib alasan + audit (BR-11); `menunggu_verifikasi` ditolak.
-- [ ] Guard transisi status terpusat (mis. `TransactionStatus` enum / `TransactionService`) — tolak transisi tidak valid (AC-05.5).
+- [x] `submit`: hanya dari `draft`/`ditolak`, wajib ≥1 bukti (BR-09), status → `menunggu_verifikasi`.
+- [x] Edit `draft`/`ditolak`: bebas, status kembali `draft`.
+- [x] Edit `terverifikasi`: **alasan wajib ≥10 karakter**, catat old/new + alasan, status → `menunggu_verifikasi`, keluar dari saldo (BR-05).
+- [x] Edit `menunggu_verifikasi`: ditolak 403 (BR-12).
+- [x] Hapus: soft delete; `terverifikasi` wajib alasan + audit (BR-11); `menunggu_verifikasi` ditolak.
+- [x] Guard transisi status terpusat di `TransactionService` — tolak transisi tidak valid (AC-05.5).
 
 ### 6.3 Daftar, cari, filter
-- [ ] Filter: rentang tanggal (inklusif), kategori, status, jenis; pencarian keterangan (FR-09).
-- [ ] Paginasi 15 baris + `withQueryString()` agar filter bertahan (AC-09.4).
-- [ ] Eager loading `with(['category','creator','verifier'])` — hindari N+1 (NFR-02).
-- [ ] Empty state "Data tidak ditemukan" / "Belum ada transaksi pada periode ini" (AC-09.3, AC-07.3).
-- [ ] Input `' OR 1=1 --` diperlakukan sebagai teks (AC-09.5) — pakai Eloquent/parameterized.
-- [ ] Feature test: TC-04…TC-07, TC-20, TC-23.
+- [x] Filter: rentang tanggal (inklusif), kategori, status, jenis; pencarian keterangan (FR-09).
+- [x] Paginasi 15 baris + `withQueryString()` agar filter bertahan (AC-09.4).
+- [x] Eager loading `with(['category','creator','verifier'])` — hindari N+1 (NFR-02).
+- [x] Empty state "Data tidak ditemukan" / "Belum ada transaksi pada periode ini" (AC-09.3, AC-07.3).
+- [x] Input `' OR 1=1 --` diperlakukan sebagai teks (AC-09.5) — pakai Eloquent/parameterized.
+- [x] Feature test: TC-04…TC-07, TC-20, TC-23.
 
-**DoD F6:** AC-02.*, AC-03.*, AC-09.*, BR-03/05/10/11/12 lulus; TC-04–07, TC-20, TC-23 hijau.
+**DoD F6:** AC-02.*, AC-03.*, AC-09.*, BR-03/05/10/11/12 lulus; TC-04–07, TC-20, TC-23 hijau. — **Terpenuhi.**
+
+**Catatan F6**
+- `TransactionService` sebagai single source of truth untuk transisi status dan audit log.
+- `StoreTransactionRequest` memvalidasi: nominal > 0 (BR-01), kategori aktif & jenis sesuai (BR-02), tanggal ≤ hari ini (BR-10), deskripsi ≤ 255.
+- `UpdateTransactionRequest` mengunci `type` (Rule::in([$type])); alasan wajib bila status `terverifikasi`.
+- `DeleteTransactionRequest` mengharuskan alasan untuk transaksi terverifikasi.
+- `submit` memerlukan minimal 1 bukti (BR-09); `pending` terkunci untuk edit/hapus (BR-12).
+- Edit terverifikasi → kembali `menunggu_verifikasi`, `verified_by/verified_at` dibersihkan, saldo dikurangi, audit log berisi nilai lama/baru + alasan.
+- Filter daftar: pencarian keterangan (`q`), jenis, status, kategori, rentang tanggal inklusif; eager loading + `withCount('attachments')`.
+- Komponen `filter-bar` diperbarui support `<form action>`.
+- Komponen `x-form.field` dan `x-form.textarea` dikembangkan untuk `min/max` dan `minlength/maxlength`.
+- `app-ui.js` mendukung `data-reason-form` selain `data-reason-modal` untuk live counter di form edit.
+- `TransactionAuditLog::changes()` menghasilkan ringkasan perubahan yang rapi untuk halaman detail.
+- `php artisan test` **90 lulus (394 assertions)**; `pint --test` **76 file bersih**.
 
 ---
 

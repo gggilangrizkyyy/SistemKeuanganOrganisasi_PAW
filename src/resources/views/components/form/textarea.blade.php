@@ -6,6 +6,8 @@
     'hint' => null,
     'required' => false,
     'placeholder' => null,
+    'maxlength' => null,
+    'minlength' => null,
     'id' => null,
 ])
 
@@ -32,6 +34,8 @@
         rows="{{ $rows }}"
         class="form-control @error($name) is-invalid @enderror"
         @if ($placeholder) placeholder="{{ $placeholder }}" @endif
+        @if ($maxlength) maxlength="{{ $maxlength }}" @endif
+        @if ($minlength) minlength="{{ $minlength }}" @endif
         @if ($required) required @endif
         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
     >{{ old($name, $value) }}</textarea>

@@ -50,6 +50,51 @@ class Transaction extends Model
     }
 
     /**
+     * Label jenis untuk form, filter, dan tabel.
+     *
+     * @return array<string, string>
+     */
+    public static function typeLabels(): array
+    {
+        return [
+            self::TYPE_PEMASUKAN => 'Pemasukan',
+            self::TYPE_PENGELUARAN => 'Pengeluaran',
+        ];
+    }
+
+    /**
+     * Label status untuk filter dan riwayat.
+     *
+     * @return array<string, string>
+     */
+    public static function statusLabels(): array
+    {
+        return [
+            self::STATUS_DRAFT => 'Draft',
+            self::STATUS_MENUNGGU_VERIFIKASI => 'Menunggu Verifikasi',
+            self::STATUS_TERVERIFIKASI => 'Terverifikasi',
+            self::STATUS_DITOLAK => 'Ditolak',
+        ];
+    }
+
+    /**
+     * Nilai yang dicatat pada audit log (BR-05, BR-11).
+     *
+     * @return array<string, mixed>
+     */
+    public function auditSnapshot(): array
+    {
+        return [
+            'category_id' => $this->category_id,
+            'type' => $this->type,
+            'amount' => (string) $this->amount,
+            'transaction_date' => $this->transaction_date?->toDateString(),
+            'description' => $this->description,
+            'status' => $this->status,
+        ];
+    }
+
+    /**
      * @var list<string>
      */
     protected $fillable = [

@@ -1,6 +1,8 @@
 @props([
     'id' => 'filterBar',
     'title' => 'Filter & Pencarian',
+    'action' => null,
+    'method' => 'GET',
 ])
 
 <div {{ $attributes->merge(['class' => 'card filter-bar mb-3']) }}>
@@ -21,9 +23,17 @@
         </div>
 
         <div class="collapse d-lg-block mt-3 mt-lg-2" id="{{ $id }}">
-            <div class="row g-3 align-items-end">
-                {{ $slot }}
-            </div>
+            @if ($action)
+                <form method="{{ $method }}" action="{{ $action }}" role="search" novalidate>
+                    <div class="row g-3 align-items-end">
+                        {{ $slot }}
+                    </div>
+                </form>
+            @else
+                <div class="row g-3 align-items-end">
+                    {{ $slot }}
+                </div>
+            @endif
         </div>
     </div>
 </div>

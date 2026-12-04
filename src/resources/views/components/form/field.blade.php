@@ -9,6 +9,8 @@
     'autocomplete' => null,
     'inputmode' => null,
     'maxlength' => null,
+    'min' => null,
+    'max' => null,
     'autofocus' => false,
     'id' => null,
 ])
@@ -40,6 +42,8 @@
         @if ($autocomplete) autocomplete="{{ $autocomplete }}" @endif
         @if ($inputmode) inputmode="{{ $inputmode }}" @endif
         @if ($maxlength) maxlength="{{ $maxlength }}" @endif
+        @if ($min !== null) min="{{ $min }}" @endif
+        @if ($max !== null) max="{{ $max }}" @endif
         @if ($required) required @endif
         @if ($autofocus) autofocus @endif
         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif

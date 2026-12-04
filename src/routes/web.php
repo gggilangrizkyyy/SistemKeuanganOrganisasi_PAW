@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\TransactionController;
 use App\Models\Role;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +26,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/categories', [CategoryController::class, 'index'])
         ->name('categories.index');
 
+    // Transaksi: daftar dan detail dapat dilihat kedua role (PG-05, PG-07).
+    Route::get('/transactions', [TransactionController::class, 'index'])
+        ->name('transactions.index');
+    Route::get('/transactions/{transaction}', [TransactionController::class, 'show'])
+        ->whereNumber('transaction')
+        ->name('transactions.show');
+
     /*
      * Hanya Bendahara: CRUD kategori, transaksi, dan bukti.
      * Route konkret ditambahkan pada F5–F7 di dalam grup ini.
@@ -42,6 +50,23 @@ Route::middleware('auth')->group(function () {
             ->name('categories.destroy');
         Route::patch('/categories/{category}/toggle', [CategoryController::class, 'toggle'])
             ->name('categories.toggle');
+
+        Route::get('/transactions/create', [TransactionController::class, 'create'])
+            ->name('transactions.create');
+        Route::post('/transactions', [TransactionController::class, 'store'])
+            ->name('transactions.store');
+        Route::get('/transactions/{transaction}/edit', [TransactionController::class, 'edit'])
+            ->whereNumber('transaction')
+            ->name('transactions.edit');
+        Route::put('/transactions/{transaction}', [TransactionController::class, 'update'])
+            ->whereNumber('transaction')
+            ->name('transactions.update');
+        Route::delete('/transactions/{transaction}', [TransactionController::class, 'destroy'])
+            ->whereNumber('transaction')
+            ->name('transactions.destroy');
+        Route::post('/transactions/{transaction}/submit', [TransactionController::class, 'submit'])
+            ->whereNumber('transaction')
+            ->name('transactions.submit');
     });
 
     /*

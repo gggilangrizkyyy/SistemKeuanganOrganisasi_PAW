@@ -5,7 +5,6 @@ namespace Tests\Feature\Security;
 use App\Models\Category;
 use App\Models\Role;
 use App\Models\Transaction;
-use App\Models\TransactionAttachment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Gate;
@@ -129,7 +128,7 @@ class RoleAccessTest extends TestCase
         $this->assertTrue(Gate::forUser($ketua)->allows('viewAttachment', $verified));
     }
 
-    public function test_submit_requires_draft_or_rejected_and_at_least_one_attachment(): void
+    public function test_submit_requires_draft_or_rejected_status(): void
     {
         $bendahara = User::factory()->bendahara()->create();
         $ketua = User::factory()->ketua()->create();
@@ -139,25 +138,22 @@ class RoleAccessTest extends TestCase
             'created_by' => $bendahara->id,
         ]);
 
-        $this->assertFalse(Gate::forUser($bendahara)->allows('submit', $draft));
-
-        TransactionAttachment::create([
-            'transaction_id' => $draft->id,
-            'original_name' => 'bukti.pdf',
-            'stored_name' => 'bukti-uuid.pdf',
-            'mime_type' => 'application/pdf',
-            'size_bytes' => 1024,
-            'uploaded_by' => $bendahara->id,
-        ]);
-
+        // Syarat bukti divalidasi di service (BR-09), bukan di policy.
         $this->assertTrue(Gate::forUser($bendahara)->allows('submit', $draft));
+        $this->assertFalse(Gate::forUser($ketua)->allows('submit', $draft));
 
         $rejected = Transaction::factory()->create([
             'status' => Transaction::STATUS_DITOLAK,
             'created_by' => $bendahara->id,
         ]);
 
-        $this->assertFalse(Gate::forUser($bendahara)->allows('submit', $rejected));
-        $this->assertFalse(Gate::forUser($ketua)->allows('submit', $draft));
+        $this->assertTrue(Gate::forUser($bendahara)->allows('submit', $rejected));
+
+        $verified = Transaction::factory()->create([
+            'status' => Transaction::STATUS_TERVERIFIKASI,
+            'created_by' => $bendahara->id,
+        ]);
+
+        $this->assertFalse(Gate::forUser($bendahara)->allows('submit', $verified));
     }
 }

@@ -8,6 +8,8 @@
     'placeholder' => null,
     'autocomplete' => null,
     'inputmode' => null,
+    'maxlength' => null,
+    'autofocus' => false,
     'id' => null,
 ])
 
@@ -37,7 +39,9 @@
         @if ($placeholder) placeholder="{{ $placeholder }}" @endif
         @if ($autocomplete) autocomplete="{{ $autocomplete }}" @endif
         @if ($inputmode) inputmode="{{ $inputmode }}" @endif
+        @if ($maxlength) maxlength="{{ $maxlength }}" @endif
         @if ($required) required @endif
+        @if ($autofocus) autofocus @endif
         @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
     >
 

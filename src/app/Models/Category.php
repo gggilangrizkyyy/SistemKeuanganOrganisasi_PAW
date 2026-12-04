@@ -27,6 +27,19 @@ class Category extends Model
     }
 
     /**
+     * Label jenis untuk form dan tabel.
+     *
+     * @return array<string, string>
+     */
+    public static function typeLabels(): array
+    {
+        return [
+            self::TYPE_PEMASUKAN => 'Pemasukan',
+            self::TYPE_PENGELUARAN => 'Pengeluaran',
+        ];
+    }
+
+    /**
      * @var list<string>
      */
     protected $fillable = [

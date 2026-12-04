@@ -213,17 +213,26 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F5 — Modul Kategori (FR-01)
 
-- [ ] `CategoryController` (index, create, store, edit, update, destroy, toggle).
-- [ ] Form Request `StoreCategoryRequest` / `UpdateCategoryRequest`: nama wajib, ≤100, unik per `type` case-insensitive (BR-06).
-- [ ] Route EP-04…EP-08 dengan middleware role.
-- [ ] View: daftar (tabel + tombol tambah/ubah/hapus/nonaktifkan), form tambah/ubah (PG-03, PG-04).
-- [ ] Hapus ditolak bila kategori dipakai transaksi **termasuk yang soft-deleted**; tawarkan nonaktifkan (AC-01.3).
-- [ ] Jenis kategori tidak boleh diubah bila sudah dipakai (BR-06).
-- [ ] Kategori nonaktif tidak muncul di form transaksi baru, tetap tampil di data lama.
-- [ ] Flash message sukses/gagal berbahasa Indonesia (NFR-04).
-- [ ] Feature test: TC-01, TC-02, TC-03.
+- [x] `CategoryController` (index, create, store, edit, update, destroy, toggle).
+- [x] Form Request `StoreCategoryRequest` / `UpdateCategoryRequest`: nama wajib, ≤100, unik per `type` case-insensitive (BR-06).
+- [x] Route EP-04…EP-08 dengan middleware role.
+- [x] View: daftar (tabel + tombol tambah/ubah/hapus/nonaktifkan), form tambah/ubah (PG-03, PG-04).
+- [x] Hapus ditolak bila kategori dipakai transaksi **termasuk yang soft-deleted**; tawarkan nonaktifkan (AC-01.3).
+- [x] Jenis kategori tidak boleh diubah bila sudah dipakai (BR-06).
+- [x] Kategori nonaktif tidak muncul di form transaksi baru, tetap tampil di data lama.
+- [x] Flash message sukses/gagal berbahasa Indonesia (NFR-04).
+- [x] Feature test: TC-01, TC-02, TC-03.
 
-**DoD F5:** AC-01.1…AC-01.4 lulus; TC-01–03 hijau.
+**DoD F5:** AC-01.1…AC-01.4 lulus; TC-01–03 hijau. — **Terpenuhi.**
+
+**Catatan F5**
+- Route `categories.index` untuk kedua role; create/store/edit/update/destroy/toggle memakai `role:bendahara` + Policy.
+- Validasi nama unik per jenis memakai query `LOWER(name)` sehingga konsisten di SQLite (test) dan PostgreSQL (indeks ekspresi).
+- Hapus kategori menghitung transaksi dengan `withTrashed()`; bila terpakai, aksi ditolak dan UI menyediakan tombol Nonaktifkan/Aktifkan.
+- Edit kategori yang sudah dipakai mengunci jenis: select diganti badge + hidden input, dan server tetap menolak perubahan jenis lewat `UpdateCategoryRequest`.
+- Scope `Category::active()` tersedia untuk form transaksi baru pada F6; kategori nonaktif tetap tampil di daftar.
+- Paginasi memakai tampilan Bootstrap 5 (`Paginator::useBootstrapFive`).
+- `php artisan test` **57 lulus (216 assertions)**; `pint --test` **70 file bersih**.
 
 ---
 

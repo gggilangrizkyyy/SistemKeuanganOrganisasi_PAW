@@ -417,6 +417,28 @@ a:hover {
     color: var(--bs-danger);
 }
 
+.badge-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.badge-type--income {
+    background-color: rgba(var(--bs-success-rgb), 0.15);
+    color: var(--bs-success);
+}
+
+.badge-type--expense {
+    background-color: rgba(var(--bs-danger-rgb), 0.15);
+    color: var(--bs-danger);
+}
+
 /* --------------------------------------------------------------------------
    Halaman login
    -------------------------------------------------------------------------- */

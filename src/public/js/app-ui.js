@@ -32,4 +32,13 @@
     }
 
     document.querySelectorAll('[data-reason-modal]').forEach(setupReasonModal);
+
+    // Konfirmasi sederhana untuk aksi yang tidak memerlukan alasan tertulis.
+    document.addEventListener('submit', function (event) {
+        var message = event.target.getAttribute('data-confirm');
+
+        if (message && ! window.confirm(message)) {
+            event.preventDefault();
+        }
+    });
 })();

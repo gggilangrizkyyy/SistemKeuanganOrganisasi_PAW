@@ -2,8 +2,8 @@
 
 Aplikasi web pencatatan keuangan organisasi mahasiswa (studi kasus **HIMATIF**, seluruh data fiktif). Mencatat pemasukan dan pengeluaran, melampirkan bukti, memverifikasi transaksi, menghitung saldo otomatis, serta menyajikan grafik dan laporan.
 
-> **Status:** F0–F1 selesai. Laravel 12 + Breeze + layout Bootstrap 5 sudah berjalan di Docker.
-> Data, fitur, dan pengujian dimulai pada F2. Papan progres lengkap ada di [`checkpoint.md`](checkpoint.md).
+> **Status:** F0–F2 selesai. Laravel 12 + Breeze + layout Bootstrap 5 berjalan di Docker, dengan skema PostgreSQL, model, dan seeder data uji.
+> Papan progres lengkap ada di [`checkpoint.md`](checkpoint.md).
 
 ## Prinsip utama
 
@@ -67,7 +67,7 @@ docker compose up -d --build
 Aplikasi: `http://localhost` · halaman login: `http://localhost/login`.
 Migrasi berjalan otomatis saat container `app` start (`RUN_MIGRATIONS=true`).
 
-Akun demo dibuat oleh seeder pada **F2** (lihat `SEED_BENDAHARA_*` dan `SEED_KETUA_*` di `.env.example`).
+Akun demo dibuat oleh seeder (`php artisan migrate:fresh --seed`); lihat `SEED_BENDAHARA_*` dan `SEED_KETUA_*` di `.env.example`.
 
 ### Perintah harian
 
@@ -83,8 +83,8 @@ docker compose exec app ./vendor/bin/pint
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Bendahara | `bendahara@himatif.test` | dari `SEED_BENDAHARA_PASSWORD` di `.env` (seeder F2) |
-| Ketua/Pengawas | `ketua@himatif.test` | dari `SEED_KETUA_PASSWORD` di `.env` (seeder F2) |
+| Bendahara | `bendahara@himatif.test` | dari `SEED_BENDAHARA_PASSWORD` di `.env` |
+| Ketua/Pengawas | `ketua@himatif.test` | dari `SEED_KETUA_PASSWORD` di `.env` |
 
 Akun dibuat lewat seeder; tidak ada registrasi publik (BR-13).
 

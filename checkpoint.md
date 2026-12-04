@@ -116,35 +116,42 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 **Tujuan:** seluruh struktur data PRD 10.1 terbentuk dengan constraint yang benar.
 
 ### 2.1 Migration (urutan penting)
-- [ ] `roles` — `name` UNIQUE (`bendahara`, `ketua_pengawas`), `display_name`.
-- [ ] `users` — tambah `role_id` FK → `roles.id` ON DELETE RESTRICT; unique email.
-- [ ] `categories` — `name`, `type` CHECK (`pemasukan`,`pengeluaran`), `is_active` default true, `created_by` FK; **unique index `(type, LOWER(name))`** (BR-06).
-- [ ] `transactions` — `category_id`, `type` CHECK, `amount DECIMAL(15,2)` + **CHECK amount > 0** (BR-01), `transaction_date`, `description`, `status` CHECK 4 nilai + default `draft`, `rejection_reason`, `created_by`, `verified_by`, `verified_at`, `deleted_at` (soft delete).
-- [ ] `transaction_attachments` — `original_name` (≤150), `stored_name` UNIQUE (UUID+ext), `mime_type`, `size_bytes` CHECK `>0 AND <=2097152`, `uploaded_by`.
-- [ ] `transaction_audit_logs` — hanya-tambah (tanpa `updated_at`), `action` CHECK (`updated`,`deleted`,`submitted`,`verified`,`rejected`), `old_values`/`new_values` JSONB, `reason`.
-- [ ] Indeks sesuai PRD 10.3: `(status, transaction_date)`, `(type, transaction_date)`, `(category_id)`, partial `(transaction_date) WHERE status='terverifikasi' AND deleted_at IS NULL`, `(created_by)`, `(transaction_id)` pada attachments & audit.
-- [ ] Uji `migrate:fresh` berulang tanpa error; `migrate:rollback` bersih.
+- [x] `roles` — `name` UNIQUE (`bendahara`, `ketua_pengawas`), `display_name`.
+- [x] `users` — tambah `role_id` FK → `roles.id` ON DELETE RESTRICT; unique email.
+- [x] `categories` — `name`, `type` CHECK (`pemasukan`,`pengeluaran`), `is_active` default true, `created_by` FK; **unique index `(type, LOWER(name))`** (BR-06).
+- [x] `transactions` — `category_id`, `type` CHECK, `amount DECIMAL(15,2)` + **CHECK amount > 0** (BR-01), `transaction_date`, `description`, `status` CHECK 4 nilai + default `draft`, `rejection_reason`, `created_by`, `verified_by`, `verified_at`, `deleted_at` (soft delete).
+- [x] `transaction_attachments` — `original_name` (≤150), `stored_name` UNIQUE (UUID+ext), `mime_type`, `size_bytes` CHECK `>0 AND <=2097152`, `uploaded_by`.
+- [x] `transaction_audit_logs` — hanya-tambah (tanpa `updated_at`), `action` CHECK (`updated`,`deleted`,`submitted`,`verified`,`rejected`), `old_values`/`new_values` JSONB, `reason`.
+- [x] Indeks sesuai PRD 10.3: `(status, transaction_date)`, `(type, transaction_date)`, `(category_id)`, partial `(transaction_date) WHERE status='terverifikasi' AND deleted_at IS NULL`, `(created_by)`, `(transaction_id)` pada attachments & audit.
+- [x] Uji `migrate:fresh` berulang tanpa error; `migrate:rollback` bersih.
 
 ### 2.2 Model Eloquent
-- [ ] `Role`, `User` (relasi `role()`, `categories()`, `transactions()`).
-- [ ] `Category` (`transactions()`, scope `active()`, cast `is_active` boolean).
-- [ ] `Transaction` (relasi `category()`, `creator()`, `verifier()`, `attachments()`, `auditLogs()`; `SoftDeletes`; cast `amount` decimal, `transaction_date` date).
-- [ ] `TransactionAttachment`, `TransactionAuditLog` (`$timestamps = false` untuk audit + isi `created_at` manual).
-- [ ] Scope bantu: `verified()`, `notDeleted()`, `byPeriod($start,$end)`, `pending()`.
+- [x] `Role`, `User` (relasi `role()`, `categories()`, `transactions()`).
+- [x] `Category` (`transactions()`, scope `active()`, cast `is_active` boolean).
+- [x] `Transaction` (relasi `category()`, `creator()`, `verifier()`, `attachments()`, `auditLogs()`; `SoftDeletes`; cast `amount` decimal, `transaction_date` date).
+- [x] `TransactionAttachment`, `TransactionAuditLog` (`$timestamps = false` untuk audit + isi `created_at` manual).
+- [x] Scope bantu: `verified()`, `notDeleted()`, `byPeriod($start,$end)`, `pending()`.
 
 ### 2.3 Seeder & factory
-- [ ] `RoleSeeder` (2 role), `UserSeeder` (2 akun fiktif, password dari `.env` untuk produksi).
-- [ ] `CategorySeeder`: Iuran Anggota, Sponsor (pemasukan), Konsumsi Acara, Cetak Spanduk (pengeluaran).
-- [ ] `TransactionSeeder` sesuai PRD 10.4 → **saldo harus Rp 1.250.000** (TC-15).
+- [x] `RoleSeeder` (2 role), `UserSeeder` (2 akun fiktif, password dari `.env` untuk produksi).
+- [x] `CategorySeeder`: Iuran Anggota, Sponsor (pemasukan), Konsumsi Acara, Cetak Spanduk (pengeluaran).
+- [x] `TransactionSeeder` sesuai PRD 10.4 → **saldo harus Rp 1.250.000** (TC-15).
 - [ ] `DemoSeeder` opsional: 1.000 transaksi dummy untuk uji performa (NFR-01, TC-N01).
-- [ ] Factory `Transaction`/`Category` untuk feature test.
-- [ ] Pastikan semua data fiktif, tidak ada data pribadi nyata (NFR-S07).
+- [x] Factory `Transaction`/`Category` untuk feature test.
+- [x] Pastikan semua data fiktif, tidak ada data pribadi nyata (NFR-S07).
 
 ### 2.4 Artefak database di akar
-- [ ] `database/erd.md` (Mermaid dari PRD 10.2).
-- [ ] `database/schema.sql` (dump skema) dan `database/contoh-query.sql` (query saldo, laporan, filter).
+- [x] `database/erd.md` (Mermaid dari PRD 10.2).
+- [x] `database/schema.sql` (dump skema) dan `database/contoh-query.sql` (query saldo, laporan, filter).
 
-**DoD F2:** `php artisan migrate:fresh --seed` menghasilkan 6 tabel + data uji dengan saldo Rp 1.250.000; ERD dan dump tersedia.
+**DoD F2:** `php artisan migrate:fresh --seed` menghasilkan 6 tabel + data uji dengan saldo Rp 1.250.000; ERD dan dump tersedia. — **Terpenuhi.**
+
+**Catatan F2**
+- Migrasi PostgreSQL memakai `CHECK` constraint, indeks ekspresi `(type, LOWER(name))`, indeks parsial, dan `JSONB`; constraint/index khusus PostgreSQL dilewati saat test memakai SQLite.
+- Seeder deterministik: 2 role, 2 akun (`bendahara@himatif.test`, `ketua@himatif.test`, password dari `config/seed.php`/env), 4 kategori, 7 transaksi, 2 lampiran. Saldo terverifikasi **Rp 1.250.000,00**.
+- Verifikasi manual PostgreSQL: count `roles=2, users=2, categories=4, transactions=7, attachments=2`; saldo `1250000.00`; insert amount `0`, status invalid, ukuran lampiran >2 MB, dan kategori duplikat beda kapital semuanya ditolak constraint.
+- `migrate:fresh --seed` dan `migrate:rollback` berjalan bersih.
+- `php artisan test` **11 lulus (24 assertions)**; `pint --test` **55 file bersih**.
 
 ---
 

@@ -1,0 +1,196 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\TransactionFactory;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
+
+class Transaction extends Model
+{
+    /** @use HasFactory<TransactionFactory> */
+    use HasFactory, SoftDeletes;
+
+    public const TYPE_PEMASUKAN = 'pemasukan';
+
+    public const TYPE_PENGELUARAN = 'pengeluaran';
+
+    public const STATUS_DRAFT = 'draft';
+
+    public const STATUS_MENUNGGU_VERIFIKASI = 'menunggu_verifikasi';
+
+    public const STATUS_TERVERIFIKASI = 'terverifikasi';
+
+    public const STATUS_DITOLAK = 'ditolak';
+
+    /**
+     * @return list<string>
+     */
+    public static function types(): array
+    {
+        return [self::TYPE_PEMASUKAN, self::TYPE_PENGELUARAN];
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function statuses(): array
+    {
+        return [
+            self::STATUS_DRAFT,
+            self::STATUS_MENUNGGU_VERIFIKASI,
+            self::STATUS_TERVERIFIKASI,
+            self::STATUS_DITOLAK,
+        ];
+    }
+
+    /**
+     * @var list<string>
+     */
+    protected $fillable = [
+        'category_id',
+        'type',
+        'amount',
+        'transaction_date',
+        'description',
+        'status',
+        'rejection_reason',
+        'created_by',
+        'verified_by',
+        'verified_at',
+    ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'amount' => 'decimal:2',
+            'transaction_date' => 'date',
+            'verified_at' => 'datetime',
+            'deleted_at' => 'datetime',
+        ];
+    }
+
+    /**
+     * @return BelongsTo<Category, $this>
+     */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
+
+    /**
+     * @return BelongsTo<User, $this>
+     */
+    public function verifier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    /**
+     * @return HasMany<TransactionAttachment, $this>
+     */
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(TransactionAttachment::class);
+    }
+
+    /**
+     * @return HasMany<TransactionAuditLog, $this>
+     */
+    public function auditLogs(): HasMany
+    {
+        return $this->hasMany(TransactionAuditLog::class);
+    }
+
+    /**
+     * Transaksi yang ikut dihitung dalam saldo (BR-04).
+     *
+     * @param  Builder<Transaction>  $query
+     */
+    public function scopeVerified(Builder $query): void
+    {
+        $query->where('status', self::STATUS_TERVERIFIKASI);
+    }
+
+    /**
+     * Antrean verifikasi Ketua/Pengawas.
+     *
+     * @param  Builder<Transaction>  $query
+     */
+    public function scopePending(Builder $query): void
+    {
+        $query->where('status', self::STATUS_MENUNGGU_VERIFIKASI);
+    }
+
+    /**
+     * @param  Builder<Transaction>  $query
+     */
+    public function scopeDraft(Builder $query): void
+    {
+        $query->where('status', self::STATUS_DRAFT);
+    }
+
+    /**
+     * @param  Builder<Transaction>  $query
+     */
+    public function scopeRejected(Builder $query): void
+    {
+        $query->where('status', self::STATUS_DITOLAK);
+    }
+
+    /**
+     * Filter rentang tanggal inklusif.
+     *
+     * @param  Builder<Transaction>  $query
+     */
+    public function scopeByPeriod(Builder $query, Carbon|string $start, Carbon|string $end): void
+    {
+        $query->whereBetween('transaction_date', [
+            Carbon::parse($start)->toDateString(),
+            Carbon::parse($end)->toDateString(),
+        ]);
+    }
+
+    /**
+     * @param  Builder<Transaction>  $query
+     */
+    public function scopeOfType(Builder $query, string $type): void
+    {
+        $query->where('type', $type);
+    }
+
+    /**
+     * Saldo organisasi: pemasukan terverifikasi - pengeluaran terverifikasi.
+     * Soft-deleted otomatis dikecualikan oleh SoftDeletes (BR-04).
+     */
+    public static function balance(): float
+    {
+        $income = (float) static::query()
+            ->verified()
+            ->where('type', self::TYPE_PEMASUKAN)
+            ->sum('amount');
+
+        $expense = (float) static::query()
+            ->verified()
+            ->where('type', self::TYPE_PENGELUARAN)
+            ->sum('amount');
+
+        return $income - $expense;
+    }
+}

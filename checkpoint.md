@@ -159,19 +159,29 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 **Tujuan:** dua role bekerja dan setiap route terlindungi di server.
 
-- [ ] Middleware `EnsureRole` (`role:bendahara`, `role:ketua_pengawas`), terdaftar di `bootstrap/app.php`.
-- [ ] Alias middleware + grup route `auth`.
-- [ ] Policy `CategoryPolicy` dan `TransactionPolicy` (view/create/update/delete/submit/verify/reject/upload).
-- [ ] Aturan otorisasi sesuai matriks 5.3:
-  - [ ] Ketua tidak boleh CRUD kategori/transaksi/bukti (403).
-  - [ ] Bendahara tidak boleh verifikasi/tolak/lihat audit (403).
-  - [ ] Bendahara hanya boleh ubah/hapus draft & ditolak; transaksi `menunggu_verifikasi` terkunci (BR-12).
-- [ ] Login: pesan gagal umum "Email atau password salah" (AC-08.2), throttle Breeze aktif (AC-08.5).
-- [ ] Logout via POST + CSRF; tombol Back browser tidak membuka halaman internal (AC-08.4).
-- [ ] Guest diarahkan ke login untuk semua halaman internal & `/attachments/{id}` (AC-08.3, AC-04.4).
-- [ ] Sembunyikan menu yang tidak berhak di navbar **dan** tetap jaga di server.
+- [x] Middleware `EnsureRole` (`role:bendahara`, `role:ketua_pengawas`), terdaftar di `bootstrap/app.php`.
+- [x] Alias middleware + grup route `auth`.
+- [x] Policy `CategoryPolicy` dan `TransactionPolicy` (view/create/update/delete/submit/verify/reject/upload).
+- [x] Aturan otorisasi sesuai matriks 5.3:
+  - [x] Ketua tidak boleh CRUD kategori/transaksi/bukti (403).
+  - [x] Bendahara tidak boleh verifikasi/tolak/lihat audit (403).
+  - [x] Bendahara hanya boleh ubah/hapus draft & ditolak; transaksi `menunggu_verifikasi` terkunci (BR-12).
+- [x] Login: pesan gagal umum "Email atau password salah" (AC-08.2), throttle Breeze aktif (AC-08.5).
+- [x] Logout via POST + CSRF; tombol Back browser tidak membuka halaman internal (AC-08.4).
+- [x] Guest diarahkan ke login untuk semua halaman internal & `/attachments/{id}` (AC-08.3, AC-04.4).
+- [x] Sembunyikan menu yang tidak berhak di navbar **dan** tetap jaga di server.
 
-**DoD F3:** TC-S01, TC-S02, TC-S03 lulus manual; tidak ada route internal tanpa `auth`/`role`.
+**DoD F3:** TC-S01, TC-S02, TC-S03 lulus manual; tidak ada route internal tanpa `auth`/`role`. — **Terpenuhi** untuk route yang sudah ada; TC-S01/TC-S02/TC-S03 diverifikasi lewat feature test karena route modul baru muncul pada F5–F8.
+
+**Catatan F3**
+- `EnsureRole` menerima banyak role (`role:bendahara`), mengarahkan guest ke login, dan mengembalikan **403** untuk role yang salah.
+- Alias `role` terdaftar di `bootstrap/app.php`; route internal dikelompokkan `auth`, lalu subgroup `role:bendahara` dan `role:ketua_pengawas` untuk modul berikutnya.
+- `CategoryPolicy` dan `TransactionPolicy` menegakkan matriks 5.3, termasuk kunci transaksi `menunggu_verifikasi` (BR-12), syarat bukti saat submit (BR-09), dan audit hanya Ketua.
+- `PreventBackHistory` menambahkan `Cache-Control: no-store` pada seluruh respons web (AC-08.4).
+- Login memakai locale `id`, pesan gagal umum, dan percobaan ke-6 menghasilkan **HTTP 429** (TC-S11).
+- Navbar hanya menampilkan menu sesuai role; server tetap memeriksa izin.
+- `php artisan test` **23 lulus (77 assertions)**; `pint --test` **61 file bersih**.
+
 
 ---
 

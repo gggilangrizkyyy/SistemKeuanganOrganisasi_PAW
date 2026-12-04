@@ -36,20 +36,22 @@
                     </li>
 
                     {{-- Menu muncul otomatis saat route tersedia (F5–F11). --}}
-                    @if (Route::has('categories.index'))
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
-                                <i class="bi bi-tags me-1" aria-hidden="true"></i> Kategori
-                            </a>
-                        </li>
-                    @endif
+                    @if (auth()->user()?->isBendahara())
+                        @if (Route::has('categories.index'))
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
+                                    <i class="bi bi-tags me-1" aria-hidden="true"></i> Kategori
+                                </a>
+                            </li>
+                        @endif
 
-                    @if (Route::has('transactions.index'))
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('transactions.*') ? 'active' : '' }}" href="{{ route('transactions.index') }}">
-                                <i class="bi bi-receipt me-1" aria-hidden="true"></i> Transaksi
-                            </a>
-                        </li>
+                        @if (Route::has('transactions.index'))
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('transactions.*') ? 'active' : '' }}" href="{{ route('transactions.index') }}">
+                                    <i class="bi bi-receipt me-1" aria-hidden="true"></i> Transaksi
+                                </a>
+                            </li>
+                        @endif
                     @endif
 
                     @if (Route::has('reports.index'))
@@ -60,20 +62,22 @@
                         </li>
                     @endif
 
-                    @if (Route::has('verifications.index'))
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('verifications.*') ? 'active' : '' }}" href="{{ route('verifications.index') }}">
-                                <i class="bi bi-check2-square me-1" aria-hidden="true"></i> Verifikasi
-                            </a>
-                        </li>
-                    @endif
+                    @if (auth()->user()?->isKetuaPengawas())
+                        @if (Route::has('verifications.index'))
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('verifications.*') ? 'active' : '' }}" href="{{ route('verifications.index') }}">
+                                    <i class="bi bi-check2-square me-1" aria-hidden="true"></i> Verifikasi
+                                </a>
+                            </li>
+                        @endif
 
-                    @if (Route::has('audit-logs.index'))
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('audit-logs.*') ? 'active' : '' }}" href="{{ route('audit-logs.index') }}">
-                                <i class="bi bi-clock-history me-1" aria-hidden="true"></i> Jejak Audit
-                            </a>
-                        </li>
+                        @if (Route::has('audit-logs.index'))
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('audit-logs.*') ? 'active' : '' }}" href="{{ route('audit-logs.index') }}">
+                                    <i class="bi bi-clock-history me-1" aria-hidden="true"></i> Jejak Audit
+                                </a>
+                            </li>
+                        @endif
                     @endif
                 </ul>
 

@@ -189,16 +189,25 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 **Tujuan:** satu layout Blade konsisten yang dipakai semua halaman.
 
-- [ ] `resources/views/layouts/app.blade.php`: navbar `navbar-expand-lg`, `container-xxl`, `<main>`.
-- [ ] Navbar: monogram + "Kas HIMATIF"; menu Dashboard, Transaksi, Kategori, Laporan; Ketua melihat Verifikasi (pill badge jumlah antrean) + Jejak Audit; dropdown tema (Terang/Gelap/Ototomatis) dan dropdown profil + Logout.
-- [ ] Partial: `status-badge.blade.php` (4 status + ikon, design 4.3), `kpi-card.blade.php`, `empty-state.blade.php` (`bi-inbox` 2.5rem), `filter-bar.blade.php` (collapse di <768px).
-- [ ] Komponen tabel: `table-responsive`, nominal `text-end tabular-nums`, header `--app-surface-subtle`.
-- [ ] Komponen form: `input-group` awalan `Rp`, `.is-invalid`/`.invalid-feedback`, label eksplisit `for`, `role="alert"`/`aria-live`.
-- [ ] Modal konfirmasi alasan + **live character counter** (`0 / 10 karakter minimal`) untuk BR-05/BR-08/BR-11.
-- [ ] Helper format Rupiah & tanggal `dd-mm-yyyy` (NFR-10) — mis. `app/Support/Formatters.php` + Blade directive.
-- [ ] Layout login (PG-01) memakai monogram 52×52 dan judul "Sistem Keuangan HIMATIF".
+- [x] `resources/views/layouts/app.blade.php`: navbar `navbar-expand-lg`, `container-xxl`, `<main>`.
+- [x] Navbar: monogram + "Kas HIMATIF"; menu Dashboard, Transaksi, Kategori, Laporan; Ketua melihat Verifikasi (pill badge jumlah antrean) + Jejak Audit; dropdown tema (Terang/Gelap/Ototomatis) dan dropdown profil + Logout.
+- [x] Partial: `status-badge.blade.php` (4 status + ikon, design 4.3), `kpi-card.blade.php`, `empty-state.blade.php` (`bi-inbox` 2.5rem), `filter-bar.blade.php` (collapse di <768px).
+- [x] Komponen tabel: `table-responsive`, nominal `text-end tabular-nums`, header `--app-surface-subtle`.
+- [x] Komponen form: `input-group` awalan `Rp`, `.is-invalid`/`.invalid-feedback`, label eksplisit `for`, `role="alert"`/`aria-live`.
+- [x] Modal konfirmasi alasan + **live character counter** (`0 / 10 karakter minimal`) untuk BR-05/BR-08/BR-11.
+- [x] Helper format Rupiah & tanggal `dd-mm-yyyy` (NFR-10) — mis. `app/Support/Formatters.php` + Blade directive.
+- [x] Layout login (PG-01) memakai monogram 52×52 dan judul "Sistem Keuangan HIMATIF".
 
-**DoD F4:** semua halaman memakai satu layout; tidak ada logika bisnis di Blade (NFR-06); badge status selalu teks+ikon.
+**DoD F4:** semua halaman memakai satu layout; tidak ada logika bisnis di Blade (NFR-06); badge status selalu teks+ikon. — **Terpenuhi.**
+
+**Catatan F4**
+- Layout utama memakai `navbar-expand-lg`, `container-xxl`, skip-link, `<main id="main-content">`, dan footer.
+- Menu Transaksi/Kategori tampil untuk kedua role (sesuai PG-03/PG-05); Verifikasi + Jejak Audit hanya Ketua, dengan pill jumlah antrean dari `NavigationComposer` (query dipusatkan di PHP, bukan Blade).
+- Komponen Blade: `x-status-badge`, `x-kpi-card`, `x-empty-state`, `x-filter-bar`, `x-table`, `x-form.amount`, `x-form.field`, `x-form.select`, `x-form.textarea`, `x-confirm-reason-modal`.
+- `x-confirm-reason-modal` memakai `data-reason-modal` + `app-ui.js`: penghitung karakter langsung, submit nonaktif sampai minimal 10 karakter.
+- `Formatters` menyediakan Rupiah, `dd-mm-yyyy`, dan `dd-mm-yyyy HH:mm`; tersedia sebagai `@rupiah`, `@tanggal`, dan `@tanggal_waktu`.
+- Halaman login dan error 429 memakai `x-guest-layout` dengan monogram 52×52.
+- `php artisan test` **40 lulus (148 assertions)**; `pint --test` **66 file bersih**.
 
 ---
 

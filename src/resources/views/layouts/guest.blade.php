@@ -1,7 +1,9 @@
+@props(['title' => 'Masuk — Kas HIMATIF'])
+
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    @include('layouts.partials.head', ['title' => $title ?? 'Masuk — Kas HIMATIF'])
+    @include('layouts.partials.head', ['title' => $title])
 </head>
 <body>
     <div class="auth-theme">

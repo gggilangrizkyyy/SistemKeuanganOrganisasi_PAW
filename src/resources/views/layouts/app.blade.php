@@ -35,23 +35,21 @@
                         </a>
                     </li>
 
-                    {{-- Menu muncul otomatis saat route tersedia (F5–F11). --}}
-                    @if (auth()->user()?->isBendahara())
-                        @if (Route::has('categories.index'))
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
-                                    <i class="bi bi-tags me-1" aria-hidden="true"></i> Kategori
-                                </a>
-                            </li>
-                        @endif
+                    {{-- Kategori dan transaksi dapat dilihat kedua role (matriks 5.3). --}}
+                    @if (Route::has('transactions.index'))
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('transactions.*') ? 'active' : '' }}" href="{{ route('transactions.index') }}">
+                                <i class="bi bi-receipt me-1" aria-hidden="true"></i> Transaksi
+                            </a>
+                        </li>
+                    @endif
 
-                        @if (Route::has('transactions.index'))
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('transactions.*') ? 'active' : '' }}" href="{{ route('transactions.index') }}">
-                                    <i class="bi bi-receipt me-1" aria-hidden="true"></i> Transaksi
-                                </a>
-                            </li>
-                        @endif
+                    @if (Route::has('categories.index'))
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('categories.*') ? 'active' : '' }}" href="{{ route('categories.index') }}">
+                                <i class="bi bi-tags me-1" aria-hidden="true"></i> Kategori
+                            </a>
+                        </li>
                     @endif
 
                     @if (Route::has('reports.index'))
@@ -65,8 +63,15 @@
                     @if (auth()->user()?->isKetuaPengawas())
                         @if (Route::has('verifications.index'))
                             <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('verifications.*') ? 'active' : '' }}" href="{{ route('verifications.index') }}">
-                                    <i class="bi bi-check2-square me-1" aria-hidden="true"></i> Verifikasi
+                                <a
+                                    class="nav-link d-flex align-items-center gap-2 {{ request()->routeIs('verifications.*') ? 'active' : '' }}"
+                                    href="{{ route('verifications.index') }}"
+                                    @if (($pendingVerificationCount ?? 0) > 0) aria-label="Verifikasi, {{ $pendingVerificationCount }} transaksi menunggu" @endif
+                                >
+                                    <span><i class="bi bi-check2-square me-1" aria-hidden="true"></i> Verifikasi</span>
+                                    @if (($pendingVerificationCount ?? 0) > 0)
+                                        <span class="badge rounded-pill badge-queue tabular-nums">{{ $pendingVerificationCount }}</span>
+                                    @endif
                                 </a>
                             </li>
                         @endif
@@ -90,6 +95,7 @@
                             type="button"
                             data-bs-toggle="dropdown"
                             aria-expanded="false"
+                            aria-label="Menu pengguna"
                         >
                             <i class="bi bi-person-circle" aria-hidden="true"></i>
                             <span class="d-none d-md-inline">{{ auth()->user()?->name ?? 'Pengguna' }}</span>
@@ -98,13 +104,16 @@
                             <li class="px-3 py-2">
                                 <div class="fw-semibold">{{ auth()->user()?->name }}</div>
                                 <div class="small text-body-secondary">{{ auth()->user()?->email }}</div>
+                                @if (auth()->user()?->role?->display_name)
+                                    <span class="badge text-bg-secondary mt-2">{{ auth()->user()->role->display_name }}</span>
+                                @endif
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="dropdown-item d-flex align-items-center gap-2">
-                                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout
+                                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Keluar
                                     </button>
                                 </form>
                             </li>
@@ -115,7 +124,7 @@
         </div>
     </nav>
 
-    <main id="main-content" class="container-xxl py-4">
+    <main id="main-content" class="container-xxl py-4" tabindex="-1">
         @isset($header)
             <div class="page-header">
                 {{ $header }}
@@ -140,6 +149,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="{{ asset('js/app-theme.js') }}"></script>
+    <script src="{{ asset('js/app-ui.js') }}"></script>
     @stack('scripts')
 </body>
 </html>

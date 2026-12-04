@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\View\Composers\NavigationComposer;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        View::composer('layouts.app', NavigationComposer::class);
+
+        Blade::directive(
+            'rupiah',
+            fn (string $expression): string => "<?php echo e(\\App\\Support\\Formatters::rupiah({$expression})); ?>",
+        );
+
+        Blade::directive(
+            'tanggal',
+            fn (string $expression): string => "<?php echo e(\\App\\Support\\Formatters::date({$expression})); ?>",
+        );
+
+        Blade::directive(
+            'tanggal_waktu',
+            fn (string $expression): string => "<?php echo e(\\App\\Support\\Formatters::dateTime({$expression})); ?>",
+        );
     }
 }

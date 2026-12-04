@@ -241,6 +241,42 @@ a:hover {
     background-color: rgba(var(--bs-danger-rgb), 0.08);
 }
 
+.kpi-card__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background-color: rgba(var(--bs-primary-rgb), 0.12);
+    color: var(--bs-primary);
+    font-size: 1.15rem;
+    flex: 0 0 auto;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar — pill antrean verifikasi
+   -------------------------------------------------------------------------- */
+.badge-queue {
+    background-color: rgba(var(--bs-warning-rgb), 0.18);
+    border: 1px solid rgba(var(--bs-warning-rgb), 0.35);
+    color: var(--bs-warning);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 0.3rem 0.5rem;
+}
+
+.app-navbar .nav-link.active .badge-queue {
+    background-color: rgba(var(--bs-primary-rgb), 0.14);
+    border-color: rgba(var(--bs-primary-rgb), 0.3);
+    color: var(--bs-primary);
+}
+
 /* --------------------------------------------------------------------------
    Tabel
    -------------------------------------------------------------------------- */
@@ -427,6 +463,29 @@ a:hover {
     padding: 1.5rem;
     text-align: center;
     color: var(--bs-secondary-color);
+}
+
+/* --------------------------------------------------------------------------
+   Modal & penghitung karakter alasan wajib (design.md §4.5)
+   -------------------------------------------------------------------------- */
+.modal-content {
+    background-color: var(--app-surface-card);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--app-radius-card);
+    box-shadow: var(--app-shadow-sm);
+}
+
+.modal-header,
+.modal-footer {
+    border-color: var(--bs-border-color);
+}
+
+[data-reason-counter] {
+    white-space: nowrap;
+}
+
+[data-reason-submit]:disabled {
+    cursor: not-allowed;
 }
 
 /* --------------------------------------------------------------------------

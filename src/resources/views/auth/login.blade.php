@@ -16,7 +16,7 @@
                 placeholder="nama@himatif.test"
             >
             @error('email')
-                <div class="invalid-feedback">{{ $message }}</div>
+                <div class="invalid-feedback" role="alert" aria-live="polite">{{ $message }}</div>
             @enderror
         </div>
 
@@ -32,12 +32,12 @@
                 placeholder="Masukkan password"
             >
             @error('password')
-                <div class="invalid-feedback">{{ $message }}</div>
+                <div class="invalid-feedback" role="alert" aria-live="polite">{{ $message }}</div>
             @enderror
         </div>
 
         <div class="form-check mb-4">
-            <input class="form-check-input" type="checkbox" name="remember" id="remember_me">
+            <input class="form-check-input" type="checkbox" name="remember" id="remember_me" @checked(old('remember'))>
             <label class="form-check-label" for="remember_me">Ingat saya</label>
         </div>
 

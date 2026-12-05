@@ -2,7 +2,7 @@
 
 Aplikasi web pencatatan keuangan organisasi mahasiswa (studi kasus **HIMATIF**, seluruh data fiktif). Mencatat pemasukan dan pengeluaran, melampirkan bukti, memverifikasi transaksi, menghitung saldo otomatis, serta menyajikan grafik dan laporan.
 
-> **Status:** F0–F7 selesai. Laravel 12 + Breeze + layout Bootstrap 5 berjalan di Docker, dengan skema PostgreSQL, model, seeder data uji, otorisasi dua role, komponen UI, modul kategori dan transaksi, serta unggah/pratinjau bukti transaksi.
+> **Status:** F0–F8 selesai. Laravel 12 + Breeze + layout Bootstrap 5 berjalan di Docker, dengan skema PostgreSQL, model, seeder data uji, otorisasi dua role, komponen UI, modul kategori dan transaksi, unggah/pratinjau bukti, serta verifikasi transaksi oleh Ketua/Pengawas.
 > Papan progres lengkap ada di [`checkpoint.md`](checkpoint.md).
 
 ## Prinsip utama

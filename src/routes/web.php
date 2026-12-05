@@ -3,6 +3,7 @@
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\VerificationController;
 use App\Models\Role;
 use Illuminate\Support\Facades\Route;
 
@@ -88,7 +89,14 @@ Route::middleware('auth')->group(function () {
      * Route konkret ditambahkan pada F8 dan F11 di dalam grup ini.
      */
     Route::middleware('role:'.Role::KETUA_PENGAWAS)->group(function () {
-        //
+        Route::get('/verifikasi', [VerificationController::class, 'index'])
+            ->name('verifications.index');
+        Route::post('/verifikasi/{transaction}/setujui', [VerificationController::class, 'approve'])
+            ->whereNumber('transaction')
+            ->name('verifications.approve');
+        Route::post('/verifikasi/{transaction}/tolak', [VerificationController::class, 'reject'])
+            ->whereNumber('transaction')
+            ->name('verifications.reject');
     });
 });
 

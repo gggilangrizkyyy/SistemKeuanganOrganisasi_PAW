@@ -309,17 +309,27 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F8 — Verifikasi & State Machine (FR-05, BR-03/08/09)
 
-- [ ] `VerificationController` (index, verify, reject) — khusus Ketua.
-- [ ] Halaman antrean PG-08: tabel transaksi `menunggu_verifikasi`, badge jumlah di navbar.
-- [ ] Setujui: status → `terverifikasi`, isi `verified_by` + `verified_at` (AC-05.1), catat audit `verified`.
-- [ ] Tolak: alasan wajib **≥10 karakter** (BR-08), simpan `rejection_reason`, status → `ditolak`, audit `rejected`.
-- [ ] Tolak verifikasi transaksi `draft` via request langsung (AC-05.5).
-- [ ] Cegah double-submit/race: transisi kedua gagal karena status sudah berubah (AC-05.5 alur alternatif) — gunakan transaksi DB + cek status.
-- [ ] UI: panel detail 2 kolom (rincian+aksi kiri, pratinjau bukti kanan) di desktop; menumpuk di mobile.
-- [ ] Bendahara melihat alasan penolakan di detail & bisa memperbaiki lalu ajukan ulang.
-- [ ] Feature test: TC-11, TC-12, TC-13, TC-14.
+- [x] `VerificationController` (index, verify, reject) — khusus Ketua.
+- [x] Halaman antrean PG-08: tabel transaksi `menunggu_verifikasi`, badge jumlah di navbar.
+- [x] Setujui: status → `terverifikasi`, isi `verified_by` + `verified_at` (AC-05.1), catat audit `verified`.
+- [x] Tolak: alasan wajib **≥10 karakter** (BR-08), simpan `rejection_reason`, status → `ditolak`, audit `rejected`.
+- [x] Tolak verifikasi transaksi `draft` via request langsung (AC-05.5).
+- [x] Cegah double-submit/race: transisi kedua gagal karena status sudah berubah (AC-05.5 alur alternatif) — gunakan transaksi DB + cek status.
+- [x] UI: panel detail 2 kolom (rincian+aksi kiri, pratinjau bukti kanan) di desktop; menumpuk di mobile.
+- [x] Bendahara melihat alasan penolakan di detail & bisa memperbaiki lalu ajukan ulang.
+- [x] Feature test: TC-11, TC-12, TC-13, TC-14.
 
-**DoD F8:** AC-05.1…AC-05.6 lulus; semua transisi hanya lewat tabel 8.2; TC-11–14 hijau.
+**DoD F8:** AC-05.1…AC-05.6 lulus; semua transisi hanya lewat tabel 8.2; TC-11–14 hijau. — **Terpenuhi.**
+
+**Catatan F8**
+- Route `verifications.index` (GET `/verifikasi`), `verifications.approve` (POST `/verifikasi/{id}/setujui`), `verifications.reject` (POST `/verifikasi/{id}/tolak`) berada dalam middleware `role:ketua_pengawas`; Bendahara mendapat HTTP 403 (AC-05.4).
+- `TransactionService@verify` dan `@reject` membuka transaksi DB, mengambil ulang baris dengan `lockForUpdate()`, lalu memeriksa status masih `menunggu_verifikasi`; permintaan kedua gagal dengan pesan transisi tidak valid (BR-03, AC-05.5).
+- `verify()` mengisi `verified_by`/`verified_at` dan membersihkan `rejection_reason`; `reject()` menyimpan alasan ter-`trim`, mengosongkan `verified_by`/`verified_at`, dan mencatat audit `rejected`.
+- `RejectTransactionRequest` memvalidasi `reason` wajib, 10–1000 karakter dengan pesan Bahasa Indonesia; service memvalidasi ulang sebagai lapisan kedua.
+- Policy mendapat `verifyAny` (hanya Ketua) untuk halaman antrean; aksi tetap memakai `verify`/`reject` yang mensyaratkan status pending.
+- Halaman detail transaksi menampilkan kartu **Keputusan Verifikasi** (Setujui/Tolak) untuk Ketua saat pending, modal alasan penolakan dengan penghitung karakter, serta memulihkan kartu **Aksi** Bendahara (Ubah, Ajukan Verifikasi, Hapus) yang sempat hilang saat perombakan layout F7.
+- Smoke test live via Caddy: buat draft + unggah bukti + ajukan, setujui sebagai Ketua, tolak tanpa/6 karakter/valid, cek alasan tampil di sisi Bendahara, dan approve draft langsung → 403 — semua sesuai.
+- `php artisan test` **126 lulus (552 assertions)**; `pint --test` **82 file bersih**.
 
 ---
 

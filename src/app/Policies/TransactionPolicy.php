@@ -58,6 +58,14 @@ class TransactionPolicy
     }
 
     /**
+     * Halaman antrean verifikasi hanya untuk Ketua/Pengawas.
+     */
+    public function verifyAny(User $user): bool
+    {
+        return $user->isKetuaPengawas();
+    }
+
+    /**
      * Verifikasi/tolak hanya Ketua dan hanya saat menunggu verifikasi (BR-03).
      */
     public function verify(User $user, Transaction $transaction): bool

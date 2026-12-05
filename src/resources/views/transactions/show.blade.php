@@ -85,6 +85,104 @@
                 </div>
             </div>
 
+            @can('verify', $transaction)
+                <div class="card mt-3 border-warning">
+                    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <h2 class="h6 fw-semibold mb-0">Keputusan Verifikasi</h2>
+                        <span class="badge text-bg-warning">Menunggu</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="small text-body-secondary">
+                            Periksa rincian transaksi dan seluruh bukti di panel kanan sebelum memberi keputusan.
+                        </p>
+
+                        <div class="d-grid gap-2">
+                            <form
+                                method="POST"
+                                action="{{ route('verifications.approve', $transaction) }}"
+                                data-confirm="Setujui transaksi ini? Transaksi akan masuk perhitungan saldo."
+                            >
+                                @csrf
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="bi bi-check2-circle me-1" aria-hidden="true"></i> Setujui Transaksi
+                                </button>
+                            </form>
+
+                            <button
+                                type="button"
+                                class="btn btn-outline-danger"
+                                data-bs-toggle="modal"
+                                data-bs-target="#rejectTransactionModal"
+                            >
+                                <i class="bi bi-x-octagon me-1" aria-hidden="true"></i> Tolak Transaksi
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            @endcan
+
+            @if (auth()->user()?->isBendahara())
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h2 class="h6 fw-semibold mb-0">Aksi</h2>
+                    </div>
+                    <div class="card-body d-grid gap-2">
+                        @can('update', $transaction)
+                            <a href="{{ route('transactions.edit', $transaction) }}" class="btn btn-primary">
+                                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Ubah Transaksi
+                            </a>
+                        @endcan
+
+                        @if (in_array($transaction->status, [\App\Models\Transaction::STATUS_DRAFT, \App\Models\Transaction::STATUS_DITOLAK], true))
+                            @if ($transaction->attachments->isNotEmpty())
+                                <form method="POST" action="{{ route('transactions.submit', $transaction) }}" data-confirm="Ajukan transaksi ini untuk verifikasi?">
+                                    @csrf
+                                    <button type="submit" class="btn btn-success w-100">
+                                        <i class="bi bi-send-check me-1" aria-hidden="true"></i> Ajukan Verifikasi
+                                    </button>
+                                </form>
+                            @else
+                                <button type="button" class="btn btn-success" disabled>
+                                    <i class="bi bi-send-check me-1" aria-hidden="true"></i> Ajukan Verifikasi
+                                </button>
+                                <p class="small text-body-secondary mb-0">
+                                    Tambahkan minimal satu bukti transaksi sebelum mengajukan verifikasi.
+                                </p>
+                            @endif
+                        @endif
+
+                        @can('delete', $transaction)
+                            @if ($transaction->status === \App\Models\Transaction::STATUS_TERVERIFIKASI)
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-danger"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteTransactionModal"
+                                >
+                                    <i class="bi bi-trash me-1" aria-hidden="true"></i> Hapus Transaksi
+                                </button>
+                            @else
+                                <form method="POST" action="{{ route('transactions.destroy', $transaction) }}" data-confirm="Hapus transaksi ini? Data akan dihapus dari daftar dan saldo.">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-outline-danger w-100">
+                                        <i class="bi bi-trash me-1" aria-hidden="true"></i> Hapus Transaksi
+                                    </button>
+                                </form>
+                            @endif
+                        @endcan
+
+                        @cannot('update', $transaction)
+                            @if ($transaction->status === \App\Models\Transaction::STATUS_MENUNGGU_VERIFIKASI)
+                                <p class="small text-body-secondary mb-0">
+                                    Menunggu keputusan Ketua/Pengawas sebelum dapat diubah atau dihapus.
+                                </p>
+                            @endif
+                        @endcannot
+                    </div>
+                </div>
+            @endif
+
             @if ($canViewAudit)
                 <div class="card mt-3">
                     <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
@@ -345,6 +443,19 @@
             confirm-label="Hapus Transaksi"
         />
     @endif
+
+    @can('reject', $transaction)
+        <x-confirm-reason-modal
+            id="rejectTransactionModal"
+            title="Tolak Transaksi"
+            description="Transaksi akan dikembalikan ke Bendahara untuk diperbaiki. Alasan penolakan wajib diisi minimal 10 karakter dan tercatat pada jejak audit."
+            :action="route('verifications.reject', $transaction)"
+            field-label="Alasan Penolakan"
+            :min-length="10"
+            confirm-label="Tolak Transaksi"
+            confirm-variant="danger"
+        />
+    @endcan
 </x-app-layout>
 
 @push('scripts')

@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Transaction;
 use App\Models\TransactionAuditLog;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -132,6 +133,71 @@ class TransactionService
         $this->recordAudit($transaction, $user, TransactionAuditLog::ACTION_SUBMITTED, $before);
 
         return $transaction->refresh();
+    }
+
+    /**
+     * Setujui transaksi yang menunggu verifikasi (AC-05.1).
+     * Baris dikunci ulang di dalam transaksi DB agar dua permintaan bersamaan
+     * tidak sama-sama berhasil (BR-03).
+     */
+    public function verify(Transaction $transaction, User $user): Transaction
+    {
+        return DB::transaction(function () use ($transaction, $user): Transaction {
+            $locked = $this->lockPending($transaction, 'diverifikasi');
+            $before = $locked->auditSnapshot();
+
+            $locked->update([
+                'status' => Transaction::STATUS_TERVERIFIKASI,
+                'verified_by' => $user->id,
+                'verified_at' => now(),
+                'rejection_reason' => null,
+            ]);
+
+            $this->recordAudit($locked, $user, TransactionAuditLog::ACTION_VERIFIED, $before);
+
+            return $locked->refresh();
+        });
+    }
+
+    /**
+     * Tolak transaksi yang menunggu verifikasi dengan alasan ≥ 10 karakter (BR-08).
+     */
+    public function reject(Transaction $transaction, User $user, ?string $reason): Transaction
+    {
+        $this->ensureReason($reason, 'Alasan penolakan wajib diisi minimal 10 karakter.');
+
+        return DB::transaction(function () use ($transaction, $user, $reason): Transaction {
+            $locked = $this->lockPending($transaction, 'ditolak');
+            $before = $locked->auditSnapshot();
+
+            $locked->update([
+                'status' => Transaction::STATUS_DITOLAK,
+                'rejection_reason' => trim((string) $reason),
+                'verified_by' => null,
+                'verified_at' => null,
+            ]);
+
+            $this->recordAudit($locked, $user, TransactionAuditLog::ACTION_REJECTED, $before, trim((string) $reason));
+
+            return $locked->refresh();
+        });
+    }
+
+    /**
+     * Ambil ulang baris dengan lock lalu pastikan masih menunggu verifikasi.
+     */
+    private function lockPending(Transaction $transaction, string $action): Transaction
+    {
+        $locked = Transaction::query()
+            ->whereKey($transaction->getKey())
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        if ($locked->status !== Transaction::STATUS_MENUNGGU_VERIFIKASI) {
+            throw $this->invalidTransition($locked, $action);
+        }
+
+        return $locked;
     }
 
     /**

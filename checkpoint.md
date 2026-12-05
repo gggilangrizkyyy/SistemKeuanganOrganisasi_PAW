@@ -390,17 +390,29 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F11 — Audit Trail (FR-11)
 
-- [ ] `TransactionObserver` pada `Transaction` (updated, deleted, restored bila ada).
-- [ ] Catat audit saat: submit, verify, reject, edit transaksi terverifikasi, soft delete transaksi terverifikasi (8.2).
-- [ ] `old_values`/`new_values` JSONB berisi field yang berubah; `reason` dari atribut sementara model (mis. `$transaction->audit_reason`) — bukan dari Observer langsung.
-- [ ] Alasan wajib sebelum simpan untuk edit/hapus terverifikasi (AC-11.2) — validasi di Form Request, bukan hanya UI.
-- [ ] `AuditLogController@index` (khusus Ketua) + filter transaksi/aksi/pengguna/tanggal.
-- [ ] Halaman PG-10: tabel log, ID/JSON pakai JetBrains Mono, detail old→new.
-- [ ] Tidak ada route ubah/hapus log; tidak ada tombol di UI (AC-11.4, TC-S14).
-- [ ] Bendahara akses `/audit-logs` → 403 (AC-11.3).
-- [ ] Feature test: TC-17, TC-18, TC-19.
+- [x] `TransactionObserver` pada `Transaction` (updated, deleted, restored bila ada).
+- [x] Catat audit saat: submit, verify, reject, edit transaksi terverifikasi, soft delete transaksi terverifikasi (8.2).
+- [x] `old_values`/`new_values` JSONB berisi field yang berubah; `reason` dari atribut sementara model (mis. `$transaction->audit_reason`) — bukan dari Observer langsung.
+- [x] Alasan wajib sebelum simpan untuk edit/hapus terverifikasi (AC-11.2) — validasi di Form Request, bukan hanya UI.
+- [x] `AuditLogController@index` (khusus Ketua) + filter transaksi/aksi/pengguna/tanggal.
+- [x] Halaman PG-10: tabel log, ID/JSON pakai JetBrains Mono, detail old→new.
+- [x] Tidak ada route ubah/hapus log; tidak ada tombol di UI (AC-11.4, TC-S14).
+- [x] Bendahara akses `/audit-logs` → 403 (AC-11.3).
+- [x] Feature test: TC-17, TC-18, TC-19.
 
-**DoD F11:** AC-11.1…AC-11.4 lulus; setiap perubahan transaksi terverifikasi punya jejak lengkap; TC-17–19 hijau.
+**DoD F11:** AC-11.1…AC-11.4 lulus; setiap perubahan transaksi terverifikasi punya jejak lengkap; TC-17–19 hijau. — **Terpenuhi.**
+
+**Catatan F11**
+- `App\Observers\TransactionObserver` didaftarkan di `AppServiceProvider@boot`; ia menulis `transaction_audit_logs` pada event `updated` dan `deleted`.
+- Pelaku dan alasan tidak dibaca dari request di dalam Observer. `TransactionService` memanggil `$transaction->withAudit($user, $reason)` sehingga Observer hanya menulis log ketika konteks audit memang diset — seeder/import tidak mengotori jejak.
+- Aksi ditentukan dari transisi status: `draft/ditolak → menunggu` = `submitted`, `menunggu → terverifikasi` = `verified`, `menunggu → ditolak` = `rejected`, `terverifikasi → menunggu` = `updated`, dan soft delete terverifikasi = `deleted`.
+- `old_values` diambil dari snapshot `originalAuditSnapshot()` pada event `updating`, sedangkan `new_values` dari `auditSnapshot()` setelah perubahan — lengkap dengan `amount`, `transaction_date`, `description`, `status`, kategori, dan jenis.
+- Validasi alasan ≥10 karakter untuk edit/hapus transaksi terverifikasi tetap di `UpdateTransactionRequest`/`DeleteTransactionRequest` (lapisan service juga memeriksa), jadi request langsung tanpa alasan ditolak sebelum tersimpan (TC-17).
+- `AuditLogController@index` khusus Ketua (policy `TransactionAuditLogPolicy@viewAny`) dengan filter kata kunci keterangan, aksi, pelaku, ID transaksi, dan rentang tanggal; data transaksi yang sudah soft delete tetap ditampilkan lewat `withTrashed()`.
+- Halaman `/audit-logs` menampilkan tabel log, badge aksi, ringkasan perubahan, alasan, serta panel JSON nilai lama/baru dalam font JetBrains Mono. Tidak ada route/tombol ubah atau hapus log (AC-11.4).
+- Ditemukan dan diperbaiki bug Blade yang sama seperti F10: blok `@push('scripts')` di `transactions/show.blade.php` berada setelah `</x-app-layout>` sehingga skrip dropzone/pratinjau tidak pernah dirender; blok dipindah ke dalam slot layout.
+- Smoke test live via Caddy: Bendahara mendapat 403 pada `/audit-logs`; Ketua melihat empty state lalu log `submitted`, `verified`, `updated` (Rp 150.000 → Rp 160.000 + alasan), dan `deleted` (soft delete + alasan), serta filter aksi/kata kunci berfungsi.
+- `php artisan test` **156 lulus (713 assertions)**; `pint --test` **91 file bersih**.
 
 ---
 

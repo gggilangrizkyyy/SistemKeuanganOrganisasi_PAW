@@ -95,6 +95,51 @@ class Transaction extends Model
     }
 
     /**
+     * Konteks sementara untuk Observer: pelaku dan alasan perubahan.
+     * Tidak disimpan sebagai kolom; diisi tepat sebelum save().
+     */
+    public ?User $auditUser = null;
+
+    public ?string $auditReason = null;
+
+    /**
+     * Snapshot atribut sebelum perubahan, diisi Observer pada event updating.
+     *
+     * @var array<string, mixed>|null
+     */
+    public ?array $auditOldValues = null;
+
+    /**
+     * Tandai pelaku (dan alasan) agar Observer menulis jejak audit.
+     */
+    public function withAudit(User $user, ?string $reason = null): static
+    {
+        $this->auditUser = $user;
+        $this->auditReason = $reason;
+
+        return $this;
+    }
+
+    /**
+     * Snapshot nilai sebelum perubahan (dipakai Observer).
+     *
+     * @return array<string, mixed>
+     */
+    public function originalAuditSnapshot(): array
+    {
+        $date = $this->getOriginal('transaction_date');
+
+        return [
+            'category_id' => $this->getOriginal('category_id'),
+            'type' => $this->getOriginal('type'),
+            'amount' => (string) $this->getOriginal('amount'),
+            'transaction_date' => $date?->toDateString(),
+            'description' => $this->getOriginal('description'),
+            'status' => $this->getOriginal('status'),
+        ];
+    }
+
+    /**
      * @var list<string>
      */
     protected $fillable = [

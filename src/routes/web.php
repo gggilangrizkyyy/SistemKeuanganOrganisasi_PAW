@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AttachmentController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ReportController;
@@ -102,6 +103,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/verifikasi/{transaction}/tolak', [VerificationController::class, 'reject'])
             ->whereNumber('transaction')
             ->name('verifications.reject');
+
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])
+            ->name('audit-logs.index');
     });
 });
 

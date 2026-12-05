@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use App\Models\Transaction;
-use App\Models\TransactionAuditLog;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -52,8 +51,6 @@ class TransactionService
             $this->ensureReason($reason, 'Alasan perubahan wajib diisi minimal 10 karakter untuk transaksi terverifikasi.');
         }
 
-        $before = $transaction->auditSnapshot();
-
         $transaction->fill([
             'category_id' => $data['category_id'],
             'type' => $data['type'],
@@ -71,11 +68,12 @@ class TransactionService
         }
 
         $transaction->rejection_reason = null;
-        $transaction->save();
 
         if ($requiresReason) {
-            $this->recordAudit($transaction, $user, TransactionAuditLog::ACTION_UPDATED, $before, $reason);
+            $transaction->withAudit($user, $reason);
         }
+
+        $transaction->save();
 
         return $transaction->refresh();
     }
@@ -95,16 +93,8 @@ class TransactionService
             $this->ensureReason($reason, 'Alasan penghapusan wajib diisi minimal 10 karakter untuk transaksi terverifikasi.');
         }
 
-        if ($wasVerified) {
-            $this->recordAudit(
-                $transaction,
-                $user,
-                TransactionAuditLog::ACTION_DELETED,
-                $transaction->auditSnapshot(),
-                $reason,
-            );
-        }
-
+        // Observer mencatat aksi "deleted" hanya untuk transaksi terverifikasi.
+        $transaction->withAudit($user, $reason);
         $transaction->delete();
     }
 
@@ -123,14 +113,12 @@ class TransactionService
             ]);
         }
 
-        $before = $transaction->auditSnapshot();
+        $transaction->withAudit($user);
 
         $transaction->update([
             'status' => Transaction::STATUS_MENUNGGU_VERIFIKASI,
             'rejection_reason' => null,
         ]);
-
-        $this->recordAudit($transaction, $user, TransactionAuditLog::ACTION_SUBMITTED, $before);
 
         return $transaction->refresh();
     }
@@ -144,7 +132,8 @@ class TransactionService
     {
         return DB::transaction(function () use ($transaction, $user): Transaction {
             $locked = $this->lockPending($transaction, 'diverifikasi');
-            $before = $locked->auditSnapshot();
+
+            $locked->withAudit($user);
 
             $locked->update([
                 'status' => Transaction::STATUS_TERVERIFIKASI,
@@ -152,8 +141,6 @@ class TransactionService
                 'verified_at' => now(),
                 'rejection_reason' => null,
             ]);
-
-            $this->recordAudit($locked, $user, TransactionAuditLog::ACTION_VERIFIED, $before);
 
             return $locked->refresh();
         });
@@ -168,7 +155,8 @@ class TransactionService
 
         return DB::transaction(function () use ($transaction, $user, $reason): Transaction {
             $locked = $this->lockPending($transaction, 'ditolak');
-            $before = $locked->auditSnapshot();
+
+            $locked->withAudit($user, trim((string) $reason));
 
             $locked->update([
                 'status' => Transaction::STATUS_DITOLAK,
@@ -176,8 +164,6 @@ class TransactionService
                 'verified_by' => null,
                 'verified_at' => null,
             ]);
-
-            $this->recordAudit($locked, $user, TransactionAuditLog::ACTION_REJECTED, $before, trim((string) $reason));
 
             return $locked->refresh();
         });
@@ -198,25 +184,6 @@ class TransactionService
         }
 
         return $locked;
-    }
-
-    /**
-     * @param  array<string, mixed>  $before
-     */
-    private function recordAudit(
-        Transaction $transaction,
-        User $user,
-        string $action,
-        array $before,
-        ?string $reason = null,
-    ): void {
-        $transaction->auditLogs()->create([
-            'user_id' => $user->id,
-            'action' => $action,
-            'old_values' => $before,
-            'new_values' => $transaction->auditSnapshot(),
-            'reason' => $reason,
-        ]);
     }
 
     private function ensureReason(?string $reason, string $message): void

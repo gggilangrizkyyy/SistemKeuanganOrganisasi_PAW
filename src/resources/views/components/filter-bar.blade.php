@@ -22,6 +22,13 @@
             </button>
         </div>
 
+        @if ($errors->any())
+            <div class="alert alert-danger mt-3 mb-0" role="alert">
+                <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
+                {{ $errors->first() }}
+            </div>
+        @endif
+
         <div class="collapse d-lg-block mt-3 mt-lg-2" id="{{ $id }}">
             @if ($action)
                 <form method="{{ $method }}" action="{{ $action }}" role="search" novalidate>

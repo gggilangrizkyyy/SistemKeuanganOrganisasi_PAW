@@ -66,12 +66,12 @@
 
         <div class="col-6 col-lg-2">
             <label for="dateFrom" class="form-label">Dari tanggal</label>
-            <input type="date" id="dateFrom" name="date_from" value="{{ $filters['date_from'] ?? '' }}" class="form-control">
+            <input type="date" id="dateFrom" name="date_from" value="{{ $filters['date_from'] ?? '' }}" class="form-control @error('date_from') is-invalid @enderror">
         </div>
 
         <div class="col-6 col-lg-2">
             <label for="dateTo" class="form-label">Sampai tanggal</label>
-            <input type="date" id="dateTo" name="date_to" value="{{ $filters['date_to'] ?? '' }}" class="form-control">
+            <input type="date" id="dateTo" name="date_to" value="{{ $filters['date_to'] ?? '' }}" class="form-control @error('date_to') is-invalid @enderror">
         </div>
 
         <div class="col-12 col-lg-2 d-flex flex-wrap gap-2">

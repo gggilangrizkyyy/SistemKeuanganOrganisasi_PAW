@@ -29,6 +29,13 @@ class TransactionController extends Controller
             'category_id' => ['nullable', 'integer', 'exists:categories,id'],
             'date_from' => ['nullable', 'date'],
             'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
+        ], [
+            'date_from.date' => 'Format tanggal awal tidak valid.',
+            'date_to.date' => 'Format tanggal akhir tidak valid.',
+            'date_to.after_or_equal' => 'Tanggal akhir tidak boleh lebih awal dari tanggal awal.',
+            'type.in' => 'Jenis transaksi yang dipilih tidak valid.',
+            'status.in' => 'Status transaksi yang dipilih tidak valid.',
+            'category_id.exists' => 'Kategori yang dipilih tidak ditemukan.',
         ]);
 
         $search = trim((string) ($filters['q'] ?? ''));

@@ -418,14 +418,23 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F12 — Pencarian & Filter Final (FR-09)
 
-- [ ] Pastikan filter bar lengkap: tanggal awal/akhir, kategori, status, jenis, kata kunci.
-- [ ] Validasi tanggal filter (awal ≤ akhir) dengan pesan jelas.
-- [ ] Filter bertahan saat paginasi & saat berpindah status (query string).
-- [ ] Tombol "Reset filter".
-- [ ] Uji dengan 100+ transaksi dummy: hasil tepat, ≤15 query per halaman (NFR-02).
-- [ ] Feature test TC-23 lengkap (kombinasi semua filter).
+- [x] Pastikan filter bar lengkap: tanggal awal/akhir, kategori, status, jenis, kata kunci.
+- [x] Validasi tanggal filter (awal ≤ akhir) dengan pesan jelas.
+- [x] Filter bertahan saat paginasi & saat berpindah status (query string).
+- [x] Tombol "Reset filter".
+- [x] Uji dengan 100+ transaksi dummy: hasil tepat, ≤15 query per halaman (NFR-02).
+- [x] Feature test TC-23 lengkap (kombinasi semua filter).
 
-**DoD F12:** AC-09.1…AC-09.5 lulus; TC-23 hijau.
+**DoD F12:** AC-09.1…AC-09.5 lulus; TC-23 hijau. — **Terpenuhi.**
+
+**Catatan F12**
+- Filter di `TransactionController@index` mencakup kata kunci keterangan, jenis, status, kategori, tanggal awal, dan tanggal akhir; semua kombinasi memakai query Eloquent berparameter sehingga aman dari injeksi (AC-09.5).
+- Validasi rentang tanggal memakai `after_or_equal` dengan pesan Bahasa Indonesia. `x-filter-bar` kini menampilkan alert error di atas form agar pesan tetap terlihat meskipun panel filter sedang diciutkan di mobile.
+- Paginasi memakai `withQueryString()`; tautan halaman membawa seluruh filter. Tombol **Reset** mengarah ke daftar tanpa query string.
+- Empty state membedakan "Data tidak ditemukan" (filter aktif) dari "Belum ada transaksi pada periode ini" (tanpa filter) — AC-09.3.
+- Uji beban: 120 transaksi dummy + kombinasi filter tetap di bawah 15 query per halaman (NFR-02); 90 hasil terverifikasi dihitung tepat.
+- Smoke test live via Caddy: kombinasi jenis=pengeluaran, status=terverifikasi, dan rentang 1–15 Oktober 2026 hanya menampilkan 2 transaksi yang cocok; nilai filter bertahan di form; pencarian tanpa hasil dan input `' OR 1=1 --` diperlakukan sebagai teks biasa; rentang tanggal terbalik menampilkan pesan validasi.
+- `php artisan test` **163 lulus (762 assertions)**; `pint --test` **92 file bersih**.
 
 ---
 

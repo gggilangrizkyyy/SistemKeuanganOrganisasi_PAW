@@ -3,6 +3,7 @@
 use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\VerificationController;
 use App\Models\Role;
@@ -34,6 +35,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/transactions/{transaction}', [TransactionController::class, 'show'])
         ->whereNumber('transaction')
         ->name('transactions.show');
+
+    // Laporan & grafik: kedua role (FR-07).
+    Route::get('/laporan', [ReportController::class, 'index'])
+        ->name('reports.index');
 
     // Bukti: unduh/pratinjau untuk kedua role (PG-07, PG-08).
     Route::get('/attachments/{attachment}', [AttachmentController::class, 'show'])

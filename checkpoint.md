@@ -362,19 +362,29 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F10 — Laporan & Grafik (FR-07)
 
-- [ ] `ReportController@index`: validasi periode (awal ≤ akhir, AC-07.4), default bulan berjalan.
-- [ ] Ringkasan: total pemasukan, total pengeluaran, saldo akhir periode — hanya transaksi terverifikasi (AC-07.2).
-- [ ] Tabel rincian transaksi terverifikasi + paginasi.
-- [ ] Data grafik dikirim via `@json` (tanpa API terpisah, PRD 12).
-- [ ] Grafik batang pemasukan vs pengeluaran per bulan (warna `#2E7D5B`/`#C84B4B`, dark `#4CAF82`/`#E56B6B`, `borderRadius: 6`).
-- [ ] Grafik donat komposisi pengeluaran per kategori (palet hangat design 4.6).
-- [ ] `responsive: true` + `maintainAspectRatio: false` dalam wadah tinggi tetap (AC-10.4).
-- [ ] Listener `themeChanged` memperbarui tick/grid/legend chart (design 4.6).
-- [ ] Empty state "Belum ada data pada periode ini" tanpa error (AC-07.3).
-- [ ] Layout: batang `col-lg-8`, donat `col-lg-4` di desktop; menumpuk di tablet/mobile.
-- [ ] Feature test: TC-21, TC-22.
+- [x] `ReportController@index`: validasi periode (awal ≤ akhir, AC-07.4), default bulan berjalan.
+- [x] Ringkasan: total pemasukan, total pengeluaran, saldo akhir periode — hanya transaksi terverifikasi (AC-07.2).
+- [x] Tabel rincian transaksi terverifikasi + paginasi.
+- [x] Data grafik dikirim via `@json` (tanpa API terpisah, PRD 12).
+- [x] Grafik batang pemasukan vs pengeluaran per bulan (warna `#2E7D5B`/`#C84B4B`, dark `#4CAF82`/`#E56B6B`, `borderRadius: 6`).
+- [x] Grafik donat komposisi pengeluaran per kategori (palet hangat design 4.6).
+- [x] `responsive: true` + `maintainAspectRatio: false` dalam wadah tinggi tetap (AC-10.4).
+- [x] Listener `themeChanged` memperbarui tick/grid/legend chart (design 4.6).
+- [x] Empty state "Belum ada data pada periode ini" tanpa error (AC-07.3).
+- [x] Layout: batang `col-lg-8`, donat `col-lg-4` di desktop; menumpuk di tablet/mobile.
+- [x] Feature test: TC-21, TC-22.
 
-**DoD F10:** AC-07.1…AC-07.4 lulus; total laporan = hitung manual; TC-21/22 hijau.
+**DoD F10:** AC-07.1…AC-07.4 lulus; total laporan = hitung manual; TC-21/22 hijau. — **Terpenuhi.**
+
+**Catatan F10**
+- `ReportController@index` memvalidasi `date_from`/`date_to` (`after_or_equal`) dan default ke awal/akhir bulan berjalan; semua angka dihitung dari query `verified()->byPeriod(...)`, tidak ada logika bisnis di Blade (NFR-06).
+- Ringkasan laporan (pemasukan, pengeluaran, saldo akhir) dan tabel rincian memakai transaksi `terverifikasi` pada periode saja; draft, menunggu, dan ditolak tidak dihitung (AC-07.2).
+- Grafik batang menampilkan maksimum 12 bulan terakhir dari periode agar tetap terbaca; grafik donat mengelompokkan pengeluaran per kategori dan diurutkan menurun.
+- Data grafik dikirim sebagai `@json` di `@push('scripts')` (tanpa endpoint API), dengan `responsive: true`, `maintainAspectRatio: false`, dan wadah `.chart-frame` setinggi `320px` (AC-10.4).
+- Listener `themeChanged` menyesuaikan warna tick/grid/legend serta warna batang terang/gelap (`#2E7D5B`/`#C84B4B` → `#4CAF82`/`#E56B6B`).
+- Ditemukan dan diperbaiki bug Blade: `@push('scripts')` yang diletakkan setelah `</x-app-layout>` tidak pernah dirender; blok dipindah ke dalam slot layout. Litbang ini juga memastikan Chart.js termuat dari CDN yang sudah ada.
+- Smoke test live via Caddy: default bulan berjalan menampilkan empty state, periode 1–31 Oktober 2026 menampilkan pemasukan **Rp 2.500.000**, pengeluaran **Rp 1.250.000**, saldo akhir **Rp 1.250.000**, dua kanvas grafik, dan rincian hanya transaksi terverifikasi; rentang terbalik ditolak validasi.
+- `php artisan test` **144 lulus (637 assertions)**; `pint --test` **87 file bersih**.
 
 ---
 

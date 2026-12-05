@@ -38,6 +38,15 @@ return [
             'report' => false,
         ],
 
+        // Bukti transaksi bersifat privat: hanya diakses lewat route ber-otorisasi.
+        'private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private'),
+            'serve' => false,
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

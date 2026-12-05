@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TransactionController;
 use App\Models\Role;
@@ -32,6 +33,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/transactions/{transaction}', [TransactionController::class, 'show'])
         ->whereNumber('transaction')
         ->name('transactions.show');
+
+    // Bukti: unduh/pratinjau untuk kedua role (PG-07, PG-08).
+    Route::get('/attachments/{attachment}', [AttachmentController::class, 'show'])
+        ->whereNumber('attachment')
+        ->name('attachments.show');
 
     /*
      * Hanya Bendahara: CRUD kategori, transaksi, dan bukti.
@@ -67,6 +73,14 @@ Route::middleware('auth')->group(function () {
         Route::post('/transactions/{transaction}/submit', [TransactionController::class, 'submit'])
             ->whereNumber('transaction')
             ->name('transactions.submit');
+
+        // Bukti: unggah/hapus hanya Bendahara pada draft/ditolak (Policy: upload).
+        Route::post('/transactions/{transaction}/attachments', [AttachmentController::class, 'store'])
+            ->whereNumber('transaction')
+            ->name('attachments.store');
+        Route::delete('/attachments/{attachment}', [AttachmentController::class, 'destroy'])
+            ->whereNumber('attachment')
+            ->name('attachments.destroy');
     });
 
     /*

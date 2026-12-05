@@ -38,13 +38,14 @@
     @endif
 
     <div class="row g-3">
-        <div class="col-12 col-lg-8">
-            <div class="card">
+        {{-- Kolom kiri: Detail & Aksi (col-lg-5) --}}
+        <div class="col-12 col-lg-5">
+            <div class="card h-100">
                 <div class="card-header">
                     <h2 class="h6 fw-semibold mb-0">Detail Transaksi</h2>
                 </div>
                 <div class="card-body">
-                    <dl class="row mb-0">
+                    <dl class="row mb-3">
                         <dt class="col-sm-4">Tanggal</dt>
                         <dd class="col-sm-8 tabular-nums">{{ \App\Support\Formatters::date($transaction->transaction_date) }}</dd>
 
@@ -82,40 +83,6 @@
                         @endif
                     </dl>
                 </div>
-            </div>
-
-            <div class="card mt-3">
-                <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <h2 class="h6 fw-semibold mb-0">Bukti Transaksi</h2>
-                    <span class="small text-body-secondary">{{ $transaction->attachments->count() }} berkas</span>
-                </div>
-
-                @if ($transaction->attachments->isEmpty())
-                    <x-empty-state
-                        icon="bi-paperclip"
-                        title="Belum ada bukti"
-                        message="Transaksi memerlukan minimal satu bukti sebelum dapat diajukan untuk verifikasi."
-                        class="py-4"
-                    />
-                @else
-                    <ul class="list-group list-group-flush">
-                        @foreach ($transaction->attachments as $attachment)
-                            <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2">
-                                <div class="d-flex align-items-center gap-2">
-                                    <i class="bi {{ str_starts_with((string) $attachment->mime_type, 'image/') ? 'bi-file-earmark-image' : 'bi-file-earmark-pdf' }} fs-5" aria-hidden="true"></i>
-                                    <div>
-                                        <div class="fw-semibold">{{ $attachment->original_name }}</div>
-                                        <div class="small text-body-secondary">
-                                            {{ $attachment->human_size }}
-                                            · diunggah {{ $attachment->uploader?->name ?? '—' }}
-                                            · {{ \App\Support\Formatters::dateTime($attachment->created_at) }}
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                        @endforeach
-                    </ul>
-                @endif
             </div>
 
             @if ($canViewAudit)
@@ -165,69 +132,208 @@
             @endif
         </div>
 
-        <div class="col-12 col-lg-4">
-            <div class="card">
-                <div class="card-header">
-                    <h2 class="h6 fw-semibold mb-0">Aksi</h2>
+        {{-- Kolom kanan: Pratinjau Bukti + Dropzone (col-lg-7) --}}
+        <div class="col-12 col-lg-7">
+            <div class="card h-100">
+                <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <h2 class="h6 fw-semibold mb-0">Pratinjau Bukti</h2>
+                    <span class="small text-body-secondary">
+                        {{ $transaction->attachments->count() }} berkas
+                        <span class="text-body-tertiary">· maks. 3</span>
+                    </span>
                 </div>
-                <div class="card-body d-grid gap-2">
-                    @can('update', $transaction)
-                        <a href="{{ route('transactions.edit', $transaction) }}" class="btn btn-primary">
-                            <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Ubah Transaksi
-                        </a>
-                    @endcan
 
-                    @if (in_array($transaction->status, [\App\Models\Transaction::STATUS_DRAFT, \App\Models\Transaction::STATUS_DITOLAK], true))
-                        @if ($transaction->attachments->isNotEmpty())
-                            <form method="POST" action="{{ route('transactions.submit', $transaction) }}" data-confirm="Ajukan transaksi ini untuk verifikasi?">
-                                @csrf
-                                <button type="submit" class="btn btn-success w-100">
-                                    <i class="bi bi-send-check me-1" aria-hidden="true"></i> Ajukan Verifikasi
-                                </button>
-                            </form>
-                        @else
-                            <button type="button" class="btn btn-success" disabled>
-                                <i class="bi bi-send-check me-1" aria-hidden="true"></i> Ajukan Verifikasi
-                            </button>
-                            <p class="small text-body-secondary mb-0">
-                                Tambahkan minimal satu bukti transaksi sebelum mengajukan verifikasi.
-                            </p>
-                        @endif
+                <div class="card-body d-flex flex-column">
+                    {{-- Nav tab untuk multi-lampiran --}}
+                    @if ($transaction->attachments->count() > 1)
+                        <ul class="nav nav-tabs mb-3" role="tablist" id="attachmentTabs">
+                            @foreach ($transaction->attachments as $index => $attachment)
+                                <li class="nav-item" role="presentation">
+                                    <button
+                                        class="nav-link {{ $index === 0 ? 'active' : '' }}"
+                                        data-bs-toggle="tab"
+                                        data-bs-target="#attachment-{{ $attachment->id }}"
+                                        type="button"
+                                        role="tab"
+                                        aria-selected="{{ $index === 0 ? 'true' : 'false' }}"
+                                    >
+                                        <i class="bi {{ str_starts_with((string) $attachment->mime_type, 'image/') ? 'bi-file-earmark-image' : 'bi-file-earmark-pdf' }} me-1" aria-hidden="true"></i>
+                                        {{ Str::limit($attachment->original_name, 20) }}
+                                    </button>
+                                </li>
+                            @endforeach
+                        </ul>
                     @endif
 
-                    @can('delete', $transaction)
-                        @if ($transaction->status === \App\Models\Transaction::STATUS_TERVERIFIKASI)
-                            <button
-                                type="button"
-                                class="btn btn-outline-danger"
-                                data-bs-toggle="modal"
-                                data-bs-target="#deleteTransactionModal"
+                    {{-- Panel pratinjau --}}
+                    <div class="tab-content flex-grow-1" id="attachmentTabContent">
+                        @foreach ($transaction->attachments as $index => $attachment)
+                            <div
+                                class="tab-pane fade {{ $index === 0 ? 'show active' : '' }}"
+                                id="attachment-{{ $attachment->id }}"
+                                role="tabpanel"
+                                aria-labelledby="attachment-{{ $attachment->id }}-tab"
                             >
-                                <i class="bi bi-trash me-1" aria-hidden="true"></i> Hapus Transaksi
-                            </button>
-                        @else
-                            <form method="POST" action="{{ route('transactions.destroy', $transaction) }}" data-confirm="Hapus transaksi ini? Data akan dihapus dari daftar dan saldo.">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-outline-danger w-100">
-                                    <i class="bi bi-trash me-1" aria-hidden="true"></i> Hapus Transaksi
-                                </button>
-                            </form>
-                        @endif
-                    @endcan
+                                @php
+                                    $isImage = str_starts_with((string) $attachment->mime_type, 'image/');
+                                    $isPdf = $attachment->mime_type === 'application/pdf';
+                                    $previewUrl = route('attachments.show', $attachment);
+                                @endphp
 
-                    @cannot('update', $transaction)
-                        @if ($transaction->status === \App\Models\Transaction::STATUS_MENUNGGU_VERIFIKASI)
-                            <p class="small text-body-secondary mb-0">
-                                Menunggu keputusan Ketua/Pengawas sebelum dapat diubah atau dihapus.
-                            </p>
+                                @if ($isImage)
+                                    <div class="text-center" style="max-height: 420px; overflow: auto;">
+                                        <img
+                                            src="{{ $previewUrl }}"
+                                            alt="Pratinjau bukti: {{ $attachment->original_name }}"
+                                            class="img-fluid border rounded"
+                                            style="max-height: 420px; object-fit: contain;"
+                                        >
+                                    </div>
+                                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                                        <a
+                                            href="{{ $previewUrl }}"
+                                            class="btn btn-primary"
+                                            target="_blank"
+                                            rel="noopener"
+                                            aria-label="Buka gambar di tab baru"
+                                        >
+                                            <i class="bi bi-arrow-up-right-square me-1" aria-hidden="true"></i> Buka di Tab Baru
+                                        </a>
+                                        <a
+                                            href="{{ $previewUrl }}"
+                                            class="btn btn-outline-primary"
+                                            download
+                                            aria-label="Unduh bukti asli"
+                                        >
+                                            <i class="bi bi-download me-1" aria-hidden="true"></i> Unduh Asli
+                                        </a>
+                                    </div>
+
+                                @elseif ($isPdf)
+                                    <div class="ratio ratio-16x10" style="max-height: 480px;">
+                                        <iframe
+                                            src="{{ $previewUrl }}"
+                                            class="w-100 rounded border"
+                                            title="Pratinjau Bukti PDF: {{ $attachment->original_name }}"
+                                            loading="lazy"
+                                        ></iframe>
+                                    </div>
+                                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                                        <a
+                                            href="{{ $previewUrl }}"
+                                            class="btn btn-primary"
+                                            target="_blank"
+                                            rel="noopener"
+                                            aria-label="Buka PDF di tab baru"
+                                        >
+                                            <i class="bi bi-arrow-up-right-square me-1" aria-hidden="true"></i> Buka di Tab Baru
+                                        </a>
+                                        <a
+                                            href="{{ $previewUrl }}"
+                                            class="btn btn-outline-primary"
+                                            download
+                                            aria-label="Unduh PDF asli"
+                                        >
+                                            <i class="bi bi-download me-1" aria-hidden="true"></i> Unduh Asli
+                                        </a>
+                                    </div>
+
+                                @else
+                                    <div class="text-center py-5">
+                                        <i class="bi bi-file-earmark fs-1 text-body-tertiary" aria-hidden="true"></i>
+                                        <p class="mt-2 mb-1 fw-semibold">{{ $attachment->original_name }}</p>
+                                        <p class="text-body-secondary small mb-3">
+                                            Tipe berkas tidak didukung untuk pratinjau inline.
+                                        </p>
+                                        <a
+                                            href="{{ $previewUrl }}"
+                                            class="btn btn-primary"
+                                            aria-label="Unduh {{ $attachment->original_name }}"
+                                        >
+                                            <i class="bi bi-download me-1" aria-hidden="true"></i> Unduh Berkas
+                                        </a>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+
+                        @if ($transaction->attachments->isEmpty())
+                            <div class="tab-pane fade show active" id="attachment-empty" role="tabpanel">
+                                <x-empty-state
+                                    icon="bi-paperclip"
+                                    title="Belum ada bukti"
+                                    message="Transaksi memerlukan minimal satu bukti sebelum dapat diajukan untuk verifikasi."
+                                    class="py-5"
+                                />
+                            </div>
                         @endif
-                    @endcannot
+                    </div>
+
+                    {{-- Dropzone untuk unggah bukti (hanya Bendahara, draft/ditolak) --}}
+                    @can('upload', $transaction)
+                        @if ($transaction->attachments->count() < 3)
+                            <form
+                                method="POST"
+                                action="{{ route('attachments.store', $transaction) }}"
+                                enctype="multipart/form-data"
+                                class="dropzone mt-auto pt-3"
+                                id="attachmentDropzone"
+                            >
+                                @csrf
+
+                                <div class="dropzone-area border border-2 border-dashed rounded-3 p-4 text-center"
+                                     style="background-color: var(--app-surface-subtle); cursor: pointer;"
+                                     role="button"
+                                     tabindex="0"
+                                     aria-label="Area unggah bukti transaksi"
+                                >
+                                    <input
+                                        type="file"
+                                        name="file"
+                                        id="attachmentFileInput"
+                                        accept=".jpg,.jpeg,.png,.pdf"
+                                        class="d-none"
+                                        aria-describedby="dropzoneHint"
+                                    >
+
+                                    <i class="bi bi-cloud-upload fs-1 text-body-tertiary mb-2" aria-hidden="true"></i>
+                                    <p class="fw-semibold mb-1">Seret & lepas berkas di sini, atau klik untuk pilih</p>
+                                    <p id="dropzoneHint" class="small text-body-secondary mb-3">
+                                        Format: JPG, PNG, atau PDF · Maksimal 2 MB per berkas · Maksimal 3 berkas
+                                    </p>
+
+                                    @error('file')
+                                        <div class="alert alert-danger py-2 mb-0" role="alert">
+                                            <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+
+                                <div class="d-grid mt-3">
+                                    <button type="submit" class="btn btn-success" id="attachmentSubmitBtn" disabled>
+                                        <i class="bi bi-upload me-1" aria-hidden="true"></i> Unggah Bukti
+                                    </button>
+                                </div>
+                            </form>
+                        @else
+                            <div class="alert alert-info mt-auto" role="status">
+                                <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                                Maksimal 3 berkas per transaksi telah tercapai.
+                            </div>
+                        @endif
+                    @else
+                        <div class="alert alert-secondary mt-auto" role="status">
+                            <i class="bi bi-lock me-1" aria-hidden="true"></i>
+                            Unggah bukti hanya dapat dilakukan oleh Bendahara pada transaksi draft atau ditolak.
+                        </div>
+                    @endcan
                 </div>
             </div>
         </div>
     </div>
 
+    {{-- Aksi di kolom kiri (sudah ada di atas, dipindahkan ke sini untuk layout 2 kolom) --}}
     @if ($transaction->status === \App\Models\Transaction::STATUS_TERVERIFIKASI)
         <x-confirm-reason-modal
             id="deleteTransactionModal"
@@ -240,3 +346,106 @@
         />
     @endif
 </x-app-layout>
+
+@push('scripts')
+<script>
+(function () {
+    'use strict';
+
+    // Dropzone interactions
+    var dropzone = document.getElementById('attachmentDropzone');
+    var fileInput = document.getElementById('attachmentFileInput');
+    var submitBtn = document.getElementById('attachmentSubmitBtn');
+    var dropzoneArea = dropzone?.querySelector('.dropzone-area');
+    var selectedFile = null;
+
+    function updateSubmitState() {
+        if (submitBtn) {
+            submitBtn.disabled = !selectedFile;
+        }
+        if (dropzoneArea && selectedFile) {
+            dropzoneArea.classList.add('has-file');
+            var nameEl = dropzoneArea.querySelector('.selected-filename');
+            if (!nameEl) {
+                nameEl = document.createElement('p');
+                nameEl.className = 'selected-filename small text-primary mt-2 mb-0';
+                dropzoneArea.appendChild(nameEl);
+            }
+            nameEl.textContent = 'Dipilih: ' + selectedFile.name + ' (' + formatBytes(selectedFile.size) + ')';
+        } else if (dropzoneArea) {
+            dropzoneArea.classList.remove('has-file');
+            var nameEl = dropzoneArea.querySelector('.selected-filename');
+            if (nameEl) nameEl.remove();
+        }
+    }
+
+    function formatBytes(bytes) {
+        if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
+        return (bytes / 1024).toFixed(0) + ' KB';
+    }
+
+    if (dropzoneArea && fileInput) {
+        ['dragenter', 'dragover'].forEach(function (evt) {
+            dropzoneArea.addEventListener(evt, function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzoneArea.classList.add('drag-over');
+            });
+        });
+
+        ['dragleave', 'drop'].forEach(function (evt) {
+            dropzoneArea.addEventListener(evt, function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                dropzoneArea.classList.remove('drag-over');
+            });
+        });
+
+        dropzoneArea.addEventListener('drop', function (e) {
+            var file = e.dataTransfer.files[0];
+            if (file) {
+                fileInput.files = e.dataTransfer.files;
+                selectedFile = file;
+                updateSubmitState();
+            }
+        });
+
+        dropzoneArea.addEventListener('click', function () {
+            fileInput.click();
+        });
+
+        dropzoneArea.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                fileInput.click();
+            }
+        });
+
+        fileInput.addEventListener('change', function () {
+            if (this.files.length) {
+                selectedFile = this.files[0];
+                updateSubmitState();
+            }
+        });
+    }
+
+    // Preview tab handling: update URL hash for deep linking
+    document.querySelectorAll('#attachmentTabs button[data-bs-toggle="tab"]').forEach(function (btn) {
+        btn.addEventListener('shown.bs.tab', function (e) {
+            var target = e.target.getAttribute('data-bs-target');
+            if (target) {
+                history.replaceState(null, '', target);
+            }
+        });
+    });
+
+    // Activate tab from URL hash on load
+    if (window.location.hash) {
+        var tabEl = document.querySelector('#attachmentTabs button[data-bs-target="' + window.location.hash + '"]');
+        if (tabEl) {
+            new bootstrap.Tab(tabEl).show();
+        }
+    }
+})();
+</script>
+@endpush

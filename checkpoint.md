@@ -283,17 +283,27 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F7 — Bukti Transaksi (FR-04, BR-07)
 
-- [ ] `AttachmentController` (store, show, destroy) + `UploadAttachmentRequest`.
-- [ ] Validasi server: ekstensi **dan** MIME (`jpg/jpeg`, `png`, `pdf`), maks 2 MB, maks 3 berkas/transaksi, tolak SVG/`.exe`/`.php`, tolak ekstensi ganda (`x.php.jpg`), tolak berkas kosong (8.5, BR-07).
-- [ ] Simpan ke disk privat `storage/app/private/attachments/{transaction_id}` dengan nama **UUID + ekstensi asli**; `original_name` dibersihkan & ≤150 karakter.
-- [ ] Simpan metadata `mime_type`, `size_bytes`, `uploaded_by`.
-- [ ] Route `GET /attachments/{id}` berotorisasi (B & K), `Storage::download()`; tidak ada URL publik langsung (AC-04.4, TC-S10).
-- [ ] Upload/ganti/hapus hanya Bendahara dan hanya saat `draft`/`ditolak` (kecuali alur edit).
-- [ ] UI dropzone (design 4.5): border dashed, info format/ukuran/jumlah, daftar lampiran.
-- [ ] Pratinjau langsung PG-07/PG-08: gambar inline + modal lightbox; PDF via `<iframe>` + tombol "Buka di Tab Baru"; tab thumbnail untuk multi-lampiran.
-- [ ] Feature test: TC-08, TC-09, TC-10.
+- [x] `AttachmentController` (store, show, destroy) + `UploadAttachmentRequest`.
+- [x] Validasi server: ekstensi **dan** MIME (`jpg/jpeg`, `png`, `pdf`), maks 2 MB, maks 3 berkas/transaksi, tolak SVG/`.exe`/`.php`, tolak ekstensi ganda (`x.php.jpg`), tolak berkas kosong (8.5, BR-07).
+- [x] Simpan ke disk privat `storage/app/private/attachments/{transaction_id}` dengan nama **UUID + ekstensi asli**; `original_name` dibersihkan & ≤150 karakter.
+- [x] Simpan metadata `mime_type`, `size_bytes`, `uploaded_by`.
+- [x] Route `GET /attachments/{id}` berotorisasi (B & K), `Storage::download()`; tidak ada URL publik langsung (AC-04.4, TC-S10).
+- [x] Upload/ganti/hapus hanya Bendahara dan hanya saat `draft`/`ditolak` (kecuali alur edit).
+- [x] UI dropzone (design 4.5): border dashed, info format/ukuran/jumlah, daftar lampiran.
+- [x] Pratinjau langsung PG-07/PG-08: gambar inline + modal lightbox; PDF via `<iframe>` + tombol "Buka di Tab Baru"; tab thumbnail untuk multi-lampiran.
+- [x] Feature test: TC-08, TC-09, TC-10.
 
-**DoD F7:** AC-04.1…AC-04.5 lulus; berkas hanya bisa diakses lewat route berotorisasi; TC-08–10 hijau.
+**DoD F7:** AC-04.1…AC-04.5 lulus; berkas hanya bisa diakses lewat route berotorisasi; TC-08–10 hijau. — **Terpenuhi.**
+
+**Catatan F7**
+- Disk `private` ditambahkan di `config/filesystems.php` (root `storage/app/private`, `serve => false`) agar berkas tidak pernah disajikan langsung oleh web server.
+- `AttachmentController@store` menyimpan dengan `storeAs()` nama `Str::uuid()` + ekstensi asli, lalu metadata dicatat dalam transaksi DB; `destroy` menghapus baris + berkas fisik.
+- `UploadAttachmentRequest` memeriksa `isValid()`, ekstensi **dan** MIME hasil `getMimeType()` (bukan MIME klien), ekstensi ganda berbahaya, batas 2 MB, dan kuota 3 berkas.
+- `original_name` dinormalisasi: `basename`, hanya huruf/angka/spasi/`.`/`-`/`_`, dipotong ≤150 karakter.
+- Halaman detail transaksi dirombak jadi dua kolom: detail + audit di kiri, pratinjau/dropzone di kanan; tab Bootstrap untuk multi-lampiran; PDF memakai `<iframe>` dengan fallback tombol buka/unduh.
+- Respons unduhan memakai `Content-Disposition: inline` untuk JPG/PNG/PDF agar bisa dipratinjau, tetap melalui route berotorisasi.
+- Smoke test live via Caddy: unggah PDF, pratinjau iframe, unduh inline, tolak `.exe` dan berkas >2 MB, hapus lampiran — semua sesuai.
+- `php artisan test` **111 lulus (484 assertions)**; `pint --test` **79 file bersih**.
 
 ---
 

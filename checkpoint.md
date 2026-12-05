@@ -335,18 +335,28 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F9 — Saldo Otomatis & Dashboard (FR-06, BR-04)
 
-- [ ] `BalanceService`: `balance()` = Σ pemasukan terverifikasi − Σ pengeluaran terverifikasi, hanya `deleted_at IS NULL` (BR-04); tanpa kolom saldo tersimpan (AC-06 alur normal).
-- [ ] Metode pendukung: `incomeThisMonth()`, `expenseThisMonth()`, `pendingCount()`, `needsActionCount()`.
-- [ ] Dashboard PG-02 sesuai role:
-  - [ ] Bendahara: saldo, pemasukan/pengeluaran bulan ini, jumlah draft+ditolak yang perlu ditindaklanjuti.
-  - [ ] Ketua: saldo, pemasukan/pengeluaran, jumlah menunggu verifikasi + tombol "Periksa Sekarang".
-- [ ] KPI card 4 kolom (`col-12 col-sm-6 col-xl-3`), aksen `border-start border-4`, nominal `tabular-nums`.
-- [ ] Saldo negatif: kartu berubah alert merah lembut + ikon + teks "Saldo kas saat ini negatif" (A-03).
-- [ ] 5 transaksi terbaru di dashboard.
-- [ ] Pastikan edit transaksi terverifikasi langsung mengeluarkannya dari saldo (AC-06.3); soft delete juga (AC-06.4).
-- [ ] Feature test: TC-15, TC-16 (dan cek TC-17/18 saldo).
+- [x] `BalanceService`: `balance()` = Σ pemasukan terverifikasi − Σ pengeluaran terverifikasi, hanya `deleted_at IS NULL` (BR-04); tanpa kolom saldo tersimpan (AC-06 alur normal).
+- [x] Metode pendukung: `incomeThisMonth()`, `expenseThisMonth()`, `pendingCount()`, `needsActionCount()`.
+- [x] Dashboard PG-02 sesuai role:
+  - [x] Bendahara: saldo, pemasukan/pengeluaran bulan ini, jumlah draft+ditolak yang perlu ditindaklanjuti.
+  - [x] Ketua: saldo, pemasukan/pengeluaran, jumlah menunggu verifikasi + tombol "Periksa Sekarang".
+- [x] KPI card 4 kolom (`col-12 col-sm-6 col-xl-3`), aksen `border-start border-4`, nominal `tabular-nums`.
+- [x] Saldo negatif: kartu berubah alert merah lembut + ikon + teks "Saldo kas saat ini negatif" (A-03).
+- [x] 5 transaksi terbaru di dashboard.
+- [x] Pastikan edit transaksi terverifikasi langsung mengeluarkannya dari saldo (AC-06.3); soft delete juga (AC-06.4).
+- [x] Feature test: TC-15, TC-16 (dan cek TC-17/18 saldo).
 
-**DoD F9:** AC-06.1…AC-06.4 lulus; saldo dashboard = Rp 1.250.000 pada seed PRD; TC-15/16 hijau.
+**DoD F9:** AC-06.1…AC-06.4 lulus; saldo dashboard = Rp 1.250.000 pada seed PRD; TC-15/16 hijau. — **Terpenuhi.**
+
+**Catatan F9**
+- `DashboardController` merangkum angka lewat `BalanceService`; tidak ada perhitungan bisnis di Blade (NFR-06).
+- `BalanceService@incomeThisMonth`/`@expenseThisMonth` memakai `transaction_date` bulan berjalan dan hanya status `terverifikasi`.
+- Ditemukan dan diperbaiki bug perbandingan tanggal: `Transaction::scopeByPeriod` kini memakai `whereDate` (bukan `whereBetween` string) sehingga transaksi pada hari terakhir periode tetap terhitung di SQLite maupun PostgreSQL.
+- Kartu antrean dinamis: Bendahara melihat `needsActionCount()` (draft + ditolak) dengan tautan "Tindak Lanjuti"; Ketua melihat `pendingCount()` dengan tautan "Periksa Sekarang".
+- Saldo negatif memakai state `negative` pada `x-kpi-card` (kelas `kpi-card--negative`, ikon peringatan, teks aksesibel).
+- Tabel "Transaksi Terbaru" menampilkan 5 baris terurut `transaction_date` lalu `id` menurun, dengan tautan ke detail dan badge status.
+- Smoke test live via Caddy: dashboard Bendahara dan Ketua menampilkan saldo **Rp 1.250.000**, KPI bulanan, transaksi terbaru, serta pintasan antrean sesuai role.
+- `php artisan test` **135 lulus (584 assertions)**; `pint --test` **85 file bersih**.
 
 ---
 

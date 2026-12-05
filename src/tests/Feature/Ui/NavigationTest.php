@@ -63,7 +63,7 @@ class NavigationTest extends TestCase
         $response->assertSee('Transaksi');
         $response->assertSee('Kategori');
         $response->assertSee('Laporan');
-        $response->assertDontSee('Verifikasi');
+        $response->assertDontSee('href="'.route('verifications.index').'"', false);
         $response->assertDontSee('Jejak Audit');
         $response->assertDontSee('badge-queue', false);
         $response->assertSee('Bendahara');

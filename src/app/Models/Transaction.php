@@ -206,10 +206,8 @@ class Transaction extends Model
      */
     public function scopeByPeriod(Builder $query, Carbon|string $start, Carbon|string $end): void
     {
-        $query->whereBetween('transaction_date', [
-            Carbon::parse($start)->toDateString(),
-            Carbon::parse($end)->toDateString(),
-        ]);
+        $query->whereDate('transaction_date', '>=', Carbon::parse($start)->toDateString())
+            ->whereDate('transaction_date', '<=', Carbon::parse($end)->toDateString());
     }
 
     /**

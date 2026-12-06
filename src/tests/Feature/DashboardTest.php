@@ -8,6 +8,7 @@ use App\Services\BalanceService;
 use App\Services\TransactionService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class DashboardTest extends TestCase
@@ -26,6 +27,7 @@ class DashboardTest extends TestCase
 
     public function test_dashboard_shows_seeded_balance_of_1250000(): void
     {
+        Storage::fake('private');
         $this->seed();
 
         $this->actingAs($this->bendahara())

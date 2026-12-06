@@ -8,6 +8,7 @@ use App\Models\Transaction;
 use App\Models\TransactionAttachment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class SeededDatabaseTest extends TestCase
@@ -18,6 +19,7 @@ class SeededDatabaseTest extends TestCase
     {
         parent::setUp();
 
+        Storage::fake('private');
         $this->seed();
     }
 
@@ -44,6 +46,23 @@ class SeededDatabaseTest extends TestCase
         $this->assertTrue($ketua->isKetuaPengawas());
         $this->assertSame(Role::BENDAHARA, $bendahara->role->name);
         $this->assertSame(Role::KETUA_PENGAWAS, $ketua->role->name);
+    }
+
+    public function test_seeded_users_use_fictional_identities(): void
+    {
+        foreach (User::query()->get() as $user) {
+            $this->assertStringEndsWith('Fiktif', $user->name);
+            $this->assertStringEndsWith('@himatif.test', $user->email);
+        }
+    }
+
+    public function test_seed_writes_attachment_files_to_private_disk(): void
+    {
+        foreach (TransactionAttachment::query()->get() as $attachment) {
+            Storage::disk('private')->assertExists(
+                "attachments/{$attachment->transaction_id}/{$attachment->stored_name}",
+            );
+        }
     }
 
     public function test_non_verified_transactions_do_not_affect_balance(): void

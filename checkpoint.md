@@ -470,31 +470,39 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 ## F14 — Pengujian Otomatis & Manual
 
 ### 14.1 Feature test wajib (NFR-07)
-- [ ] BR-01 nominal > 0 (TC-04, TC-07).
-- [ ] BR-03 transisi status valid/tidak valid (TC-12, TC-14, TC-20).
-- [ ] BR-04 rumus saldo & pengecualian status/soft delete (TC-15, TC-16).
-- [ ] BR-05 edit terverifikasi + audit + verifikasi ulang (TC-17, TC-18).
-- [ ] BR-06 kategori duplikat & terpakai (TC-01–03).
-- [ ] BR-07 validasi berkas (TC-08–10).
-- [ ] BR-08 alasan penolakan ≥10 karakter (TC-13).
-- [ ] BR-09 submit tanpa bukti (TC-11).
-- [ ] BR-11 hapus terverifikasi + audit (TC-19).
-- [ ] BR-12 transaksi menunggu terkunci (TC-20).
-- [ ] FR-07 laporan (TC-21, TC-22).
-- [ ] FR-09 filter & paginasi (TC-23).
-- [ ] Otorisasi 403 per route (TC-S01, TC-S02).
-- [ ] `php artisan test` hijau 100%.
+- [x] BR-01 nominal > 0 (TC-04, TC-07).
+- [x] BR-03 transisi status valid/tidak valid (TC-12, TC-14, TC-20).
+- [x] BR-04 rumus saldo & pengecualian status/soft delete (TC-15, TC-16).
+- [x] BR-05 edit terverifikasi + audit + verifikasi ulang (TC-17, TC-18).
+- [x] BR-06 kategori duplikat & terpakai (TC-01–03).
+- [x] BR-07 validasi berkas (TC-08–10).
+- [x] BR-08 alasan penolakan ≥10 karakter (TC-13).
+- [x] BR-09 submit tanpa bukti (TC-11).
+- [x] BR-11 hapus terverifikasi + audit (TC-19).
+- [x] BR-12 transaksi menunggu terkunci (TC-20).
+- [x] FR-07 laporan (TC-21, TC-22).
+- [x] FR-09 filter & paginasi (TC-23).
+- [x] Otorisasi 403 per route (TC-S01, TC-S02).
+- [x] `php artisan test` hijau 100% — **176 lulus (1.117 assertions)**; `pint --test` **95 file bersih**.
 
 ### 14.2 Uji manual & keamanan
-- [ ] TC-24 login/logout/back button.
-- [ ] TC-25 responsif 3 breakpoint.
-- [ ] TC-S01…TC-S14 (403, bcrypt `$2y$`, curl input invalid, SQL injection string, XSS `<script>`, CSRF 419, secret repo, path berkas, throttle 429, port scan, seeder fiktif, tidak ada edit log).
-- [ ] TC-D01…TC-D04 (compose ps/logs, persistensi volume, restart VPS, HTTPS valid).
-- [ ] TC-N01 performa 1.000 transaksi (≤3 detik, ≤15 query).
-- [ ] TC-N02 usability 3 anggota non-pengembang (≤2 menit).
-- [ ] Isi `docs/testing.md` (ID, hasil, tanggal, penguji, bukti screenshot).
+- [x] TC-24 login/logout/back button — otomatis + uji browser Chrome: password salah menampilkan pesan umum, login valid ke dashboard, logout ke login, tombol Back tetap di login.
+- [x] TC-25 responsif 3 breakpoint — Chrome: **15/15 layout lulus**, axe **22 pemindaian / 0 pelanggaran**; Firefox: **21/21 layout lulus**, axe **8 pemindaian / 0 pelanggaran**.
+- [x] TC-S01…TC-S14 — 403 per role, bcrypt `$2y$`, input invalid ditolak backend, SQL injection sebagai teks, XSS di-escape, CSRF **419**, tidak ada secret di repo, path bukti **403**, throttle **429**, seeder fiktif, audit tanpa route ubah/hapus. TC-S12 produksi (port VPS + `APP_DEBUG=false`) menunggu F15.
+- [x] TC-D01, TC-D02 — `compose ps` sehat, log app bersih, `down` → `up -d` mempertahankan 7 transaksi dan 2 berkas bukti.
+- [ ] TC-D03, TC-D04 — restart VPS dan HTTPS produksi dijadwalkan pada **F15** (konfigurasi `restart: unless-stopped` dan Caddy produksi sudah disiapkan).
+- [x] TC-N01 performa 1.000 transaksi — `PerformanceTest`: dashboard dan daftar < 3 detik, daftar ≤ 15 query.
+- [ ] TC-N02 usability 3 anggota non-pengembang — memerlukan pengguna manusia; prosedur sudah ditulis, dijadwalkan sebelum demo pada **F16**.
+- [x] Isi `docs/testing.md` — ID, hasil, tanggal, penguji, perintah, dan bukti uji browser/otomatis.
 
-**DoD F14:** semua test prioritas Must lulus (M-02 100%); `docs/testing.md` terisi; tidak ada bug blocker terbuka.
+**DoD F14:** semua test prioritas Must lulus (M-02 100%); `docs/testing.md` terisi; tidak ada bug blocker terbuka. — **Terpenuhi.**
+
+**Catatan F14**
+- Test baru: `SecurityTest` (XSS index/detail, CSRF 419), `PerformanceTest` (1.000 transaksi, ≤3 detik, ≤15 query), perluasan `Auth\AuthenticationTest` (hash bcrypt, registrasi publik nonaktif), dan `SeededDatabaseTest` (identitas fiktif, berkas bukti seed ada di disk privat).
+- Bug ditemukan saat uji manual: bukti hasil seeder hanya berupa baris database tanpa berkas fisik sehingga pratinjau/unduh **404**. `TransactionAttachmentSeeder` sekarang menulis PDF contoh dari `database/seeders/fixtures/bukti-contoh.pdf`, memakai `updateOrCreate`, dan mengatur izin baca `0644/0755`; unduhan seed terverifikasi **200 application/pdf** dan path publik tetap **403**.
+- Uji browser: TC-24 lulus di Chrome (setelah logout, tombol Back tetap di `/login`); TC-25 lulus 15/15 layout dan 0 pelanggaran axe di Chrome, serta 21/21 layout dan 0 pelanggaran axe di Firefox.
+- Total akhir: **176 test / 1.117 assertions**, **95 file Pint bersih**, **0 bug blocker**.
+
 
 ---
 

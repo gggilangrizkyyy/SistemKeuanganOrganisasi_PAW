@@ -4,6 +4,10 @@ namespace Tests\Feature\Auth;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
@@ -50,5 +54,24 @@ class AuthenticationTest extends TestCase
 
         $this->assertGuest();
         $response->assertRedirect('/');
+    }
+
+    public function test_stored_password_is_a_bcrypt_hash(): void
+    {
+        Storage::fake('private');
+        $this->seed();
+
+        $hash = DB::table('users')->where('email', 'bendahara@himatif.test')->value('password');
+
+        $this->assertIsString($hash);
+        $this->assertStringStartsWith('$2y$', $hash);
+        $this->assertTrue(Hash::check('password', $hash));
+    }
+
+    public function test_public_registration_is_disabled(): void
+    {
+        $this->assertFalse(Route::has('register'));
+
+        $this->get('/register')->assertNotFound();
     }
 }

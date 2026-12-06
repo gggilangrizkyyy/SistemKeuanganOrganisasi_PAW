@@ -95,7 +95,7 @@
                             type="button"
                             data-bs-toggle="dropdown"
                             aria-expanded="false"
-                            aria-label="Menu pengguna"
+                            aria-label="Menu pengguna {{ auth()->user()?->name ?? 'Pengguna' }}"
                         >
                             <i class="bi bi-person-circle" aria-hidden="true"></i>
                             <span class="d-none d-md-inline">{{ auth()->user()?->name ?? 'Pengguna' }}</span>

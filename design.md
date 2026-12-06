@@ -26,11 +26,11 @@ Seluruh warna didefinisikan menggunakan CSS Custom Properties yang terintegrasi 
 
 | Token | Peran | Mode Terang (`light`) | Mode Gelap (`dark`) | Keterangan Penggunaan |
 | :--- | :--- | :--- | :--- | :--- |
-| `--bs-primary` | Aksi utama, tautan aktif, merek | `#D96B27` *(Warm Terracotta)* | `#F08A4B` *(Soft Tangerine)* | Tombol simpan, monogram, indikator menu aktif |
-| `--bs-primary-rgb` | Nilai RGB Primary | `217, 107, 39` | `240, 138, 75` | Utilitas transparansi Bootstrap |
+| `--bs-primary` | Aksi utama, tautan aktif, merek | `#B85214` *(Deep Terracotta)* | `#F08A4B` *(Soft Tangerine)* | Tombol simpan, monogram, indikator menu aktif |
+| `--bs-primary-rgb` | Nilai RGB Primary | `184, 82, 20` | `240, 138, 75` | Utilitas transparansi Bootstrap |
 | `--bs-secondary` | Aksi sekunder, tombol batal | `#6E655F` *(Warm Stone)* | `#9E958E` *(Muted Sand)* | Tombol kembali, filter sekunder |
 | `--bs-success` | Pemasukan, status **Terverifikasi** | `#2E7D5B` *(Sage Forest)* | `#4CAF82` *(Soft Mint Leaf)* | Nominal pemasukan, badge *Terverifikasi* |
-| `--bs-danger` | Pengeluaran, status **Ditolak**, saldo negatif | `#C84B4B` *(Warm Coral Red)* | `#E56B6B` *(Soft Rose)* | Nominal pengeluaran, badge *Ditolak*, tombol hapus |
+| `--bs-danger` | Pengeluaran, status **Ditolak**, saldo negatif | `#B23C3C` *(Deep Coral Red)* | `#E56B6B` *(Soft Rose)* | Nominal pengeluaran, badge *Ditolak*, tombol hapus |
 | `--bs-warning` | Status **Menunggu Verifikasi**, peringatan | `#D48817` *(Honey Amber)* | `#F2B043` *(Warm Gold)* | Badge *Menunggu Verifikasi*, peringatan saldo |
 | `--bs-info` | Informasi sistem, catatan audit | `#3B7A8C` *(Muted Teal)* | `#5FA8BD` *(Soft Sky Teal)* | Banner panduan, detail log |
 
@@ -50,12 +50,12 @@ Seluruh warna didefinisikan menggunakan CSS Custom Properties yang terintegrasi 
 ```css
 :root,
 [data-bs-theme="light"] {
-  --bs-primary: #d96b27;
-  --bs-primary-rgb: 217, 107, 39;
+  --bs-primary: #b85214;
+  --bs-primary-rgb: 184, 82, 20;
   --bs-success: #2e7d5b;
   --bs-success-rgb: 46, 125, 91;
-  --bs-danger: #c84b4b;
-  --bs-danger-rgb: 200, 75, 75;
+  --bs-danger: #b23c3c;
+  --bs-danger-rgb: 178, 60, 60;
   --bs-warning: #d48817;
   --bs-warning-rgb: 212, 136, 23;
   --bs-body-bg: #faf8f5;
@@ -85,6 +85,8 @@ Seluruh warna didefinisikan menggunakan CSS Custom Properties yang terintegrasi 
   --app-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 ```
+
+> **Catatan kontras (F13):** pada mode terang, `--bs-primary` dan `--bs-danger` digelapkan dari nilai awal agar teks putih pada tombol, nominal pengeluaran, dan tautan memenuhi rasio kontras WCAG AA minimal **4.5:1**. Teks pada latar *tint* memakai token turunan `--app-primary-text`, `--app-success-text`, `--app-danger-text`, dan `--app-warning-text` yang lebih gelap. Mode gelap memakai teks gelap pada badge terang agar tetap terbaca.
 
 #### Mekanisme Deteksi & Toggle Tema (`app-theme.js`)
 1. **Default Otomatis:** Saat pertama kali dibuka (`localStorage.getItem('theme')` bernilai `null` atau `'auto'`), sistem membaca `window.matchMedia('(prefers-color-scheme: dark)')` dan menyetel `data-bs-theme` secara otomatis.

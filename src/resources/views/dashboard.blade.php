@@ -51,7 +51,7 @@
                         <i class="bi bi-search me-1" aria-hidden="true"></i> Periksa Sekarang
                     </a>
                 @else
-                    <a href="{{ route('transactions.index') }}" class="btn btn-outline-warning btn-sm mt-3">
+                    <a href="{{ route('transactions.index') }}" class="btn btn-warning btn-sm mt-3">
                         <i class="bi bi-list-check me-1" aria-hidden="true"></i> Tindak Lanjuti
                     </a>
                 @endif

@@ -152,7 +152,7 @@
                                 <x-status-badge :status="$transaction->status" />
                             </td>
                             <td class="text-end">
-                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
                                     <a href="{{ route('transactions.show', $transaction) }}" class="btn btn-outline-secondary btn-sm">
                                         <i class="bi bi-eye me-1" aria-hidden="true"></i> Detail
                                     </a>

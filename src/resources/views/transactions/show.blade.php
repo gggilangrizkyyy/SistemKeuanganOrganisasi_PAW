@@ -237,7 +237,7 @@
                     <h2 class="h6 fw-semibold mb-0">Pratinjau Bukti</h2>
                     <span class="small text-body-secondary">
                         {{ $transaction->attachments->count() }} berkas
-                        <span class="text-body-tertiary">· maks. 3</span>
+                        <span class="text-body-secondary">· maks. 3</span>
                     </span>
                 </div>
 
@@ -338,7 +338,7 @@
 
                                 @else
                                     <div class="text-center py-5">
-                                        <i class="bi bi-file-earmark fs-1 text-body-tertiary" aria-hidden="true"></i>
+                                        <i class="bi bi-file-earmark fs-1 text-body-secondary" aria-hidden="true"></i>
                                         <p class="mt-2 mb-1 fw-semibold">{{ $attachment->original_name }}</p>
                                         <p class="text-body-secondary small mb-3">
                                             Tipe berkas tidak didukung untuk pratinjau inline.
@@ -391,10 +391,11 @@
                                         id="attachmentFileInput"
                                         accept=".jpg,.jpeg,.png,.pdf"
                                         class="d-none"
+                                        aria-label="Pilih berkas bukti transaksi"
                                         aria-describedby="dropzoneHint"
                                     >
 
-                                    <i class="bi bi-cloud-upload fs-1 text-body-tertiary mb-2" aria-hidden="true"></i>
+                                    <i class="bi bi-cloud-upload fs-1 text-body-secondary mb-2" aria-hidden="true"></i>
                                     <p class="fw-semibold mb-1">Seret & lepas berkas di sini, atau klik untuk pilih</p>
                                     <p id="dropzoneHint" class="small text-body-secondary mb-3">
                                         Format: JPG, PNG, atau PDF · Maksimal 2 MB per berkas · Maksimal 3 berkas

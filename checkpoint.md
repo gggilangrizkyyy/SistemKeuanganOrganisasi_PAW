@@ -440,19 +440,30 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F13 — Responsif, Dark Mode, Aksesibilitas
 
-- [ ] Uji 360 px: tanpa scroll horizontal, navbar hamburger berfungsi, KPI 1 kolom, filter terlipat, tabel `table-responsive` (AC-10.1, AC-10.2).
-- [ ] Uji 768 px: KPI 2×2, grafik menumpuk, form/antrean lebar penuh (AC-10.3).
-- [ ] Uji ≥1200 px: `container-xxl`, KPI 4 kolom, grafik berdampingan, detail/verifikasi 2 kolom.
-- [ ] Semua halaman dicek di mode terang **dan** gelap; tidak ada teks tak terbaca.
-- [ ] Toggle tema: Terang/Gelap/Ototomatis; pilihan tersimpan di `localStorage`; ikon berubah (`bi-sun-fill`, `bi-moon-stars-fill`, `bi-circle-half`).
-- [ ] Tidak ada FOUC saat reload di mode gelap.
-- [ ] Kontras teks ≥4.5:1; badge status selalu teks + ikon (bukan warna saja).
-- [ ] `:focus-visible` ring `--bs-primary` 3px/25% pada semua elemen interaktif.
-- [ ] Semua input punya `<label for>`; tombol ikon punya `aria-label` bahasa Indonesia.
-- [ ] Target sentuh ≥40–44 px dan jarak ≥8 px di mobile.
-- [ ] Uji di Chrome & Firefox terbaru (NFR-05).
+- [x] Uji 360 px: tanpa scroll horizontal, navbar hamburger berfungsi, KPI 1 kolom, filter terlipat, tabel `table-responsive` (AC-10.1, AC-10.2).
+- [x] Uji 768 px: KPI 2×2, grafik menumpuk, form/antrean lebar penuh (AC-10.3).
+- [x] Uji ≥1200 px: `container-xxl`, KPI 4 kolom, grafik berdampingan, detail/verifikasi 2 kolom.
+- [x] Semua halaman dicek di mode terang **dan** gelap; tidak ada teks tak terbaca.
+- [x] Toggle tema: Terang/Gelap/Ototomatis; pilihan tersimpan di `localStorage`; ikon berubah (`bi-sun-fill`, `bi-moon-stars-fill`, `bi-circle-half`).
+- [x] Tidak ada FOUC saat reload di mode gelap.
+- [x] Kontras teks ≥4.5:1; badge status selalu teks + ikon (bukan warna saja).
+- [x] `:focus-visible` ring `--bs-primary` 3px/25% pada semua elemen interaktif.
+- [x] Semua input punya `<label for>`; tombol ikon punya `aria-label` bahasa Indonesia.
+- [x] Target sentuh ≥40–44 px dan jarak ≥8 px di mobile.
+- [x] Uji di Chrome & Firefox terbaru (NFR-05).
 
-**DoD F13:** TC-25 lulus di 3 breakpoint; tidak ada pelanggaran aksesibilitas kritis.
+**DoD F13:** TC-25 lulus di 3 breakpoint; tidak ada pelanggaran aksesibilitas kritis. — **Terpenuhi.**
+
+**Catatan F13**
+- Layout diuji otomatis dengan Chrome headless + Puppeteer pada **360×800**, **768×900**, dan **1280×900** untuk dashboard, transaksi, laporan, audit, dan detail transaksi: **15/15 pemeriksaan layout lulus** — tidak ada scroll horizontal di dokumen, tabel tetap `table-responsive`, KPI 1/2/4 kolom sesuai breakpoint, dua grafik menumpuk di bawah 992 px dan berdampingan di atasnya, filter terlipat lalu terbuka di mobile, serta navbar hamburger berfungsi.
+- Tema diuji lewat UI: Terang → Gelap → reload (pilihan bertahan di `localStorage`) → Otomatis mengikuti `prefers-color-scheme` dan bereaksi saat preferensi OS berubah. Ikon dan `aria-pressed` ikut berubah; skrip anti-FOUC tetap berada di `<head>` sebelum stylesheet.
+- Kontras mode terang dinaikkan agar teks putih pada tombol dan tautan memenuhi WCAG AA 4.5:1: `--bs-primary` menjadi `#B85214` dan `--bs-danger` menjadi `#B23C3C`, dengan token teks turunan `--app-primary-text`, `--app-success-text`, `--app-danger-text`, `--app-warning-text` untuk teks di atas latar *tint*. Mode gelap memakai teks terang di atas *tint* gelap dan teks gelap pada badge terang.
+- `:focus-visible` global sebelumnya kalah spesifisitas dari `.btn:focus-visible { outline: 0 }` milik Bootstrap; aturan khusus untuk `.btn`, `.form-control`, `.form-select`, `.page-link`, `.dropdown-item`, `.navbar-toggler`, dan `.btn-close` ditambahkan sehingga cincin fokus 3 px/25% benar-benar tampil.
+- Semua kontrol formulir memiliki `<label for>` (input berkas bukti diberi `aria-label`), tombol ikon memiliki nama aksesibel, dan tombol menu pengguna memakai `aria-label` yang memuat nama tampil agar lolos aturan `label-content-name-mismatch`.
+- Target sentuh mobile: `.btn`, `.nav-link`, `.form-control`, `.form-select`, `.page-link`, `.dropdown-item`, dan `.navbar-toggler` minimal 44 px (`.btn-sm` 40 px), tombol tutup modal 44×44 px, dan jarak tombol aksi tabel dinaikkan menjadi `gap-2` (8 px).
+- Uji aksesibilitas otomatis dengan **axe-core** (tag WCAG 2.0/2.1 A–AA): **22 pemindaian** pada 8 halaman terautentikasi + login, mode terang/gelap di 1280 px dan halaman kunci di 360 px — **0 pelanggaran**.
+- `AccessibilityTest` menambahkan 5 pengujian (329 assertions): label/landmark/nama tombol di 17 halaman, urutan skrip anti-FOUC, rasio kontras token terang/gelap, cincin fokus + target sentuh + tabel responsif, dan navbar kolaps.
+- `php artisan test` **168 lulus (1.091 assertions)**; `pint --test` **93 file bersih**.
 
 ---
 

@@ -59,7 +59,7 @@
                             <td class="text-end tabular-nums">{{ $category->transactions_count }}</td>
                             <td>{{ $category->creator?->name ?? '—' }}</td>
                             <td class="text-end">
-                                <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                <div class="d-inline-flex flex-wrap justify-content-end gap-2">
                                     @can('update', $category)
                                         <a href="{{ route('categories.edit', $category) }}" class="btn btn-outline-secondary btn-sm">
                                             <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Ubah

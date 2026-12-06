@@ -5,14 +5,16 @@
 
 :root,
 [data-bs-theme="light"] {
-    --bs-primary: #d96b27;
-    --bs-primary-rgb: 217, 107, 39;
+    /* Primary dan danger mode terang digelapkan dari token desain awal agar
+       teks putih pada tombol serta tautan memenuhi kontras WCAG AA 4.5:1. */
+    --bs-primary: #b85214;
+    --bs-primary-rgb: 184, 82, 20;
     --bs-secondary: #6e655f;
     --bs-secondary-rgb: 110, 101, 95;
     --bs-success: #2e7d5b;
     --bs-success-rgb: 46, 125, 91;
-    --bs-danger: #c84b4b;
-    --bs-danger-rgb: 200, 75, 75;
+    --bs-danger: #b23c3c;
+    --bs-danger-rgb: 178, 60, 60;
     --bs-warning: #d48817;
     --bs-warning-rgb: 212, 136, 23;
     --bs-info: #3b7a8c;
@@ -28,6 +30,10 @@
     --app-radius-card: 0.75rem;
     --app-radius-control: 0.5rem;
     --app-focus-ring: rgba(var(--bs-primary-rgb), 0.25);
+    --app-primary-text: #94400f;
+    --app-success-text: #1e5c41;
+    --app-danger-text: #943232;
+    --app-warning-text: #7a4b00;
 }
 
 [data-bs-theme="dark"] {
@@ -51,6 +57,10 @@
     --app-surface-card: #24211f;
     --app-surface-subtle: #2e2a27;
     --app-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+    --app-primary-text: #f08a4b;
+    --app-success-text: #6bd3a1;
+    --app-danger-text: #f28b8b;
+    --app-warning-text: #f2b043;
 }
 
 /* --------------------------------------------------------------------------
@@ -74,11 +84,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 a {
-    color: var(--bs-primary);
+    color: var(--app-primary-text);
 }
 
 a:hover {
-    color: #b85214;
+    color: #7c360c;
 }
 
 [data-bs-theme="dark"] a:hover {
@@ -86,6 +96,19 @@ a:hover {
 }
 
 :focus-visible {
+    outline: 3px solid var(--app-focus-ring);
+    outline-offset: 2px;
+}
+
+/* Bootstrap mematikan outline pada komponen interaktif; kembalikan cincin
+   fokus yang sama agar terlihat konsisten di seluruh kontrol. */
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.page-link:focus-visible,
+.dropdown-item:focus-visible,
+.navbar-toggler:focus-visible,
+.btn-close:focus-visible {
     outline: 3px solid var(--app-focus-ring);
     outline-offset: 2px;
 }
@@ -142,7 +165,7 @@ a:hover {
 }
 
 .app-navbar .nav-link.active {
-    color: var(--bs-primary);
+    color: var(--app-primary-text);
     background-color: rgba(var(--bs-primary-rgb), 0.1);
     font-weight: 600;
 }
@@ -292,7 +315,7 @@ a:hover {
 .badge-queue {
     background-color: rgba(var(--bs-warning-rgb), 0.18);
     border: 1px solid rgba(var(--bs-warning-rgb), 0.35);
-    color: var(--bs-warning);
+    color: var(--app-warning-text);
     font-size: 0.7rem;
     font-weight: 700;
     line-height: 1;
@@ -302,7 +325,7 @@ a:hover {
 .app-navbar .nav-link.active .badge-queue {
     background-color: rgba(var(--bs-primary-rgb), 0.14);
     border-color: rgba(var(--bs-primary-rgb), 0.3);
-    color: var(--bs-primary);
+    color: var(--app-primary-text);
 }
 
 /* --------------------------------------------------------------------------
@@ -410,6 +433,22 @@ a:hover {
     --bs-btn-active-color: var(--bs-body-color);
 }
 
+.btn-outline-danger {
+    --bs-btn-color: var(--app-danger-text);
+    --bs-btn-border-color: var(--app-danger-text);
+    --bs-btn-hover-bg: var(--bs-danger);
+    --bs-btn-hover-border-color: var(--bs-danger);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-active-bg: var(--bs-danger);
+    --bs-btn-active-border-color: var(--bs-danger);
+    --bs-btn-active-color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-outline-danger {
+    --bs-btn-hover-color: #1a1817;
+    --bs-btn-active-color: #1a1817;
+}
+
 /* --------------------------------------------------------------------------
    Badge status transaksi (design.md §4.3)
    -------------------------------------------------------------------------- */
@@ -432,17 +471,17 @@ a:hover {
 
 .badge-status--pending {
     background-color: rgba(var(--bs-warning-rgb), 0.15);
-    color: var(--bs-warning);
+    color: var(--app-warning-text);
 }
 
 .badge-status--verified {
     background-color: rgba(var(--bs-success-rgb), 0.15);
-    color: var(--bs-success);
+    color: var(--app-success-text);
 }
 
 .badge-status--rejected {
     background-color: rgba(var(--bs-danger-rgb), 0.15);
-    color: var(--bs-danger);
+    color: var(--app-danger-text);
 }
 
 .badge-type {
@@ -459,12 +498,12 @@ a:hover {
 
 .badge-type--income {
     background-color: rgba(var(--bs-success-rgb), 0.15);
-    color: var(--bs-success);
+    color: var(--app-success-text);
 }
 
 .badge-type--expense {
     background-color: rgba(var(--bs-danger-rgb), 0.15);
-    color: var(--bs-danger);
+    color: var(--app-danger-text);
 }
 
 /* --------------------------------------------------------------------------
@@ -574,6 +613,20 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
+   Badge Bootstrap — pastikan teks tetap kontras di kedua tema
+   -------------------------------------------------------------------------- */
+[data-bs-theme="light"] .text-bg-info {
+    color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] .text-bg-primary,
+[data-bs-theme="dark"] .text-bg-secondary,
+[data-bs-theme="dark"] .text-bg-success,
+[data-bs-theme="dark"] .text-bg-danger {
+    color: #1a1817 !important;
+}
+
+/* --------------------------------------------------------------------------
    Responsif (FR-10)
    -------------------------------------------------------------------------- */
 @media (max-width: 575.98px) {
@@ -588,11 +641,30 @@ a:hover {
     .btn,
     .nav-link,
     .form-control,
-    .form-select {
+    .form-select,
+    .page-link,
+    .dropdown-item,
+    .navbar-toggler {
         min-height: 44px;
     }
 
     .btn-sm {
         min-height: 40px;
+    }
+
+    .page-link,
+    .dropdown-item {
+        display: flex;
+        align-items: center;
+    }
+
+    .btn-close {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+        gap: 0.25rem;
     }
 }

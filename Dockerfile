@@ -28,7 +28,12 @@ WORKDIR /var/www/html
 
 COPY src/ .
 
-RUN composer install --no-interaction --prefer-dist --optimize-autoloader \
+ARG COMPOSER_NO_DEV=false
+RUN if [ "$COMPOSER_NO_DEV" = "true" ]; then \
+        composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader; \
+    else \
+        composer install --no-interaction --prefer-dist --optimize-autoloader; \
+    fi \
     && chown -R www-data:www-data storage bootstrap/cache
 
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh

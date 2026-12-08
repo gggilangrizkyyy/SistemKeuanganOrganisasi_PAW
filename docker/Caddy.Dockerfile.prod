@@ -1,0 +1,4 @@
+FROM caddy:2
+
+# Salin aset publik ke image Caddy agar produksi tidak perlu bind mount kode host.
+COPY src/public /var/www/html/public

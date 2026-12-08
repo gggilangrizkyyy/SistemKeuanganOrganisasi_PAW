@@ -19,7 +19,7 @@ fi
 
 # Migrasi otomatis dapat dimatikan lewat RUN_MIGRATIONS=false.
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
-    php artisan migrate --force || echo "Migrasi gagal/ditunda; periksa koneksi database."
+    php artisan migrate --force
 fi
 
 chown -R www-data:www-data storage bootstrap/cache

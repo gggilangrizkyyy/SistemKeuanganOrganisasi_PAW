@@ -109,9 +109,10 @@ class AccessibilityTest extends TestCase
         $this->assertGreaterThanOrEqual(4.5, $this->contrast($light['bs-body-color'], $light['bs-body-bg']));
         $this->assertGreaterThanOrEqual(4.5, $this->contrast($light['bs-secondary-color'], $light['bs-body-bg']));
         $this->assertGreaterThanOrEqual(4.5, $this->contrast($light['app-primary-text'], $light['bs-body-bg']));
-        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#ffffff', $light['bs-primary']));
-        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#ffffff', $light['bs-danger']));
-        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#ffffff', $light['bs-info']));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrast($light['app-btn-primary-text'], $light['app-btn-primary-bg']));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrast($light['app-btn-success-text'], $light['app-btn-success-bg']));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrast($light['app-btn-warning-text'], $light['app-btn-warning-bg']));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#102008', $light['bs-info']));
 
         $this->assertGreaterThanOrEqual(4.5, $this->contrast(
             $light['app-success-text'],
@@ -132,10 +133,10 @@ class AccessibilityTest extends TestCase
         $this->assertGreaterThanOrEqual(4.5, $this->contrast($dark['app-success-text'], $dark['bs-body-bg']));
         $this->assertGreaterThanOrEqual(4.5, $this->contrast($dark['app-warning-text'], $dark['bs-body-bg']));
         $this->assertGreaterThanOrEqual(4.5, $this->contrast($dark['app-danger-text'], $dark['bs-body-bg']));
-        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#1a1817', $dark['bs-primary']));
-        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#1a1817', $dark['bs-success']));
-        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#1a1817', $dark['bs-danger']));
-        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#000000', $dark['bs-info']));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrast($dark['app-btn-primary-text'], $dark['app-btn-primary-bg']));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrast($dark['app-btn-success-text'], $dark['app-btn-success-bg']));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrast($dark['app-btn-warning-text'], $dark['app-btn-warning-bg']));
+        $this->assertGreaterThanOrEqual(4.5, $this->contrast('#102008', $dark['bs-info']));
     }
 
     public function test_css_provides_focus_rings_responsive_tables_and_mobile_touch_targets(): void

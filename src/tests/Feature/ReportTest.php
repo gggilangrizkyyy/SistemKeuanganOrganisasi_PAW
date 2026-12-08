@@ -213,10 +213,10 @@ class ReportTest extends TestCase
         $this->actingAs($bendahara)
             ->get(route('reports.index', ['date_from' => '2026-10-01', 'date_to' => '2026-10-31']))
             ->assertOk()
-            ->assertSee('#2E7D5B', false)
-            ->assertSee('#C84B4B', false)
-            ->assertSee('#4CAF82', false)
-            ->assertSee('#E56B6B', false)
+            ->assertSee('#2E7D32', false)
+            ->assertSee('#B3261E', false)
+            ->assertSee('#8FE39A', false)
+            ->assertSee('#FF9A8A', false)
             ->assertSee('borderRadius: 6', false);
     }
 }

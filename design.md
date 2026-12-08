@@ -3,17 +3,17 @@
 **Proyek:** Tugas Besar Pengembangan Aplikasi Web  
 **Organisasi:** HIMATIF  
 **Stack Front-end:** Laravel Blade + Bootstrap 5.3+ + Chart.js 4.x + Bootstrap Icons  
-**Pendekatan Visual:** Hangat, ramah, bersih, dan terpercaya (*approachable finance*)  
+**Pendekatan Visual:** Bersih, tenang, terpercaya dengan hijau lembut (*Clarity Green*)<br>
 **Dukungan Tema:** Mode Terang (*Light*) & Mode Gelap (*Dark*) otomatis mengikuti sistem perangkat (`prefers-color-scheme`) disertai tombol *toggle* manual (`Terang / Gelap / Sistem`).
 
 ---
 
 ## 1. Filosofi Desain & Arah Visual
 
-Aplikasi pencatatan keuangan sering kali terasa kaku dan mengintimidasi. Untuk lingkungan organisasi mahasiswa (HIMATIF), antarmuka dirancang agar terasa **hangat, ramah, dan mudah dipindai** tanpa mengorbankan ketegasan hierarki data finansial:
+Aplikasi pencatatan keuangan sering kali terasa kaku dan mengintimidasi. Untuk lingkungan organisasi mahasiswa (HIMATIF), antarmuka dirancang agar terasa **tenang, ramah, dan mudah dipindai** tanpa mengorbankan ketegasan hierarki data finansial:
 
 1. **Kejelasan di Atas Dekorasi:** Nominal uang, status verifikasi, dan peringatan saldo negatif harus langsung terbaca dalam hitungan detik.
-2. **Kehangatan Organik:** Menggunakan latar belakang *off-white* krem lembut pada mode terang dan *warm charcoal* pada mode gelap (menghindari hitam pekat `#000000` atau putih menyilaukan `#FFFFFF` pada area kanvas utama).
+2. **Kesegaran Organik:** Menggunakan latar belakang *off-white* dengan tint hijau sangat lembut pada mode terang dan *green-black* pada mode gelap (menghindari hitam pekat `#000000` atau putih menyilaukan `#FFFFFF` pada area kanvas utama).
 3. **Keterbacaan Angka (*Tabular Figures*):** Seluruh angka nominal dan tanggal wajib menggunakan `font-variant-numeric: tabular-nums` agar kolom angka sejajar rapi secara vertikal pada tabel maupun kartu ringkasan.
 
 ---
@@ -26,67 +26,95 @@ Seluruh warna didefinisikan menggunakan CSS Custom Properties yang terintegrasi 
 
 | Token | Peran | Mode Terang (`light`) | Mode Gelap (`dark`) | Keterangan Penggunaan |
 | :--- | :--- | :--- | :--- | :--- |
-| `--bs-primary` | Aksi utama, tautan aktif, merek | `#B85214` *(Deep Terracotta)* | `#F08A4B` *(Soft Tangerine)* | Tombol simpan, monogram, indikator menu aktif |
-| `--bs-primary-rgb` | Nilai RGB Primary | `184, 82, 20` | `240, 138, 75` | Utilitas transparansi Bootstrap |
-| `--bs-secondary` | Aksi sekunder, tombol batal | `#6E655F` *(Warm Stone)* | `#9E958E` *(Muted Sand)* | Tombol kembali, filter sekunder |
-| `--bs-success` | Pemasukan, status **Terverifikasi** | `#2E7D5B` *(Sage Forest)* | `#4CAF82` *(Soft Mint Leaf)* | Nominal pemasukan, badge *Terverifikasi* |
-| `--bs-danger` | Pengeluaran, status **Ditolak**, saldo negatif | `#B23C3C` *(Deep Coral Red)* | `#E56B6B` *(Soft Rose)* | Nominal pengeluaran, badge *Ditolak*, tombol hapus |
-| `--bs-warning` | Status **Menunggu Verifikasi**, peringatan | `#D48817` *(Honey Amber)* | `#F2B043` *(Warm Gold)* | Badge *Menunggu Verifikasi*, peringatan saldo |
-| `--bs-info` | Informasi sistem, catatan audit | `#3B7A8C` *(Muted Teal)* | `#5FA8BD` *(Soft Sky Teal)* | Banner panduan, detail log |
+| `--bs-primary` | Aksen utama, merek | `#5E9E2E` *(primary-600)* | `#8FD654` *(primary-500 versi gelap)* | Garis aksen, latar ikon, grafik; teks memakai `--app-primary-text` |
+| `--bs-primary-rgb` | Nilai RGB Primary | `94, 158, 46` | `143, 214, 84` | Utilitas transparansi Bootstrap |
+| `--bs-secondary` | Aksi sekunder, tombol batal | `#6B7280` *(Slate Gray)* | `#A7B3A5` *(Muted Sage)* | Tombol kembali, filter sekunder |
+| `--bs-success` | Pemasukan, status **Terverifikasi** | `#4CAF50` *(Fresh Green)* | `#4CAF50` | Latar/ikon; teks memakai `--app-success-text` |
+| `--bs-danger` | Pengeluaran, status **Ditolak**, saldo negatif | `#E5533D` *(Soft Coral)* | `#E5533D` | Latar/ikon; teks memakai `--app-danger-text` |
+| `--bs-warning` | Status **Menunggu Verifikasi**, peringatan | `#F5B83D` *(Warm Amber)* | `#F5B83D` | Latar/ikon; teks memakai `--app-warning-text` |
+| `--bs-info` | Informasi sistem, catatan audit | `#4DA3E0` *(Sky Blue)* | `#4DA3E0` | Latar/ikon; teks memakai `--app-info-text` |
+
+> Warna solid di atas dipakai untuk latar, ikon, garis, dan grafik. Teks kecil selalu memakai turunan `--app-*-text` yang lebih gelap (mode terang) atau lebih terang (mode gelap) agar memenuhi WCAG AA.
 
 ### 2.2 Warna Permukaan (*Surface*) & Teks
 
 | Token | Peran | Mode Terang (`light`) | Mode Gelap (`dark`) |
 | :--- | :--- | :--- | :--- |
-| `--bs-body-bg` | Latar belakang kanvas halaman | `#FAF8F5` *(Warm Alabaster)* | `#1A1817` *(Warm Espresso Charcoal)* |
-| `--app-surface-card` | Latar belakang *Card*, Tabel, Modal | `#FFFFFF` *(Pure Crisp White)* | `#24211F` *(Elevated Warm Slate)* |
-| `--app-surface-subtle` | Header tabel, input *disabled*, area unggah | `#F3EFEA` *(Soft Linen)* | `#2E2A27` *(Subtle Clay)* |
-| `--bs-body-color` | Teks utama | `#2B2623` *(Deep Charcoal Brown)* | `#F2EFE9` *(Warm Off-White)* |
-| `--bs-secondary-color` | Teks sekunder, label bantuan, metadata | `#6B625B` *(Muted Umber)* | `#A89F96` *(Warm Gray)* |
-| `--bs-border-color` | Garis pemisah tabel, tepi kartu & input | `#E6E0D8` *(Warm Sand Border)* | `#3A3531` *(Dark Umber Border)* |
+| `--bs-body-bg` | Latar belakang kanvas halaman | `#F7FAF5` *(Green Mist)* | `#0E1410` *(Deep Forest Black)* |
+| `--app-surface-card` | Latar belakang *Card*, Tabel, Modal | `#FFFFFF` *(Pure Crisp White)* | `#161D17` *(Elevated Forest Slate)* |
+| `--app-surface-subtle` | Header tabel, input *disabled*, area unggah | `#F4FAEC` *(primary-50)* | `#1B251C` *(Deep Moss)* |
+| `--bs-body-color` | Teks utama | `#1F2A1A` *(Forest Ink)* | `#EAF2E4` *(Soft Sage White)* |
+| `--bs-secondary-color` | Teks sekunder, label bantuan, metadata | `#6B7280` *(Slate Gray)* | `#A7B3A5` *(Muted Sage)* |
+| `--bs-border-color` | Garis pemisah tabel, tepi kartu & input | `#E5E7EB` *(Cool Border)* | `#2A362B` *(Forest Border)* |
 
 ### 2.3 Implementasi CSS Token & Pengelolaan Tema
 
 ```css
 :root,
 [data-bs-theme="light"] {
-  --bs-primary: #b85214;
-  --bs-primary-rgb: 184, 82, 20;
-  --bs-success: #2e7d5b;
-  --bs-success-rgb: 46, 125, 91;
-  --bs-danger: #b23c3c;
-  --bs-danger-rgb: 178, 60, 60;
-  --bs-warning: #d48817;
-  --bs-warning-rgb: 212, 136, 23;
-  --bs-body-bg: #faf8f5;
-  --bs-body-color: #2b2623;
-  --bs-secondary-color: #6b625b;
-  --bs-border-color: #e6e0d8;
+  --bs-primary: #5e9e2e;          /* aksen non-teks */
+  --bs-primary-rgb: 94, 158, 46;
+  --bs-secondary: #6b7280;
+  --bs-secondary-rgb: 107, 114, 128;
+  --bs-success: #4caf50;
+  --bs-success-rgb: 76, 175, 80;
+  --bs-danger: #e5533d;
+  --bs-danger-rgb: 229, 83, 61;
+  --bs-warning: #f5b83d;
+  --bs-warning-rgb: 245, 184, 61;
+  --bs-info: #4da3e0;
+  --bs-info-rgb: 77, 163, 224;
+  --bs-body-bg: #f7faf5;
+  --bs-body-color: #1f2a1a;
+  --bs-secondary-color: #6b7280;
+  --bs-border-color: #e5e7eb;
+  --bs-tertiary-bg: #f4faec;
   --app-surface-card: #ffffff;
-  --app-surface-subtle: #f3efea;
-  --app-shadow-sm: 0 2px 8px rgba(43, 38, 35, 0.05);
+  --app-surface-subtle: #f4faec;
+  --app-primary-text: #3f7a1e;
+  --app-success-text: #2b7530;
+  --app-danger-text: #b3261e;
+  --app-warning-text: #8a5a00;
+  --app-info-text: #1d6fa5;
+  --app-btn-primary-bg: #3f7a1e;
+  --app-btn-primary-hover-bg: #356818;
+  --app-btn-primary-text: #ffffff;
+  --app-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 [data-bs-theme="dark"] {
-  --bs-primary: #f08a4b;
-  --bs-primary-rgb: 240, 138, 75;
-  --bs-success: #4caf82;
-  --bs-success-rgb: 76, 175, 130;
-  --bs-danger: #e56b6b;
-  --bs-danger-rgb: 229, 107, 107;
-  --bs-warning: #f2b043;
-  --bs-warning-rgb: 242, 176, 67;
-  --bs-body-bg: #1a1817;
-  --bs-body-color: #f2efe9;
-  --bs-secondary-color: #a89f96;
-  --bs-border-color: #3a3531;
-  --app-surface-card: #24211f;
-  --app-surface-subtle: #2e2a27;
-  --app-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --bs-primary: #8fd654;
+  --bs-primary-rgb: 143, 214, 84;
+  --bs-secondary: #a7b3a5;
+  --bs-secondary-rgb: 167, 179, 165;
+  --bs-success: #4caf50;
+  --bs-success-rgb: 76, 175, 80;
+  --bs-danger: #e5533d;
+  --bs-danger-rgb: 229, 83, 61;
+  --bs-warning: #f5b83d;
+  --bs-warning-rgb: 245, 184, 61;
+  --bs-info: #4da3e0;
+  --bs-info-rgb: 77, 163, 224;
+  --bs-body-bg: #0e1410;
+  --bs-body-color: #eaf2e4;
+  --bs-secondary-color: #a7b3a5;
+  --bs-border-color: #2a362b;
+  --bs-tertiary-bg: #1b251c;
+  --app-surface-card: #161d17;
+  --app-surface-subtle: #1b251c;
+  --app-primary-text: #a7e86b;
+  --app-success-text: #8fe39a;
+  --app-danger-text: #ff9a8a;
+  --app-warning-text: #ffd97a;
+  --app-info-text: #8fd0ff;
+  --app-btn-primary-bg: #8fd654;
+  --app-btn-primary-hover-bg: #a7e86b;
+  --app-btn-primary-text: #102008;
+  --app-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
 }
 ```
 
-> **Catatan kontras (F13):** pada mode terang, `--bs-primary` dan `--bs-danger` digelapkan dari nilai awal agar teks putih pada tombol, nominal pengeluaran, dan tautan memenuhi rasio kontras WCAG AA minimal **4.5:1**. Teks pada latar *tint* memakai token turunan `--app-primary-text`, `--app-success-text`, `--app-danger-text`, dan `--app-warning-text` yang lebih gelap. Mode gelap memakai teks gelap pada badge terang agar tetap terbaca.
+> **Catatan kontras (F13):** tombol berteks putih memakai `primary-700 #3F7A1E` (5.23:1). Aksen non-teks memakai `primary-600/500`; teks di atas hijau terang memakai `#102008` (7.85:1 di atas `#7DC242`). Warna semantik solid dipakai untuk latar/ikon, sedangkan teks memakai varian `--app-*-text` yang lebih gelap di mode terang dan lebih terang di mode gelap. Teks sukses mode terang memakai `#2B7530` — sedikit lebih gelap dari `#2E7D32` — agar tetap ≥ 4.5:1 di atas tint hijau 15% yang dipakai badge. Mode gelap memakai teks gelap `#102008` pada tombol/badge terang agar tetap terbaca.
 
 #### Mekanisme Deteksi & Toggle Tema (`app-theme.js`)
 1. **Default Otomatis:** Saat pertama kali dibuka (`localStorage.getItem('theme')` bernilai `null` atau `'auto'`), sistem membaca `window.matchMedia('(prefers-color-scheme: dark)')` dan menyetel `data-bs-theme` secara otomatis.
@@ -125,7 +153,7 @@ Font dimuat melalui Google Fonts CDN di `<head>` layout utama Blade, disertai *f
 
 Pengganti logo grafis menggunakan **Monogram Geometri Huruf "H"** yang dibentuk dengan CSS murni sehingga tajam di segala resolusi dan otomatis beradaptasi dengan mode terang/gelap:
 
-* **Bentuk:** Kotak membulat (`width: 36px; height: 36px; border-radius: 10px`) dengan latar belakang gradien hangat `linear-gradient(135deg, var(--bs-primary), #b85214)` dan teks huruf **`H`** tebal (`font-weight: 700; color: #ffffff; letter-spacing: -0.03em`).
+* **Bentuk:** Kotak membulat (`width: 36px; height: 36px; border-radius: 10px`) dengan latar belakang gradien hijau `linear-gradient(135deg, #3F7A1E, #2F5F16)` dan teks huruf **`H`** tebal (`font-weight: 700; color: #ffffff; letter-spacing: -0.03em`). Di mode gelap gradien menjadi `linear-gradient(135deg, #8FD654, #6FB63B)` dengan teks `#102008`.
 * **Penempatan:**
   * **Navbar:** Monogram `36x36px` di sisi kiri diikuti teks **"Kas HIMATIF"** (`fw-bold`).
   * **Halaman Login (PG-01):** Monogram diperbesar (`52x52px`, `border-radius: 14px`) di atas judul *"Sistem Keuangan HIMATIF"*.
@@ -139,14 +167,21 @@ Pengganti logo grafis menggunakan **Monogram Geometri Huruf "H"** yang dibentuk 
 }
 
 .amount-income {
-  color: var(--bs-success);
+  color: var(--app-success-text);
   font-weight: 600;
 }
 
 .amount-expense {
-  color: var(--bs-danger);
+  color: var(--app-danger-text);
   font-weight: 600;
 }
+
+/* Utilitas teks Bootstrap memakai varian *-text yang aman untuk kontras. */
+.text-primary { color: var(--app-primary-text) !important; }
+.text-success { color: var(--app-success-text) !important; }
+.text-danger  { color: var(--app-danger-text) !important; }
+.text-warning { color: var(--app-warning-text) !important; }
+.text-info    { color: var(--app-info-text) !important; }
 ```
 
 ---
@@ -187,9 +222,9 @@ Setiap status menggunakan kombinasi warna latar lembut (*subtle*), teks kontras 
 | Status Database | Label UI | Gaya Visual & Ikon |
 | :--- | :--- | :--- |
 | `draft` | **Draft** | Latar netral (`--app-surface-subtle`), teks `--bs-secondary-color`, ikon `bi-pencil-square` |
-| `menunggu_verifikasi` | **Menunggu Verifikasi** | Latar amber lembut (`rgba(212,136,23,0.15)`), teks `--bs-warning`, ikon `bi-hourglass-split` |
-| `terverifikasi` | **Terverifikasi** | Latar hijau sage lembut (`rgba(46,125,91,0.15)`), teks `--bs-success`, ikon `bi-check-circle-fill` |
-| `ditolak` | **Ditolak** | Latar merah koral lembut (`rgba(200,75,75,0.15)`), teks `--bs-danger`, ikon `bi-x-circle-fill` |
+| `menunggu_verifikasi` | **Menunggu Verifikasi** | Latar amber lembut (`rgba(245,184,61,0.15)`), teks `--app-warning-text`, ikon `bi-hourglass-split` |
+| `terverifikasi` | **Terverifikasi** | Latar hijau lembut (`rgba(76,175,80,0.15)`), teks `--app-success-text`, ikon `bi-check-circle-fill` |
+| `ditolak` | **Ditolak** | Latar koral lembut (`rgba(229,83,61,0.15)`), teks `--app-danger-text`, ikon `bi-x-circle-fill` |
 
 ### 4.4 Tabel Data & Filter (FR-09, FR-10)
 
@@ -218,11 +253,12 @@ Setiap status menggunakan kombinasi warna latar lembut (*subtle*), teks kontras 
 ### 4.6 Visualisasi Grafik (Chart.js — FR-07)
 
 * **Grafik Batang (Pemasukan vs Pengeluaran per Bulan):**
-  * Batang Pemasukan: `#2E7D5B` (Light) / `#4CAF82` (Dark), `borderRadius: 6`.
-  * Batang Pengeluaran: `#C84B4B` (Light) / `#E56B6B` (Dark), `borderRadius: 6`.
+  * Batang Pemasukan: `#2E7D32` (Light) / `#8FE39A` (Dark), `borderRadius: 6`.
+  * Batang Pengeluaran: `#B3261E` (Light) / `#FF9A8A` (Dark), `borderRadius: 6`.
 * **Grafik Donat (Komposisi Pengeluaran per Kategori):**
-  * Menggunakan palet hangat harmonis: `['#D96B27', '#2E7D5B', '#D48817', '#3B7A8C', '#8C5E58', '#6E655F']`.
-* **Adaptasi Tema:** Saat tema beralih antara terang dan gelap lewat *toggle* maupun sistem, event kustom `themeChanged` memicu pembaruan warna sumbu (*axis ticks*) dan garis kisi (*grid lines*) pada instance Chart.js secara otomatis.
+  * Palet terang: `['#3F7A1E', '#5E9E2E', '#4DA3E0', '#F5B83D', '#E5533D', '#6B7280']`.
+  * Palet gelap: `['#8FD654', '#A7E86B', '#8FD0FF', '#FFD97A', '#FF9A8A', '#A7B3A5']`.
+* **Adaptasi Tema:** Saat tema beralih antara terang dan gelap lewat *toggle* maupun sistem, event kustom `themeChanged` memicu pembaruan warna sumbu (*axis ticks*), garis kisi (*grid lines*), batang, dan segmen donat pada instance Chart.js secara otomatis.
 
 ---
 
@@ -243,7 +279,7 @@ Mengacu pada sistem grid 12 kolom Bootstrap 5 dan persyaratan pengujian pada leb
 Untuk memastikan aplikasi inklusif, nyaman digunakan dalam waktu lama, dan ramah navigasi keyboard:
 
 1. **Kontras Warna (WCAG 2.1 AA):**
-   * Seluruh pasangan warna teks utama dan latar belakang (`#2B2623` di atas `#FAF8F5` / `#FFFFFF`, serta `#F2EFE9` di atas `#1A1817` / `#24211F`) memiliki rasio kontras **> 11:1** (melampaui standar minimum 4.5:1).
+   * Seluruh pasangan warna teks utama dan latar belakang (`#1F2A1A` di atas `#F7FAF5` / `#FFFFFF`, serta `#EAF2E4` di atas `#0E1410` / `#161D17`) memiliki rasio kontras **> 14:1** (melampaui standar minimum 4.5:1).
    * Warna status pada badge tidak pernah berdiri sendiri sebagai satu-satunya penanda; selalu disertai teks label dan ikon (`bi-check-circle-fill`, `bi-hourglass-split`, `bi-x-circle-fill`).
 2. **Navigasi Keyboard & Indikator Fokus:**
    * Seluruh elemen interaktif (tautan, tombol *theme toggle*, input, tombol aksi tabel) mempertahankan cincin fokus (`:focus-visible`) berwarna `--bs-primary` dengan ketebalan `3px` dan transparansi `25%`.

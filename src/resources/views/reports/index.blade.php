@@ -194,7 +194,14 @@
 
     var monthlyData = @json($monthlyChart);
     var categoryData = @json($categoryChart);
-    var palette = ['#D96B27', '#2E7D5B', '#D48817', '#3B7A8C', '#8C5E58', '#6E655F'];
+    var palettes = {
+        light: ['#3F7A1E', '#5E9E2E', '#4DA3E0', '#F5B83D', '#E5533D', '#6B7280'],
+        dark: ['#8FD654', '#A7E86B', '#8FD0FF', '#FFD97A', '#FF9A8A', '#A7B3A5']
+    };
+
+    function paletteFor(dark) {
+        return palettes[dark ? 'dark' : 'light'];
+    }
 
     var rupiah = new Intl.NumberFormat('id-ID', {
         style: 'currency',
@@ -211,10 +218,10 @@
 
         return {
             dark: dark,
-            text: dark ? '#C9D1D9' : '#495057',
-            grid: dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
-            income: dark ? '#4CAF82' : '#2E7D5B',
-            expense: dark ? '#E56B6B' : '#C84B4B'
+            text: dark ? '#A7B3A5' : '#6B7280',
+            grid: dark ? 'rgba(234, 242, 228, 0.1)' : 'rgba(31, 42, 26, 0.08)',
+            income: dark ? '#8FE39A' : '#2E7D32',
+            expense: dark ? '#FF9A8A' : '#B3261E'
         };
     }
 
@@ -226,28 +233,30 @@
         if (chart.options.scales) {
             Object.keys(chart.options.scales).forEach(function (axis) {
                 var scale = chart.options.scales[axis];
-                scale.ticks = scale.ticks || {};
-                scale.grid = scale.grid || {};
 
-                if (axis === 'y') {
+                // Jangan menetapkan ulang objek proxy Chart.js ke dirinya sendiri:
+                // pola itu memicu rekursi tak terbatas pada setter opsi.
+                if (scale.ticks) {
                     scale.ticks.color = colors.text;
-                    scale.grid.color = colors.grid;
-                } else {
-                    scale.ticks.color = colors.text;
+                }
+
+                if (scale.grid) {
                     scale.grid.color = colors.grid;
                 }
             });
         }
 
         if (chart.options.plugins && chart.options.plugins.legend) {
-            chart.options.plugins.legend.labels = chart.options.plugins.legend.labels || {};
-            chart.options.plugins.legend.labels.color = colors.text;
+            if (chart.options.plugins.legend.labels) {
+                chart.options.plugins.legend.labels.color = colors.text;
+            }
         }
 
-        chart.update('none');
+        chart.update();
     }
 
     var colors = themeColors();
+    var categoryFill = paletteFor(colors.dark);
 
     var monthlyCanvas = document.getElementById('monthlyReportChart');
     var monthlyChart = null;
@@ -321,7 +330,7 @@
                 datasets: [{
                     data: categoryData.totals,
                     backgroundColor: categoryData.labels.map(function (_, index) {
-                        return palette[index % palette.length];
+                        return categoryFill[index % categoryFill.length];
                     }),
                     borderWidth: 0
                 }]
@@ -347,13 +356,8 @@
         });
     }
 
-    document.addEventListener('themeChanged', function (event) {
+    document.addEventListener('themeChanged', function () {
         var next = themeColors();
-        var dark = event.detail && event.detail.theme === 'dark';
-
-        if (next.dark !== dark) {
-            next = themeColors();
-        }
 
         if (monthlyChart) {
             monthlyChart.data.datasets[0].backgroundColor = next.income;
@@ -362,6 +366,11 @@
         }
 
         if (categoryChart) {
+            var donut = paletteFor(next.dark);
+
+            categoryChart.data.datasets[0].backgroundColor = categoryData.labels.map(function (_, index) {
+                return donut[index % donut.length];
+            });
             applyChartTheme(categoryChart, next);
         }
     });

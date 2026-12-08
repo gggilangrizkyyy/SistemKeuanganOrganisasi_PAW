@@ -1,66 +1,152 @@
 /* ==========================================================================
    Kas HIMATIF — design tokens & komponen dasar
-   Sumber: design.md (warm, approachable finance)
+   Sumber: design.md (Clarity Green)
    ========================================================================== */
 
 :root,
 [data-bs-theme="light"] {
-    /* Primary dan danger mode terang digelapkan dari token desain awal agar
-       teks putih pada tombol serta tautan memenuhi kontras WCAG AA 4.5:1. */
-    --bs-primary: #b85214;
-    --bs-primary-rgb: 184, 82, 20;
-    --bs-secondary: #6e655f;
-    --bs-secondary-rgb: 110, 101, 95;
-    --bs-success: #2e7d5b;
-    --bs-success-rgb: 46, 125, 91;
-    --bs-danger: #b23c3c;
-    --bs-danger-rgb: 178, 60, 60;
-    --bs-warning: #d48817;
-    --bs-warning-rgb: 212, 136, 23;
-    --bs-info: #3b7a8c;
-    --bs-info-rgb: 59, 122, 140;
-    --bs-body-bg: #faf8f5;
-    --bs-body-color: #2b2623;
-    --bs-secondary-color: #6b625b;
-    --bs-border-color: #e6e0d8;
-    --bs-tertiary-bg: #f3efea;
+    /* Palet "Clarity Green". Warna solid dipakai untuk aksen non-teks;
+       varian *-text yang lebih gelap dipakai untuk teks agar tetap WCAG AA.
+       Tombol berteks putih memakai primary-700 (#3F7A1E, kontras 5.23:1). */
+    --bs-primary: #5e9e2e;
+    --bs-primary-rgb: 94, 158, 46;
+    --bs-secondary: #6b7280;
+    --bs-secondary-rgb: 107, 114, 128;
+    --bs-success: #4caf50;
+    --bs-success-rgb: 76, 175, 80;
+    --bs-danger: #e5533d;
+    --bs-danger-rgb: 229, 83, 61;
+    --bs-warning: #f5b83d;
+    --bs-warning-rgb: 245, 184, 61;
+    --bs-info: #4da3e0;
+    --bs-info-rgb: 77, 163, 224;
+    --bs-body-bg: #f7faf5;
+    --bs-body-color: #1f2a1a;
+    --bs-secondary-color: #6b7280;
+    --bs-border-color: #e5e7eb;
+    --bs-tertiary-bg: #f4faec;
+    --bs-secondary-bg: #f4faec;
+    --bs-link-color: #3f7a1e;
+    --bs-link-color-rgb: 63, 122, 30;
+    --bs-link-hover-color: #2f5f16;
+    --bs-link-hover-color-rgb: 47, 95, 22;
+    --bs-form-invalid-color: #b3261e;
+    --bs-form-invalid-border-color: #b3261e;
+    --bs-form-valid-color: #2e7d32;
+    --bs-form-valid-border-color: #2e7d32;
     --app-surface-card: #ffffff;
-    --app-surface-subtle: #f3efea;
-    --app-shadow-sm: 0 2px 8px rgba(43, 38, 35, 0.05);
+    --app-surface-subtle: #f4faec;
+    --app-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
     --app-radius-card: 0.75rem;
     --app-radius-control: 0.5rem;
     --app-focus-ring: rgba(var(--bs-primary-rgb), 0.25);
-    --app-primary-text: #94400f;
-    --app-success-text: #1e5c41;
-    --app-danger-text: #943232;
-    --app-warning-text: #7a4b00;
+    --bs-focus-ring-color: rgba(var(--bs-primary-rgb), 0.25);
+    --app-primary-text: #3f7a1e;
+    --app-primary-text-hover: #2f5f16;
+    --app-success-text: #2b7530;
+    --app-danger-text: #b3261e;
+    --app-warning-text: #8a5a00;
+    --app-info-text: #1d6fa5;
+    --app-btn-primary-bg: #3f7a1e;
+    --app-btn-primary-hover-bg: #356818;
+    --app-btn-primary-active-bg: #2c5713;
+    --app-btn-primary-text: #ffffff;
+    --app-btn-success-bg: #2e7d32;
+    --app-btn-success-hover-bg: #276b2b;
+    --app-btn-success-active-bg: #205c24;
+    --app-btn-success-text: #ffffff;
+    --app-btn-warning-bg: #f5b83d;
+    --app-btn-warning-hover-bg: #e3a72f;
+    --app-btn-warning-active-bg: #d19a25;
+    --app-btn-warning-text: #102008;
+    --app-check-bg: #3f7a1e;
+    --app-monogram-bg: linear-gradient(135deg, #3f7a1e, #2f5f16);
+    --app-monogram-text: #ffffff;
+    --bs-success-text-emphasis: #2b7530;
+    --bs-success-bg-subtle: rgba(76, 175, 80, 0.14);
+    --bs-success-border-subtle: rgba(76, 175, 80, 0.32);
+    --bs-warning-text-emphasis: #8a5a00;
+    --bs-warning-bg-subtle: rgba(245, 184, 61, 0.16);
+    --bs-warning-border-subtle: rgba(245, 184, 61, 0.36);
+    --bs-danger-text-emphasis: #b3261e;
+    --bs-danger-bg-subtle: rgba(229, 83, 61, 0.12);
+    --bs-danger-border-subtle: rgba(229, 83, 61, 0.3);
+    --bs-info-text-emphasis: #1d6fa5;
+    --bs-info-bg-subtle: rgba(77, 163, 224, 0.12);
+    --bs-info-border-subtle: rgba(77, 163, 224, 0.3);
+    --bs-secondary-text-emphasis: #4b5563;
+    --bs-secondary-bg-subtle: #f4faec;
+    --bs-secondary-border-subtle: #e5e7eb;
 }
 
 [data-bs-theme="dark"] {
-    --bs-primary: #f08a4b;
-    --bs-primary-rgb: 240, 138, 75;
-    --bs-secondary: #9e958e;
-    --bs-secondary-rgb: 158, 149, 142;
-    --bs-success: #4caf82;
-    --bs-success-rgb: 76, 175, 130;
-    --bs-danger: #e56b6b;
-    --bs-danger-rgb: 229, 107, 107;
-    --bs-warning: #f2b043;
-    --bs-warning-rgb: 242, 176, 67;
-    --bs-info: #5fa8bd;
-    --bs-info-rgb: 95, 168, 189;
-    --bs-body-bg: #1a1817;
-    --bs-body-color: #f2efe9;
-    --bs-secondary-color: #a89f96;
-    --bs-border-color: #3a3531;
-    --bs-tertiary-bg: #2e2a27;
-    --app-surface-card: #24211f;
-    --app-surface-subtle: #2e2a27;
-    --app-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-    --app-primary-text: #f08a4b;
-    --app-success-text: #6bd3a1;
-    --app-danger-text: #f28b8b;
-    --app-warning-text: #f2b043;
+    --bs-primary: #8fd654;
+    --bs-primary-rgb: 143, 214, 84;
+    --bs-secondary: #a7b3a5;
+    --bs-secondary-rgb: 167, 179, 165;
+    --bs-success: #4caf50;
+    --bs-success-rgb: 76, 175, 80;
+    --bs-danger: #e5533d;
+    --bs-danger-rgb: 229, 83, 61;
+    --bs-warning: #f5b83d;
+    --bs-warning-rgb: 245, 184, 61;
+    --bs-info: #4da3e0;
+    --bs-info-rgb: 77, 163, 224;
+    --bs-body-bg: #0e1410;
+    --bs-body-color: #eaf2e4;
+    --bs-secondary-color: #a7b3a5;
+    --bs-border-color: #2a362b;
+    --bs-tertiary-bg: #1b251c;
+    --bs-secondary-bg: #1b251c;
+    --bs-link-color: #a7e86b;
+    --bs-link-color-rgb: 167, 232, 107;
+    --bs-link-hover-color: #c9f3a8;
+    --bs-link-hover-color-rgb: 201, 243, 168;
+    --bs-form-invalid-color: #ff9a8a;
+    --bs-form-invalid-border-color: #ff9a8a;
+    --bs-form-valid-color: #8fe39a;
+    --bs-form-valid-border-color: #8fe39a;
+    --app-surface-card: #161d17;
+    --app-surface-subtle: #1b251c;
+    --app-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --app-focus-ring: rgba(var(--bs-primary-rgb), 0.28);
+    --bs-focus-ring-color: rgba(var(--bs-primary-rgb), 0.28);
+    --app-primary-text: #a7e86b;
+    --app-primary-text-hover: #c9f3a8;
+    --app-success-text: #8fe39a;
+    --app-danger-text: #ff9a8a;
+    --app-warning-text: #ffd97a;
+    --app-info-text: #8fd0ff;
+    --app-btn-primary-bg: #8fd654;
+    --app-btn-primary-hover-bg: #a7e86b;
+    --app-btn-primary-active-bg: #7dc242;
+    --app-btn-primary-text: #102008;
+    --app-btn-success-bg: #8fe39a;
+    --app-btn-success-hover-bg: #a8edaf;
+    --app-btn-success-active-bg: #76d283;
+    --app-btn-success-text: #102008;
+    --app-btn-warning-bg: #ffd97a;
+    --app-btn-warning-hover-bg: #ffe29b;
+    --app-btn-warning-active-bg: #f0c85e;
+    --app-btn-warning-text: #102008;
+    --app-check-bg: #5e9e2e;
+    --app-monogram-bg: linear-gradient(135deg, #8fd654, #6fb63b);
+    --app-monogram-text: #102008;
+    --bs-success-text-emphasis: #8fe39a;
+    --bs-success-bg-subtle: rgba(143, 227, 154, 0.12);
+    --bs-success-border-subtle: rgba(143, 227, 154, 0.3);
+    --bs-warning-text-emphasis: #ffd97a;
+    --bs-warning-bg-subtle: rgba(255, 217, 122, 0.12);
+    --bs-warning-border-subtle: rgba(255, 217, 122, 0.3);
+    --bs-danger-text-emphasis: #ff9a8a;
+    --bs-danger-bg-subtle: rgba(255, 154, 138, 0.12);
+    --bs-danger-border-subtle: rgba(255, 154, 138, 0.3);
+    --bs-info-text-emphasis: #8fd0ff;
+    --bs-info-bg-subtle: rgba(143, 208, 255, 0.12);
+    --bs-info-border-subtle: rgba(143, 208, 255, 0.3);
+    --bs-secondary-text-emphasis: #a7b3a5;
+    --bs-secondary-bg-subtle: rgba(167, 179, 165, 0.12);
+    --bs-secondary-border-subtle: rgba(167, 179, 165, 0.28);
 }
 
 /* --------------------------------------------------------------------------
@@ -88,11 +174,7 @@ a {
 }
 
 a:hover {
-    color: #7c360c;
-}
-
-[data-bs-theme="dark"] a:hover {
-    color: #ffb37e;
+    color: var(--bs-link-hover-color);
 }
 
 :focus-visible {
@@ -127,13 +209,35 @@ a:hover {
 }
 
 .amount-income {
-    color: var(--bs-success);
+    color: var(--app-success-text);
     font-weight: 600;
 }
 
 .amount-expense {
-    color: var(--bs-danger);
+    color: var(--app-danger-text);
     font-weight: 600;
+}
+
+/* Utilitas teks Bootstrap memakai warna solid yang lebih terang; untuk teks
+   kecil gunakan varian *-text yang lebih gelap agar tetap WCAG AA. */
+.text-primary {
+    color: var(--app-primary-text) !important;
+}
+
+.text-success {
+    color: var(--app-success-text) !important;
+}
+
+.text-danger {
+    color: var(--app-danger-text) !important;
+}
+
+.text-warning {
+    color: var(--app-warning-text) !important;
+}
+
+.text-info {
+    color: var(--app-info-text) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -185,8 +289,8 @@ a:hover {
     width: var(--monogram-size, 36px);
     height: var(--monogram-size, 36px);
     border-radius: calc(var(--monogram-size, 36px) * 0.28);
-    background: linear-gradient(135deg, var(--bs-primary), #b85214);
-    color: #ffffff;
+    background: var(--app-monogram-bg);
+    color: var(--app-monogram-text);
     font-weight: 700;
     font-size: calc(var(--monogram-size, 36px) * 0.5);
     letter-spacing: -0.03em;
@@ -300,7 +404,7 @@ a:hover {
     height: 2.5rem;
     border-radius: 999px;
     background-color: rgba(var(--bs-primary-rgb), 0.12);
-    color: var(--bs-primary);
+    color: var(--app-primary-text);
     font-size: 1.15rem;
     flex: 0 0 auto;
 }
@@ -396,6 +500,21 @@ a:hover {
     border-radius: var(--app-radius-control) 0 0 var(--app-radius-control);
 }
 
+.form-check-input:checked {
+    background-color: var(--app-check-bg);
+    border-color: var(--app-check-bg);
+}
+
+.form-check-input:indeterminate {
+    background-color: var(--app-check-bg);
+    border-color: var(--app-check-bg);
+}
+
+.form-check-input:focus {
+    border-color: var(--app-check-bg);
+    box-shadow: 0 0 0 0.25rem var(--app-focus-ring);
+}
+
 /* --------------------------------------------------------------------------
    Tombol
    -------------------------------------------------------------------------- */
@@ -405,21 +524,65 @@ a:hover {
 }
 
 .btn-primary {
-    --bs-btn-bg: var(--bs-primary);
-    --bs-btn-border-color: var(--bs-primary);
-    --bs-btn-hover-bg: #b85214;
-    --bs-btn-hover-border-color: #b85214;
-    --bs-btn-active-bg: #a3480f;
-    --bs-btn-active-border-color: #a3480f;
-    --bs-btn-disabled-bg: var(--bs-primary);
-    --bs-btn-disabled-border-color: var(--bs-primary);
+    --bs-btn-color: var(--app-btn-primary-text);
+    --bs-btn-bg: var(--app-btn-primary-bg);
+    --bs-btn-border-color: var(--app-btn-primary-bg);
+    --bs-btn-hover-color: var(--app-btn-primary-text);
+    --bs-btn-hover-bg: var(--app-btn-primary-hover-bg);
+    --bs-btn-hover-border-color: var(--app-btn-primary-hover-bg);
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+    --bs-btn-active-color: var(--app-btn-primary-text);
+    --bs-btn-active-bg: var(--app-btn-primary-active-bg);
+    --bs-btn-active-border-color: var(--app-btn-primary-active-bg);
+    --bs-btn-disabled-color: var(--app-btn-primary-text);
+    --bs-btn-disabled-bg: var(--app-btn-primary-bg);
+    --bs-btn-disabled-border-color: var(--app-btn-primary-bg);
 }
 
-[data-bs-theme="dark"] .btn-primary {
-    --bs-btn-color: #1a1817;
-    --bs-btn-hover-color: #1a1817;
-    --bs-btn-active-color: #1a1817;
-    --bs-btn-disabled-color: #1a1817;
+.btn-success {
+    --bs-btn-color: var(--app-btn-success-text);
+    --bs-btn-bg: var(--app-btn-success-bg);
+    --bs-btn-border-color: var(--app-btn-success-bg);
+    --bs-btn-hover-color: var(--app-btn-success-text);
+    --bs-btn-hover-bg: var(--app-btn-success-hover-bg);
+    --bs-btn-hover-border-color: var(--app-btn-success-hover-bg);
+    --bs-btn-focus-shadow-rgb: var(--bs-success-rgb);
+    --bs-btn-active-color: var(--app-btn-success-text);
+    --bs-btn-active-bg: var(--app-btn-success-active-bg);
+    --bs-btn-active-border-color: var(--app-btn-success-active-bg);
+    --bs-btn-disabled-color: var(--app-btn-success-text);
+    --bs-btn-disabled-bg: var(--app-btn-success-bg);
+    --bs-btn-disabled-border-color: var(--app-btn-success-bg);
+}
+
+.btn-warning {
+    --bs-btn-color: var(--app-btn-warning-text);
+    --bs-btn-bg: var(--app-btn-warning-bg);
+    --bs-btn-border-color: var(--app-btn-warning-bg);
+    --bs-btn-hover-color: var(--app-btn-warning-text);
+    --bs-btn-hover-bg: var(--app-btn-warning-hover-bg);
+    --bs-btn-hover-border-color: var(--app-btn-warning-hover-bg);
+    --bs-btn-focus-shadow-rgb: var(--bs-warning-rgb);
+    --bs-btn-active-color: var(--app-btn-warning-text);
+    --bs-btn-active-bg: var(--app-btn-warning-active-bg);
+    --bs-btn-active-border-color: var(--app-btn-warning-active-bg);
+    --bs-btn-disabled-color: var(--app-btn-warning-text);
+    --bs-btn-disabled-bg: var(--app-btn-warning-bg);
+    --bs-btn-disabled-border-color: var(--app-btn-warning-bg);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--app-primary-text);
+    --bs-btn-border-color: var(--app-primary-text);
+    --bs-btn-hover-color: var(--app-btn-primary-text);
+    --bs-btn-hover-bg: var(--app-btn-primary-bg);
+    --bs-btn-hover-border-color: var(--app-btn-primary-bg);
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+    --bs-btn-active-color: var(--app-btn-primary-text);
+    --bs-btn-active-bg: var(--app-btn-primary-bg);
+    --bs-btn-active-border-color: var(--app-btn-primary-bg);
+    --bs-btn-disabled-color: var(--app-primary-text);
+    --bs-btn-disabled-border-color: var(--app-primary-text);
 }
 
 .btn-outline-secondary {
@@ -428,6 +591,7 @@ a:hover {
     --bs-btn-hover-bg: var(--app-surface-subtle);
     --bs-btn-hover-border-color: var(--bs-border-color);
     --bs-btn-hover-color: var(--bs-body-color);
+    --bs-btn-focus-shadow-rgb: var(--bs-secondary-rgb);
     --bs-btn-active-bg: var(--app-surface-subtle);
     --bs-btn-active-border-color: var(--bs-border-color);
     --bs-btn-active-color: var(--bs-body-color);
@@ -436,17 +600,18 @@ a:hover {
 .btn-outline-danger {
     --bs-btn-color: var(--app-danger-text);
     --bs-btn-border-color: var(--app-danger-text);
-    --bs-btn-hover-bg: var(--bs-danger);
-    --bs-btn-hover-border-color: var(--bs-danger);
+    --bs-btn-hover-bg: var(--app-danger-text);
+    --bs-btn-hover-border-color: var(--app-danger-text);
     --bs-btn-hover-color: #ffffff;
-    --bs-btn-active-bg: var(--bs-danger);
-    --bs-btn-active-border-color: var(--bs-danger);
+    --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb);
+    --bs-btn-active-bg: var(--app-danger-text);
+    --bs-btn-active-border-color: var(--app-danger-text);
     --bs-btn-active-color: #ffffff;
 }
 
 [data-bs-theme="dark"] .btn-outline-danger {
-    --bs-btn-hover-color: #1a1817;
-    --bs-btn-active-color: #1a1817;
+    --bs-btn-hover-color: var(--app-btn-primary-text);
+    --bs-btn-active-color: var(--app-btn-primary-text);
 }
 
 /* --------------------------------------------------------------------------
@@ -613,17 +778,55 @@ a:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Badge Bootstrap — pastikan teks tetap kontras di kedua tema
+   Komponen Bootstrap — selaraskan warna dengan palet Clarity Green
    -------------------------------------------------------------------------- */
-[data-bs-theme="light"] .text-bg-info {
-    color: #ffffff !important;
-}
 
+/* Badge solid berlatar terang memakai teks gelap agar tetap kontras AA. */
+[data-bs-theme="light"] .text-bg-primary,
+[data-bs-theme="light"] .text-bg-success,
+[data-bs-theme="light"] .text-bg-danger,
+[data-bs-theme="light"] .text-bg-info,
 [data-bs-theme="dark"] .text-bg-primary,
 [data-bs-theme="dark"] .text-bg-secondary,
 [data-bs-theme="dark"] .text-bg-success,
-[data-bs-theme="dark"] .text-bg-danger {
-    color: #1a1817 !important;
+[data-bs-theme="dark"] .text-bg-danger,
+[data-bs-theme="dark"] .text-bg-info {
+    color: #102008 !important;
+}
+
+/* Utilitas border Bootstrap memakai warna statis; selaraskan dengan token. */
+.border-warning {
+    border-color: var(--bs-warning) !important;
+}
+
+/* Dropdown: item aktif mengikuti warna tombol primer, bukan biru Bootstrap. */
+.dropdown-menu {
+    --bs-dropdown-bg: var(--app-surface-card);
+    --bs-dropdown-border-color: var(--bs-border-color);
+    --bs-dropdown-divider-bg: var(--bs-border-color);
+    --bs-dropdown-link-hover-bg: var(--app-surface-subtle);
+    --bs-dropdown-link-hover-color: var(--bs-body-color);
+    --bs-dropdown-link-active-bg: var(--app-btn-primary-bg);
+    --bs-dropdown-link-active-color: var(--app-btn-primary-text);
+}
+
+/* Pagination: tautan, fokus, dan halaman aktif memakai hijau. */
+.pagination {
+    --bs-pagination-color: var(--app-primary-text);
+    --bs-pagination-bg: var(--app-surface-card);
+    --bs-pagination-border-color: var(--bs-border-color);
+    --bs-pagination-hover-color: var(--app-primary-text-hover);
+    --bs-pagination-hover-bg: var(--app-surface-subtle);
+    --bs-pagination-hover-border-color: var(--bs-border-color);
+    --bs-pagination-focus-color: var(--app-primary-text-hover);
+    --bs-pagination-focus-bg: var(--app-surface-subtle);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.25rem var(--app-focus-ring);
+    --bs-pagination-active-color: var(--app-btn-primary-text);
+    --bs-pagination-active-bg: var(--app-btn-primary-bg);
+    --bs-pagination-active-border-color: var(--app-btn-primary-bg);
+    --bs-pagination-disabled-color: var(--bs-secondary-color);
+    --bs-pagination-disabled-bg: var(--app-surface-subtle);
+    --bs-pagination-disabled-border-color: var(--bs-border-color);
 }
 
 /* --------------------------------------------------------------------------

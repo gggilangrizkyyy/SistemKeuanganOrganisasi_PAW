@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light" data-role="bendahara">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Keuangan Organisasi — Clarity Green Mobile Concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mobile-clarity.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Mobile UI concept · 390 × 844</p>
+      <h1 class="page-title">Sistem Keuangan Organisasi</h1>
+      <p class="page-sub">Clarity Green · saldo, kartu, alur persetujuan, jejak audit</p>
+    </div>
+    <div class="page-controls">
+      <div class="control-group">
+        <span class="control-label">Tema</span>
+        <div class="theme-switch" role="group" aria-label="Pilih tema">
+          <button type="button" class="active" data-theme-btn="light"><i data-lucide="sun"></i>Terang</button>
+          <button type="button" data-theme-btn="dark"><i data-lucide="moon"></i>Gelap</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label class="control-label" for="roleSelect">Peran aktif</label>
+        <select id="roleSelect" class="role-select">
+          <option value="bendahara" selected>Bendahara</option>
+          <option value="ketua">Ketua</option>
+          <option value="ketua_divisi">Ketua Divisi</option>
+          <option value="anggota">Anggota</option>
+          <option value="auditor">Auditor / Pembina</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <span class="control-label">Pratinjau</span>
+        <div class="role-hint">Aksi untuk <strong data-role-label>Bendahara</strong> ditampilkan</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="gallery">
+
+    <!-- ================================================================
+         01 — BERANDA
+         ================================================================ -->
+    <section class="frame-wrap">
+      <div class="frame-label"><span class="num">01</span> Beranda <span class="hint">Bendahara</span></div>
+      <div class="phone">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="sysicons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span>
+        </div>
+        <div class="screen">
+          <header class="appbar">
+            <div class="appbar-left">
+              <div class="brandmark"><i data-lucide="leaf"></i></div>
+              <div>
+                <div class="app-name">Kas Organisasi</div>
+                <div class="app-sub">HIMATIF · Ruang Bendahara</div>
+              </div>
+            </div>
+            <div class="appbar-actions">
+              <button class="icon-btn" aria-label="Notifikasi, 3 belum dibaca"><i data-lucide="bell"></i><span class="dot"></span></button>
+              <button class="icon-btn" aria-label="Pengaturan"><i data-lucide="settings"></i></button>
+            </div>
+          </header>
+
+          <div class="segmented" role="tablist" aria-label="Periode beranda">
+            <button role="tab" aria-selected="false">Hari</button>
+            <button role="tab" aria-selected="false">Minggu</button>
+            <button role="tab" aria-selected="true" class="active">Bulan</button>
+            <button role="tab" aria-selected="false">Tahun</button>
+          </div>
+
+          <div class="card balance-card">
+            <div class="row between align-start">
+              <div>
+                <div class="label">Saldo Kas</div>
+                <div class="display balance-amount" id="balanceHome" data-value="Rp 8.018.000" data-hidden="false">Rp 8.018.000</div>
+              </div>
+              <button class="eye-btn" type="button" data-eye="balanceHome" aria-label="Sembunyikan saldo" aria-pressed="false"><i data-lucide="eye"></i></button>
+            </div>
+            <div class="balance-meta">
+              <span class="trend-chip"><i data-lucide="trending-up"></i>+12,4%</span>
+              <span class="caption">vs bulan lalu</span>
+            </div>
+            <div class="area-chart" role="img" aria-label="Arus kas naik dari Rp 5,2 juta menjadi Rp 8,0 juta pada November">
+              <svg viewBox="0 0 326 92" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="areaGreen" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" style="stop-color: var(--brand); stop-opacity: .34"/>
+                    <stop offset="100%" style="stop-color: var(--brand); stop-opacity: 0"/>
+                  </linearGradient>
+                </defs>
+                <g class="chart-grid-lines">
+                  <line x1="0" y1="22" x2="326" y2="22"/>
+                  <line x1="0" y1="50" x2="326" y2="50"/>
+                  <line x1="0" y1="78" x2="326" y2="78"/>
+                </g>
+                <path fill="url(#areaGreen)" d="M0 68 C18 64 30 54 48 56 C66 58 78 44 96 46 C114 48 126 36 144 38 C162 40 174 28 192 30 C210 32 222 22 240 26 C258 30 270 16 288 20 C302 23 312 12 320 14 L320 92 L0 92 Z"/>
+                <path class="area-line" d="M0 68 C18 64 30 54 48 56 C66 58 78 44 96 46 C114 48 126 36 144 38 C162 40 174 28 192 30 C210 32 222 22 240 26 C258 30 270 16 288 20 C302 23 312 12 320 14"/>
+                <circle class="area-dot" cx="320" cy="14" r="4"/>
+              </svg>
+            </div>
+            <div class="chart-labels"><span>1 Nov</span><span>10 Nov</span><span>20 Nov</span><span>30 Nov</span></div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card">
+              <div class="mini-top">
+                <div class="mini-icon success"><i data-lucide="arrow-down-left"></i></div>
+                <span class="chip chip-success"><i data-lucide="trending-up"></i>+8,2%</span>
+              </div>
+              <div class="mini-label">Total Pemasukan</div>
+              <div class="mini-amount">Rp 3.250.000</div>
+              <div class="mini-foot">3 transaksi</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-top">
+                <div class="mini-icon danger"><i data-lucide="arrow-up-right"></i></div>
+                <span class="chip chip-danger"><i data-lucide="trending-down"></i>-3,1%</span>
+              </div>
+              <div class="mini-label">Total Pengeluaran</div>
+              <div class="mini-amount">Rp 1.925.000</div>
+              <div class="mini-foot">7 transaksi</div>
+            </div>
+          </div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Pengeluaran per Kategori</h2>
+              <a class="link" href="#">Lihat semua<i data-lucide="chevron-right"></i></a>
+            </div>
+            <div class="card">
+              <div class="cat-row">
+                <div class="cat-icon"><i data-lucide="utensils"></i></div>
+                <div class="grow">
+                  <div class="row between"><span class="cat-name">Konsumsi</span><span class="cat-amount">Rp 3.240.000</span></div>
+                  <div class="row between mt6"><div class="progress grow"><span style="--w:40%"></span></div><span class="cat-pct">40%</span></div>
+                </div>
+              </div>
+              <div class="cat-row">
+                <div class="cat-icon warning"><i data-lucide="package"></i></div>
+                <div class="grow">
+                  <div class="row between"><span class="cat-name">Perlengkapan</span><span class="cat-amount">Rp 2.105.000</span></div>
+                  <div class="row between mt6"><div class="progress grow"><span style="--w:26%"></span></div><span class="cat-pct">26%</span></div>
+                </div>
+              </div>
+              <div class="cat-row">
+                <div class="cat-icon info"><i data-lucide="bus"></i></div>
+                <div class="grow">
+                  <div class="row between"><span class="cat-name">Transportasi</span><span class="cat-amount">Rp 1.480.000</span></div>
+                  <div class="row between mt6"><div class="progress grow"><span style="--w:18%"></span></div><span class="cat-pct">18%</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Transaksi Terbaru</h2>
+              <a class="link" href="#">Lihat semua<i data-lucide="chevron-right"></i></a>
+            </div>
+            <div class="card tx-list">
+              <div class="tx">
+                <div class="tx-icon"><i data-lucide="calendar-days"></i></div>
+                <div class="tx-body">
+                  <div class="tx-name">Seminar Nasional</div>
+                  <div class="tx-meta">Acara · 24 Nov</div>
+                </div>
+                <div class="tx-right">
+                  <span class="tx-amount expense">-Rp 1.250.000</span>
+                  <span class="chip chip-warning"><i data-lucide="clock"></i>Menunggu</span>
+                </div>
+              </div>
+              <div class="tx">
+                <div class="tx-icon success"><i data-lucide="megaphone"></i></div>
+                <div class="tx-body">
+                  <div class="tx-name">Sponsorship Media Partner</div>
+                  <div class="tx-meta">Humas · 23 Nov</div>
+                </div>
+                <div class="tx-right">
+                  <span class="tx-amount income">+Rp 2.000.000</span>
+                  <span class="chip chip-info"><i data-lucide="shield-check"></i>Terverifikasi</span>
+                </div>
+              </div>
+              <div class="tx">
+                <div class="tx-icon warning"><i data-lucide="package"></i></div>
+                <div class="tx-body">
+                  <div class="tx-name">ATK Sekretariat</div>
+                  <div class="tx-meta">Perlengkapan · 22 Nov</div>
+                </div>
+                <div class="tx-right">
+                  <span class="tx-amount expense">-Rp 185.000</span>
+                  <span class="chip chip-success"><i data-lucide="circle-check"></i>Disetujui</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="actionbar" id="homeActions">
+          <button class="btn btn-primary" type="button" data-allow="bendahara"><i data-lucide="plus"></i>Catat Transaksi</button>
+          <button class="btn btn-outline" type="button" data-allow="bendahara ketua_divisi">Ajukan Dana</button>
+        </div>
+        <nav class="tabbar" aria-label="Navigasi utama">
+          <button class="tab active" type="button" aria-current="page"><span class="tab-icon"><i data-lucide="home"></i></span><span>Beranda</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="bar-chart-3"></i></span><span>Laporan</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="wallet"></i></span><span>Anggaran</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="clipboard-check"></i></span><span>Persetujuan</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="user-round"></i></span><span>Akun</span></button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02 — LAPORAN
+         ================================================================ -->
+    <section class="frame-wrap">
+      <div class="frame-label"><span class="num">02</span> Laporan <span class="hint">Donut · bar · gauge</span></div>
+      <div class="phone">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="sysicons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span>
+        </div>
+        <div class="screen">
+          <header class="appbar">
+            <div class="appbar-left">
+              <div>
+                <div class="app-sub">Keuangan · November 2026</div>
+                <h1 class="app-title">Laporan</h1>
+              </div>
+            </div>
+            <div class="appbar-actions">
+              <button class="icon-btn" aria-label="Notifikasi"><i data-lucide="bell"></i><span class="dot"></span></button>
+              <button class="icon-btn" aria-label="Pengaturan"><i data-lucide="settings"></i></button>
+            </div>
+          </header>
+
+          <div class="chips" role="tablist" aria-label="Periode laporan">
+            <button class="chip-filter" role="tab" aria-selected="false">Hari ini</button>
+            <button class="chip-filter" role="tab" aria-selected="false">Minggu</button>
+            <button class="chip-filter active" role="tab" aria-selected="true">Bulan</button>
+            <button class="chip-filter" role="tab" aria-selected="false">Tahun</button>
+          </div>
+
+          <div class="stack16">
+            <div class="card">
+              <div class="row between">
+                <h2 class="section-title">Pengeluaran per Divisi</h2>
+                <span class="caption">Nov 2026</span>
+              </div>
+              <div class="donut-wrap">
+                <div class="donut" role="img" aria-label="Donut pengeluaran: Acara 34 persen, Humas 24 persen, Perlengkapan 18 persen, Konsumsi 14 persen, Lainnya 10 persen">
+                  <div class="donut-hole">
+                    <div class="donut-total">
+                      <span class="caption">Total</span>
+                      <strong>Rp 8,02 jt</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div class="legend-item"><span class="dot" style="background:var(--donut-1)"></span><span>Acara</span><span class="pct">34%</span></div>
+                  <div class="legend-item"><span class="dot" style="background:var(--donut-2)"></span><span>Humas</span><span class="pct">24%</span></div>
+                  <div class="legend-item"><span class="dot" style="background:var(--donut-3)"></span><span>Perlengkapan</span><span class="pct">18%</span></div>
+                  <div class="legend-item"><span class="dot" style="background:var(--donut-4)"></span><span>Konsumsi</span><span class="pct">14%</span></div>
+                  <div class="legend-item"><span class="dot" style="background:var(--warning)"></span><span>Lainnya</span><span class="pct">10%</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="row between">
+                <h2 class="section-title">Transaksi per Hari</h2>
+                <span class="caption">18–24 Nov</span>
+              </div>
+              <div class="bar-chart" role="img" aria-label="Transaksi per hari: Senin 4, Selasa 6, Rabu 3, Kamis 7, Jumat 9, Sabtu 5, Minggu 2">
+                <div class="bar"><span class="bar-val">4</span><div class="bar-track"><span class="bar-fill" style="--h:44%"></span></div><span class="bar-day">Sen</span></div>
+                <div class="bar"><span class="bar-val">6</span><div class="bar-track"><span class="bar-fill" style="--h:66%"></span></div><span class="bar-day">Sel</span></div>
+                <div class="bar"><span class="bar-val">3</span><div class="bar-track"><span class="bar-fill" style="--h:33%"></span></div><span class="bar-day">Rab</span></div>
+                <div class="bar"><span class="bar-val">7</span><div class="bar-track"><span class="bar-fill" style="--h:77%"></span></div><span class="bar-day">Kam</span></div>
+                <div class="bar"><span class="bar-val">9</span><div class="bar-track"><span class="bar-fill active" style="--h:100%"></span></div><span class="bar-day">Jum</span></div>
+                <div class="bar"><span class="bar-val">5</span><div class="bar-track"><span class="bar-fill" style="--h:55%"></span></div><span class="bar-day">Sab</span></div>
+                <div class="bar"><span class="bar-val">2</span><div class="bar-track"><span class="bar-fill" style="--h:22%"></span></div><span class="bar-day">Min</span></div>
+              </div>
+            </div>
+
+            <div class="card gauge-card">
+              <div class="row between">
+                <h2 class="section-title">Serapan Anggaran</h2>
+                <span class="chip chip-warning"><i data-lucide="alert-triangle"></i>Waspada</span>
+              </div>
+              <div class="gauge" role="img" aria-label="Serapan anggaran 82 persen dari Rp 50 juta">
+                <svg viewBox="0 0 200 112" aria-hidden="true">
+                  <path class="gauge-track" d="M20 100 A80 80 0 0 1 180 100"/>
+                  <path class="gauge-value" style="--len:206" d="M20 100 A80 80 0 0 1 180 100"/>
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-pct">82%</div>
+                  <div class="caption">terpakai</div>
+                </div>
+              </div>
+              <div class="gauge-meta row between">
+                <div><div class="caption">Terpakai</div><div class="strong">Rp 41,2 jt</div></div>
+                <div class="right"><div class="caption">Dari anggaran</div><div class="strong">Rp 50 jt</div></div>
+              </div>
+              <div class="gauge-foot"><i data-lucide="info"></i><span>Sisa Rp 8,8 jt · 2 proker mendekati batas anggaran.</span></div>
+            </div>
+
+            <button class="btn btn-outline btn-block" type="button" data-allow="bendahara ketua"><i data-lucide="download"></i>Ekspor Laporan (PDF/Excel)</button>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Navigasi utama">
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="home"></i></span><span>Beranda</span></button>
+          <button class="tab active" type="button" aria-current="page"><span class="tab-icon"><i data-lucide="bar-chart-3"></i></span><span>Laporan</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="wallet"></i></span><span>Anggaran</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="clipboard-check"></i></span><span>Persetujuan</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="user-round"></i></span><span>Akun</span></button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 — ANGGARAN
+         ================================================================ -->
+    <section class="frame-wrap">
+      <div class="frame-label"><span class="num">03</span> Anggaran <span class="hint">Ring · progress · target</span></div>
+      <div class="phone">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="sysicons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span>
+        </div>
+        <div class="screen">
+          <header class="appbar">
+            <div class="appbar-left">
+              <div>
+                <div class="app-sub">Perencanaan · 2026</div>
+                <h1 class="app-title">Anggaran</h1>
+              </div>
+            </div>
+            <div class="appbar-actions">
+              <button class="icon-btn" aria-label="Notifikasi"><i data-lucide="bell"></i><span class="dot"></span></button>
+              <button class="icon-btn" aria-label="Pengaturan"><i data-lucide="settings"></i></button>
+            </div>
+          </header>
+
+          <div class="card budget-hero">
+            <div class="ring" style="--p:68" role="img" aria-label="68 persen total anggaran terpakai">
+              <div class="ring-content"><span class="caption">Terpakai</span><strong>68%</strong></div>
+            </div>
+            <div class="grow">
+              <div class="label">Total Anggaran</div>
+              <div class="h1 mt4">Rp 60.000.000</div>
+              <div class="caption mt4">Terpakai Rp 41.200.000</div>
+              <span class="chip chip-success mt8"><i data-lucide="wallet"></i>Sisa Rp 18.800.000</span>
+            </div>
+          </div>
+
+          <div class="mini-grid">
+            <div class="mini-card">
+              <div class="mini-top">
+                <div class="mini-icon brand"><i data-lucide="folder-kanban"></i></div>
+                <span class="caption">2026</span>
+              </div>
+              <div class="mini-label">Proker aktif</div>
+              <div class="mini-amount">6 proker</div>
+              <div class="mini-foot">4 divisi terlibat</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-top">
+                <div class="mini-icon warning"><i data-lucide="alert-triangle"></i></div>
+                <span class="chip chip-warning">1</span>
+              </div>
+              <div class="mini-label">Perlu perhatian</div>
+              <div class="mini-amount">1 proker</div>
+              <div class="mini-foot">Mendekati batas</div>
+            </div>
+          </div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Anggaran per Proker</h2>
+              <a class="link" href="#" data-allow="bendahara ketua">Kelola<i data-lucide="chevron-right"></i></a>
+            </div>
+            <div class="card">
+              <div class="budget-row">
+                <div class="row between">
+                  <div><div class="budget-name">Seminar Nasional</div><div class="caption">Divisi Acara</div></div>
+                  <span class="chip chip-warning"><i data-lucide="alert-triangle"></i>Waspada</span>
+                </div>
+                <div class="budget-meta"><span class="caption">Rp 12.300.000 / Rp 15.000.000</span><span class="budget-pct">82%</span></div>
+                <div class="progress warning"><span style="--w:82%"></span></div>
+              </div>
+              <div class="budget-row">
+                <div class="row between">
+                  <div><div class="budget-name">Bakti Sosial</div><div class="caption">Divisi Sosial</div></div>
+                  <span class="chip chip-success"><i data-lucide="shield-check"></i>Sehat</span>
+                </div>
+                <div class="budget-meta"><span class="caption">Rp 5.400.000 / Rp 10.000.000</span><span class="budget-pct">54%</span></div>
+                <div class="progress"><span style="--w:54%"></span></div>
+              </div>
+              <div class="budget-row">
+                <div class="row between">
+                  <div><div class="budget-name">PKKMB 2026</div><div class="caption">Divisi Acara</div></div>
+                  <span class="chip chip-danger"><i data-lucide="x"></i>Kritis</span>
+                </div>
+                <div class="budget-meta"><span class="caption">Rp 18.000.000 / Rp 18.000.000</span><span class="budget-pct">100%</span></div>
+                <div class="progress danger"><span style="--w:100%"></span></div>
+              </div>
+              <div class="budget-row">
+                <div class="row between">
+                  <div><div class="budget-name">Pelatihan Desain</div><div class="caption">Divisi Media</div></div>
+                  <span class="chip chip-success"><i data-lucide="shield-check"></i>Sehat</span>
+                </div>
+                <div class="budget-meta"><span class="caption">Rp 2.500.000 / Rp 5.000.000</span><span class="budget-pct">50%</span></div>
+                <div class="progress"><span style="--w:50%"></span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Target Pendanaan Proker</h2>
+              <span class="caption">2 prioritas</span>
+            </div>
+            <div class="card">
+              <div class="fund-row">
+                <div class="row between"><span class="cat-name">Seminar Nasional</span><span class="budget-pct">71%</span></div>
+                <div class="row between mt4"><span class="caption">Terkumpul Rp 8.500.000</span><span class="caption">Target Rp 12.000.000</span></div>
+                <div class="progress"><span style="--w:71%"></span></div>
+                <div class="caption mt6">Kurang Rp 3.500.000 · sponsorship &amp; tiket</div>
+              </div>
+              <div class="fund-row">
+                <div class="row between"><span class="cat-name">Bakti Sosial</span><span class="budget-pct">70%</span></div>
+                <div class="row between mt4"><span class="caption">Terkumpul Rp 4.200.000</span><span class="caption">Target Rp 6.000.000</span></div>
+                <div class="progress"><span style="--w:70%"></span></div>
+                <div class="caption mt6">Kurang Rp 1.800.000 · donasi anggota</div>
+              </div>
+            </div>
+          </section>
+
+          <button class="btn btn-outline btn-block mt16" type="button" data-allow="bendahara ketua"><i data-lucide="plus"></i>Tambah Anggaran</button>
+        </div>
+        <nav class="tabbar" aria-label="Navigasi utama">
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="home"></i></span><span>Beranda</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="bar-chart-3"></i></span><span>Laporan</span></button>
+          <button class="tab active" type="button" aria-current="page"><span class="tab-icon"><i data-lucide="wallet"></i></span><span>Anggaran</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="clipboard-check"></i></span><span>Persetujuan</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="user-round"></i></span><span>Akun</span></button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 — PERSETUJUAN
+         ================================================================ -->
+    <section class="frame-wrap">
+      <div class="frame-label"><span class="num">04</span> Persetujuan <span class="hint">Tab · sheet · audit</span></div>
+      <div class="phone">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="sysicons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span>
+        </div>
+        <div class="screen">
+          <header class="appbar">
+            <div class="appbar-left">
+              <div>
+                <div class="app-sub">2 pengajuan menunggu</div>
+                <h1 class="app-title">Persetujuan</h1>
+              </div>
+            </div>
+            <div class="appbar-actions">
+              <button class="icon-btn" aria-label="Notifikasi, 3 belum dibaca"><i data-lucide="bell"></i><span class="dot"></span></button>
+              <button class="icon-btn" aria-label="Pengaturan"><i data-lucide="settings"></i></button>
+            </div>
+          </header>
+
+          <div class="segmented three" role="tablist" aria-label="Status persetujuan">
+            <button class="active" type="button" role="tab" aria-selected="true" data-approval-tab="pending">Menunggu 2</button>
+            <button type="button" role="tab" aria-selected="false" data-approval-tab="approved">Disetujui</button>
+            <button type="button" role="tab" aria-selected="false" data-approval-tab="rejected">Ditolak</button>
+          </div>
+
+          <div data-approval-panel="pending">
+            <div class="card approval-card">
+              <div class="row gap10">
+                <div class="avatar">DP</div>
+                <div class="grow">
+                  <div class="strong">Dimas Pratama</div>
+                  <div class="caption">Ketua Divisi Acara · 24 Nov 2026</div>
+                </div>
+                <span class="chip chip-warning"><i data-lucide="clock"></i>Menunggu</span>
+              </div>
+              <div class="request-title">Dana Operasional Seminar Nasional</div>
+              <div class="row between request-amount">
+                <span class="h1">Rp 4.750.000</span>
+                <span class="caption">Diajukan 2 hari lalu</span>
+              </div>
+              <button class="attachment" type="button">
+                <span class="attach-icon"><i data-lucide="paperclip"></i></span>
+                <span class="grow"><span class="attach-title">2 lampiran</span><span class="attach-meta">Proposal &amp; RAB</span></span>
+                <i data-lucide="chevron-right"></i>
+              </button>
+              <div class="field comment-field">
+                <label for="comment1">Catatan persetujuan</label>
+                <div class="input-shell"><input id="comment1" placeholder="Tulis catatan (opsional)"></div>
+              </div>
+              <div class="row gap8">
+                <button class="btn btn-primary grow" type="button" data-approve="approve" data-allow="bendahara ketua"><i data-lucide="check"></i>Setujui</button>
+                <button class="btn btn-danger-ghost grow" type="button" data-approve="reject" data-allow="bendahara ketua"><i data-lucide="x"></i>Tolak</button>
+              </div>
+              <div class="role-banner" data-allow="ketua_divisi anggota auditor"><i data-lucide="lock"></i><span>Mode lihat saja — peran Anda tidak memiliki hak persetujuan.</span></div>
+            </div>
+
+            <div class="card approval-card mt16">
+              <div class="row gap10">
+                <div class="avatar">SW</div>
+                <div class="grow">
+                  <div class="strong">Sari Wulandari</div>
+                  <div class="caption">Bendahara Divisi · 23 Nov 2026</div>
+                </div>
+                <span class="chip chip-warning"><i data-lucide="clock"></i>Menunggu</span>
+              </div>
+              <div class="request-title">Reimbursement Konsumsi Rapat</div>
+              <div class="row between request-amount">
+                <span class="h1">Rp 685.000</span>
+                <span class="caption">Diajukan 3 hari lalu</span>
+              </div>
+              <button class="attachment" type="button">
+                <span class="attach-icon"><i data-lucide="paperclip"></i></span>
+                <span class="grow"><span class="attach-title">1 lampiran</span><span class="attach-meta">Foto nota</span></span>
+                <i data-lucide="chevron-right"></i>
+              </button>
+              <div class="row gap8">
+                <button class="btn btn-primary grow" type="button" data-approve="approve" data-allow="bendahara ketua"><i data-lucide="check"></i>Setujui</button>
+                <button class="btn btn-danger-ghost grow" type="button" data-approve="reject" data-allow="bendahara ketua"><i data-lucide="x"></i>Tolak</button>
+              </div>
+              <div class="role-banner" data-allow="ketua_divisi anggota auditor"><i data-lucide="lock"></i><span>Mode lihat saja — peran Anda tidak memiliki hak persetujuan.</span></div>
+            </div>
+
+            <div class="info-banner mt16">
+              <i data-lucide="shield-check"></i>
+              <span>Setiap keputusan dicatat di audit log: siapa, kapan, nominal, dan catatan.</span>
+            </div>
+          </div>
+
+          <div data-approval-panel="approved" hidden>
+            <div class="card approval-card">
+              <div class="row gap10">
+                <div class="avatar">DP</div>
+                <div class="grow">
+                  <div class="strong">Dimas Pratama</div>
+                  <div class="caption">Ketua Divisi Acara · 20 Nov 2026</div>
+                </div>
+                <span class="chip chip-success"><i data-lucide="circle-check"></i>Disetujui</span>
+              </div>
+              <div class="request-title">Sewa Panggung Seminar Nasional</div>
+              <div class="row between request-amount">
+                <span class="h1">Rp 3.250.000</span>
+                <span class="caption">Oleh Rina Fiktif</span>
+              </div>
+              <div class="info-banner mt12">
+                <i data-lucide="history"></i>
+                <span>Dipindai ke pencairan pada 21 Nov 2026 · audit #AUD-0921.</span>
+              </div>
+            </div>
+          </div>
+
+          <div data-approval-panel="rejected" hidden>
+            <div class="card empty-state">
+              <div class="empty-icon"><i data-lucide="inbox"></i></div>
+              <div class="strong">Belum ada pengajuan ditolak</div>
+              <p class="caption">Pengajuan yang ditolak akan muncul di sini lengkap dengan alasan dan jejak audit.</p>
+              <button class="btn btn-outline btn-sm mt12" type="button">Lihat arsip</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="tabbar" aria-label="Navigasi utama">
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="home"></i></span><span>Beranda</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="bar-chart-3"></i></span><span>Laporan</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="wallet"></i></span><span>Anggaran</span></button>
+          <button class="tab active" type="button" aria-current="page"><span class="tab-icon"><i data-lucide="clipboard-check"></i></span><span>Persetujuan</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="user-round"></i></span><span>Akun</span></button>
+        </nav>
+
+        <div class="sheet-backdrop" id="approvalSheet" aria-hidden="true">
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+            <div class="sheet-handle"></div>
+            <div class="sheet-icon success" id="sheetIcon"><i data-lucide="check"></i></div>
+            <h2 class="h1" id="sheetTitle">Setujui pengajuan?</h2>
+            <p class="caption" id="sheetDesc">Rp 4.750.000 untuk Dana Operasional Seminar Nasional akan masuk ke tahap pencairan.</p>
+            <div class="sheet-actions">
+              <button class="btn btn-primary btn-block" type="button" id="sheetConfirm">Ya, setujui</button>
+              <button class="btn btn-ghost btn-block" type="button" id="sheetCancel">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05 — AKUN & KAS
+         ================================================================ -->
+    <section class="frame-wrap">
+      <div class="frame-label"><span class="num">05</span> Akun &amp; Kas <span class="hint">Rekening · peran · audit</span></div>
+      <div class="phone">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="sysicons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span>
+        </div>
+        <div class="screen">
+          <header class="appbar">
+            <div class="appbar-left">
+              <div>
+                <div class="app-sub">Rina Fiktif · <span data-role-label>Bendahara</span></div>
+                <h1 class="app-title">Akun &amp; Kas</h1>
+              </div>
+            </div>
+            <div class="appbar-actions">
+              <button class="icon-btn" aria-label="Notifikasi"><i data-lucide="bell"></i><span class="dot"></span></button>
+              <button class="icon-btn" aria-label="Pengaturan"><i data-lucide="settings"></i></button>
+            </div>
+          </header>
+
+          <div class="card balance-card">
+            <div class="row between align-start">
+              <div>
+                <div class="label">Total Saldo Semua Kas</div>
+                <div class="display balance-amount" id="balanceAccounts" data-value="Rp 12.480.000" data-hidden="false">Rp 12.480.000</div>
+                <div class="caption mt6">3 rekening aktif · diperbarui hari ini</div>
+              </div>
+              <button class="eye-btn" type="button" data-eye="balanceAccounts" aria-label="Sembunyikan total saldo" aria-pressed="false"><i data-lucide="eye"></i></button>
+            </div>
+          </div>
+
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Rekening &amp; Kas</h2>
+              <span class="caption">3 akun</span>
+            </div>
+            <div class="card">
+              <div class="account-row">
+                <div class="cat-icon info"><i data-lucide="building-2"></i></div>
+                <div class="grow"><div class="strong">Bank BCA</div><div class="caption">Kas Operasional · •••• 4821</div></div>
+                <div class="account-right"><span class="strong">Rp 6.250.000</span><i data-lucide="chevron-right"></i></div>
+              </div>
+              <div class="account-row">
+                <div class="cat-icon"><i data-lucide="smartphone"></i></div>
+                <div class="grow"><div class="strong">DANA</div><div class="caption">Kas Digital · •••• 0912</div></div>
+                <div class="account-right"><span class="strong">Rp 2.768.000</span><i data-lucide="chevron-right"></i></div>
+              </div>
+              <div class="account-row">
+                <div class="cat-icon warning"><i data-lucide="banknote"></i></div>
+                <div class="grow"><div class="strong">Kas Tunai</div><div class="caption">Dipegang Bendahara</div></div>
+                <div class="account-right"><span class="strong">Rp 3.462.000</span><i data-lucide="chevron-right"></i></div>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-block" type="button" data-allow="bendahara"><i data-lucide="plus"></i>Tambah Rekening</button>
+          </section>
+
+          <section class="section">
+            <div class="section-head">
+              <h2 class="section-title">Kelola Organisasi</h2>
+            </div>
+            <div class="card">
+              <button class="menu-row" type="button">
+                <div class="cat-icon"><i data-lucide="users"></i></div>
+                <span class="grow"><span class="strong">Anggota &amp; Peran</span><span class="caption">24 anggota · 4 peran</span></span>
+                <i data-lucide="chevron-right"></i>
+              </button>
+              <button class="menu-row" type="button" data-allow="bendahara ketua auditor">
+                <div class="cat-icon info"><i data-lucide="history"></i></div>
+                <span class="grow"><span class="strong">Log Aktivitas</span><span class="caption">Audit trail lengkap</span></span>
+                <span class="chip chip-info">Baru</span>
+                <i data-lucide="chevron-right"></i>
+              </button>
+              <button class="menu-row" type="button">
+                <div class="cat-icon"><i data-lucide="settings"></i></div>
+                <span class="grow"><span class="strong">Pengaturan</span><span class="caption">Tema, notifikasi, keamanan</span></span>
+                <i data-lucide="chevron-right"></i>
+              </button>
+            </div>
+          </section>
+
+          <div class="info-banner mt16">
+            <i data-lucide="lock"></i>
+            <span>Akses mengikuti peran. Aksi yang tidak diizinkan disembunyikan, bukan hanya dinonaktifkan.</span>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Navigasi utama">
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="home"></i></span><span>Beranda</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="bar-chart-3"></i></span><span>Laporan</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="wallet"></i></span><span>Anggaran</span></button>
+          <button class="tab" type="button"><span class="tab-icon"><i data-lucide="clipboard-check"></i></span><span>Persetujuan</span></button>
+          <button class="tab active" type="button" aria-current="page"><span class="tab-icon"><i data-lucide="user-round"></i></span><span>Akun</span></button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06 — FORM CATAT TRANSAKSI
+         ================================================================ -->
+    <section class="frame-wrap">
+      <div class="frame-label"><span class="num">06</span> Catat Transaksi <span class="hint">Akses: Bendahara</span></div>
+      <div class="phone">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span class="sysicons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span>
+        </div>
+        <div class="screen">
+          <header class="appbar">
+            <div class="appbar-left">
+              <button class="back-btn" type="button" aria-label="Kembali"><i data-lucide="chevron-left"></i></button>
+              <div>
+                <div class="app-sub">Transaksi baru</div>
+                <h1 class="app-title">Catat Transaksi</h1>
+              </div>
+            </div>
+            <div class="appbar-actions">
+              <button class="icon-btn" aria-label="Bantuan formulir"><i data-lucide="circle-help"></i></button>
+            </div>
+          </header>
+
+          <div class="segmented two" role="tablist" aria-label="Jenis transaksi">
+            <button type="button" role="tab" aria-selected="false">Pemasukan</button>
+            <button class="active" type="button" role="tab" aria-selected="true">Pengeluaran</button>
+          </div>
+
+          <div class="form-stack">
+            <div class="field">
+              <label for="nominal">Nominal</label>
+              <div class="input-shell">
+                <span class="prefix">Rp</span>
+                <input id="nominal" class="amount-input" inputmode="numeric" value="1.250.000" aria-describedby="nominalHelp">
+              </div>
+              <div class="helper" id="nominalHelp">Pemisah ribuan otomatis. Tulis sesuai nota.</div>
+            </div>
+
+            <div class="field">
+              <label for="category">Kategori</label>
+              <div class="input-shell error">
+                <select id="category" class="placeholder" aria-invalid="true" aria-describedby="categoryError">
+                  <option value="" selected>Pilih kategori</option>
+                  <option>Konsumsi</option>
+                  <option>Perlengkapan</option>
+                  <option>Transportasi</option>
+                  <option>Publikasi</option>
+                </select>
+                <i data-lucide="chevron-down"></i>
+              </div>
+              <div class="error-text" id="categoryError"><i data-lucide="alert-circle"></i>Kategori wajib dipilih.</div>
+            </div>
+
+            <div class="field">
+              <label for="division">Divisi / Proker</label>
+              <div class="input-shell">
+                <select id="division">
+                  <option>Divisi Acara — Seminar Nasional</option>
+                  <option>Divisi Humas — Media Partner</option>
+                  <option>Divisi Perlengkapan — ATK Sekretariat</option>
+                </select>
+                <i data-lucide="chevron-down"></i>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="date">Tanggal</label>
+              <div class="input-shell">
+                <input id="date" value="24 Nov 2026" readonly>
+                <i data-lucide="calendar"></i>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Foto nota</label>
+              <button class="upload" type="button">
+                <span class="upload-icon"><i data-lucide="camera"></i></span>
+                <span class="grow"><span class="strong">Unggah foto nota</span><span class="caption">JPG/PNG · maks. 5 MB</span></span>
+                <i data-lucide="plus"></i>
+              </button>
+              <div class="helper">Wajib untuk transaksi pengeluaran. Pastikan nominal terbaca.</div>
+            </div>
+
+            <div class="field">
+              <label for="notes">Catatan</label>
+              <textarea id="notes" class="textarea" rows="3" maxlength="200" placeholder="Contoh: Pembelian ATK untuk rapat divisi..."></textarea>
+              <div class="helper right">0/200</div>
+            </div>
+
+            <div class="info-banner">
+              <i data-lucide="shield-check"></i>
+              <span>Setelah disimpan, transaksi masuk ke alur persetujuan dan tercatat di audit log.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actionbar savebar">
+          <button class="btn btn-primary btn-block" type="button"><i data-lucide="check"></i>Simpan Transaksi</button>
+          <div class="caption">Nominal, kategori, dan nota akan diverifikasi Bendahara/Ketua.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================================================================
+       COMPONENT LIBRARY
+       ================================================================ -->
+  <section class="comp-section">
+    <div class="comp-head">
+      <h2 class="h2">Komponen &amp; state</h2>
+      <p class="caption">Token, status, dan state yang dipakai konsisten di enam layar.</p>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <div class="comp-title">Brand ramp</div>
+        <div class="chip-row">
+          <span style="width:42px;height:42px;border-radius:12px;background:#F4FAEC;border:1px solid var(--border)" title="primary-50 #F4FAEC"></span>
+          <span style="width:42px;height:42px;border-radius:12px;background:#E6F4D6;border:1px solid var(--border)" title="primary-100 #E6F4D6"></span>
+          <span style="width:42px;height:42px;border-radius:12px;background:#7DC242" title="primary-500 #7DC242"></span>
+          <span style="width:42px;height:42px;border-radius:12px;background:#5E9E2E" title="primary-600 #5E9E2E"></span>
+          <span style="width:42px;height:42px;border-radius:12px;background:#3F7A1E" title="primary-700 #3F7A1E"></span>
+        </div>
+        <p class="caption mt12">Tab aktif memakai primary-500 + teks <strong>#102008</strong>; tombol teks putih memakai primary-700.</p>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Status chips</div>
+        <div class="chip-row">
+          <span class="chip chip-neutral"><i data-lucide="file-edit"></i>Draft</span>
+          <span class="chip chip-warning"><i data-lucide="clock"></i>Menunggu</span>
+          <span class="chip chip-success"><i data-lucide="circle-check"></i>Disetujui</span>
+          <span class="chip chip-danger"><i data-lucide="x"></i>Ditolak</span>
+          <span class="chip chip-info"><i data-lucide="shield-check"></i>Terverifikasi</span>
+        </div>
+        <p class="caption mt12">Ikon + label wajib; warna bukan satu-satunya pembeda.</p>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Badge serapan</div>
+        <div class="chip-row">
+          <span class="chip chip-success"><i data-lucide="shield-check"></i>Sehat</span>
+          <span class="chip chip-warning"><i data-lucide="alert-triangle"></i>Waspada</span>
+          <span class="chip chip-danger"><i data-lucide="x"></i>Kritis</span>
+        </div>
+        <p class="caption mt12">Ambang: &lt;80% hijau, 80–99% kuning, ≥100% merah.</p>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Tombol</div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" type="button"><i data-lucide="plus"></i>Catat</button>
+          <button class="btn btn-outline btn-sm" type="button">Outline</button>
+          <button class="btn btn-danger-ghost btn-sm" type="button"><i data-lucide="x"></i>Tolak</button>
+        </div>
+        <p class="caption mt12">Pill 48 px (small 40 px), target sentuh minimal 44 px.</p>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Input error</div>
+        <div class="field">
+          <label for="demoCategory">Kategori</label>
+          <div class="input-shell error">
+            <select id="demoCategory" class="placeholder" aria-invalid="true">
+              <option value="" selected>Pilih kategori</option>
+              <option>Konsumsi</option>
+            </select>
+            <i data-lucide="chevron-down"></i>
+          </div>
+          <div class="error-text"><i data-lucide="alert-circle"></i>Kategori wajib dipilih.</div>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Skeleton loading</div>
+        <div class="skeleton sk-line w40"></div>
+        <div class="skeleton sk-line w70"></div>
+        <div class="skeleton sk-block"></div>
+        <p class="caption mt12">Shimmer 1.4 s; hormati <code>prefers-reduced-motion</code>.</p>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Empty state</div>
+        <div class="empty-state" style="padding:12px 0">
+          <div class="empty-icon"><i data-lucide="inbox"></i></div>
+          <div class="strong">Belum ada data</div>
+          <p class="caption">Mulai dengan mencatat transaksi pertama atau mengajukan dana.</p>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-title">Role visibility</div>
+        <div class="role-banner" style="margin-top:0"><i data-lucide="lock"></i><span>Contoh: tombol Setujui hanya tampil untuk Bendahara dan Ketua.</span></div>
+        <p class="caption mt12">Gunakan <code>data-allow</code> pada komponen aksi; jangan andalkan tombol disabled.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  const refreshIcons = () => {
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  };
+  refreshIcons();
+
+  /* Theme -------------------------------------------------------------- */
+  const themeButtons = document.querySelectorAll('[data-theme-btn]');
+  themeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.documentElement.dataset.theme = btn.dataset.themeBtn;
+      themeButtons.forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  /* Role visibility ---------------------------------------------------- */
+  const roleLabels = {
+    bendahara: 'Bendahara',
+    ketua: 'Ketua',
+    ketua_divisi: 'Ketua Divisi',
+    anggota: 'Anggota',
+    auditor: 'Auditor / Pembina'
+  };
+  const roleSelect = document.getElementById('roleSelect');
+
+  function applyRole() {
+    const role = roleSelect.value;
+    document.documentElement.dataset.role = role;
+
+    document.querySelectorAll('[data-allow]').forEach((el) => {
+      el.hidden = !el.dataset.allow.split(/\s+/).includes(role);
+    });
+
+    document.querySelectorAll('.actionbar').forEach((bar) => {
+      const controlled = bar.querySelectorAll('[data-allow]');
+      if (!controlled.length) return;
+      const visible = Array.from(controlled).some((el) => !el.hidden);
+      bar.hidden = !visible;
+    });
+
+    document.querySelectorAll('[data-role-label]').forEach((el) => {
+      el.textContent = roleLabels[role] || role;
+    });
+  }
+  roleSelect.addEventListener('change', applyRole);
+  applyRole();
+
+  /* Balance visibility ------------------------------------------------- */
+  document.querySelectorAll('[data-eye]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.eye);
+      if (!target) return;
+      const isHidden = target.dataset.hidden === 'true';
+      if (isHidden) {
+        target.textContent = target.dataset.value;
+        target.dataset.hidden = 'false';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.setAttribute('aria-label', 'Sembunyikan saldo');
+        btn.innerHTML = '<i data-lucide="eye"></i>';
+      } else {
+        target.textContent = '••••••';
+        target.dataset.hidden = 'true';
+        btn.setAttribute('aria-pressed', 'true');
+        btn.setAttribute('aria-label', 'Tampilkan saldo');
+        btn.innerHTML = '<i data-lucide="eye-off"></i>';
+      }
+      refreshIcons();
+    });
+  });
+
+  /* Approval tabs ------------------------------------------------------ */
+  const approvalTabs = document.querySelectorAll('[data-approval-tab]');
+  const approvalPanels = document.querySelectorAll('[data-approval-panel]');
+  approvalTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      approvalTabs.forEach((t) => {
+        const on = t === tab;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      approvalPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.approvalPanel !== tab.dataset.approvalTab;
+      });
+    });
+  });
+
+  /* Approval bottom sheet --------------------------------------------- */
+  const sheet = document.getElementById('approvalSheet');
+  if (sheet) {
+    const sheetTitle = document.getElementById('sheetTitle');
+    const sheetDesc = document.getElementById('sheetDesc');
+    const sheetConfirm = document.getElementById('sheetConfirm');
+    const sheetCancel = document.getElementById('sheetCancel');
+    const sheetIcon = document.getElementById('sheetIcon');
+
+    function closeSheet() {
+      sheet.classList.remove('open');
+      sheet.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('[data-approve]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isApprove = btn.dataset.approve === 'approve';
+        sheetTitle.textContent = isApprove ? 'Setujui pengajuan?' : 'Tolak pengajuan?';
+        sheetDesc.textContent = isApprove
+          ? 'Rp 4.750.000 untuk Dana Operasional Seminar Nasional akan masuk ke tahap pencairan.'
+          : 'Pengajuan akan dikembalikan ke pengaju dengan catatan Anda. Tindakan ini tercatat di audit log.';
+        sheetConfirm.textContent = isApprove ? 'Ya, setujui' : 'Ya, tolak';
+        sheetConfirm.className = 'btn btn-block ' + (isApprove ? 'btn-primary' : 'btn-danger-ghost');
+        sheetIcon.className = 'sheet-icon ' + (isApprove ? 'success' : 'danger');
+        sheetIcon.innerHTML = '<i data-lucide="' + (isApprove ? 'check' : 'x') + '"></i>';
+        sheet.classList.add('open');
+        sheet.setAttribute('aria-hidden', 'false');
+        refreshIcons();
+      });
+    });
+
+    sheetConfirm.addEventListener('click', closeSheet);
+    sheetCancel.addEventListener('click', closeSheet);
+    sheet.addEventListener('click', (event) => {
+      if (event.target === sheet) closeSheet();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeSheet();
+    });
+  }
+
+  /* Form helpers ------------------------------------------------------- */
+  const nominalInput = document.getElementById('nominal');
+  if (nominalInput) {
+    nominalInput.addEventListener('input', () => {
+      const digits = nominalInput.value.replace(/\D/g, '');
+      nominalInput.value = digits ? new Intl.NumberFormat('id-ID').format(digits) : '';
+    });
+  }
+
+  const notes = document.getElementById('notes');
+  if (notes) {
+    const counter = notes.parentElement.querySelector('.helper.right');
+    notes.addEventListener('input', () => {
+      if (counter) counter.textContent = notes.value.length + '/200';
+    });
+  }
+</script>
+</body>
+</html>

@@ -7,7 +7,7 @@
     </x-slot>
 
     <x-filter-bar id="reportFilter" action="{{ route('reports.index') }}">
-        <div class="col-12 col-sm-6 col-lg-3">
+        <div class="col-12 col-sm-6 col-lg-4">
             <label for="reportDateFrom" class="form-label">Dari tanggal</label>
             <input
                 type="date"
@@ -21,7 +21,7 @@
             @enderror
         </div>
 
-        <div class="col-12 col-sm-6 col-lg-3">
+        <div class="col-12 col-sm-6 col-lg-4">
             <label for="reportDateTo" class="form-label">Sampai tanggal</label>
             <input
                 type="date"
@@ -35,11 +35,11 @@
             @enderror
         </div>
 
-        <div class="col-12 col-lg-4 d-flex flex-wrap align-items-end gap-2">
-            <button type="submit" class="btn btn-primary">
+        <div class="col-12 col-lg-4 d-flex flex-wrap justify-content-lg-end align-items-end gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1 flex-lg-grow-0">
                 <i class="bi bi-funnel me-1" aria-hidden="true"></i> Tampilkan
             </button>
-            <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary">Reset</a>
+            <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary flex-grow-1 flex-lg-grow-0">Reset</a>
         </div>
 
         <div class="col-12 d-flex flex-wrap align-items-center gap-2 pt-2 border-top">

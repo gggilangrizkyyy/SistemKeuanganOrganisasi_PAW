@@ -148,8 +148,8 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 **Catatan F2**
 - Migrasi PostgreSQL memakai `CHECK` constraint, indeks ekspresi `(type, LOWER(name))`, indeks parsial, dan `JSONB`; constraint/index khusus PostgreSQL dilewati saat test memakai SQLite.
-- Seeder deterministik: 2 role, 2 akun (`bendahara@yakusa.test`, `ketua@yakusa.test`, password dari `config/seed.php`/env), 4 kategori, 7 transaksi, 2 lampiran. Saldo terverifikasi **Rp 1.250.000,00**.
-- Verifikasi manual PostgreSQL: count `roles=2, users=2, categories=4, transactions=7, attachments=2`; saldo `1250000.00`; insert amount `0`, status invalid, ukuran lampiran >2 MB, dan kategori duplikat beda kapital semuanya ditolak constraint.
+- Seeder deterministik: 2 role, 2 akun (`bendahara@yakusa.test`, `ketua@yakusa.test`, password dari `config/seed.php`/env), 6 kategori (3 pemasukan, 3 pengeluaran), 7 transaksi, 2 lampiran. Saldo terverifikasi **Rp 1.250.000,00**.
+- Verifikasi manual PostgreSQL: count `roles=2, users=2, categories=6, transactions=7, attachments=2`; saldo `1250000.00`; insert amount `0`, status invalid, ukuran lampiran >2 MB, dan kategori duplikat beda kapital semuanya ditolak constraint.
 - `migrate:fresh --seed` dan `migrate:rollback` berjalan bersih.
 - `php artisan test` **11 lulus (24 assertions)**; `pint --test` **55 file bersih**.
 
@@ -554,7 +554,7 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 - CSV memakai BOM UTF-8, ringkasan periode, rincian kronologis, dan proteksi formula injection; PDF dirender `barryvdh/laravel-dompdf` dengan ringkasan, rincian, serta identitas dokumen.
 - Halaman `GET /profil` menyatukan data akun dan ganti password. `ProfileUpdateRequest` memvalidasi nama/email (unik, dinormalisasi), sedangkan `PasswordUpdateRequest` mewajibkan password saat ini, konfirmasi, dan minimal 8 karakter.
 - Profil dapat diakses kedua role; perubahan `role_id` atau field lain di luar nama/email diabaikan. Setelah ganti password, sesi diregenerasi dan login memakai password baru.
-- `php artisan test` **195 lulus (1.218 assertions)**; `pint --test` **100 file bersih**. Rincian di `docs/testing.md` TC-26–TC-29.
+- `php artisan test` **196 lulus (1.220 assertions)**; `pint --test` **100 file bersih**. Rincian di `docs/testing.md` TC-26–TC-29.
 
 ---
 
@@ -601,6 +601,7 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 | 2026-12-03 | F0 | Struktur repo, README, CONTRIBUTING, `.gitignore`, `.env.example`, branch `develop` | Konfirmasi Q-01…Q-09; branch protection GitHub (manual) | Mulai efektif 3 Des → pakai jadwal pemadatan 16.2. Default PRD dipakai sampai ada keputusan dosen. |
 | 2026-12-10 | F17 | Ekspor laporan CSV/PDF, halaman profil, ganti password | — | Fitur Could dikerjakan setelah seluruh Must lulus (F14). F15 (deploy) dan F16 (dokumentasi/presentasi) tetap terbuka. |
 | 2026-12-10 | — | Rebranding aplikasi menjadi **YAKUSA** (Yakin Kas Selalu Aman) | — | Nama aplikasi, monogram (H→Y), navbar, judul halaman, PDF/CSV, email seeder, dan nama database (`yakusa`) diperbarui. HIMATIF tetap dipakai sebagai organisasi contoh pada studi kasus. |
+| 2026-12-10 | — | Kategori **Lainnya** untuk pemasukan dan pengeluaran | — | Ditambahkan di `CategorySeeder` agar tersedia di form Tambah Pemasukan dan Tambah Pengeluaran; kategori unik per jenis sesuai BR-06. |
 | | | | | |
 
 ---

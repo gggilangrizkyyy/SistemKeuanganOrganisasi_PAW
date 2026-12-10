@@ -21,8 +21,10 @@ class CategorySeeder extends Seeder
         $categories = [
             ['name' => 'Iuran Anggota', 'type' => Category::TYPE_PEMASUKAN],
             ['name' => 'Sponsor', 'type' => Category::TYPE_PEMASUKAN],
+            ['name' => 'Lainnya', 'type' => Category::TYPE_PEMASUKAN],
             ['name' => 'Konsumsi Acara', 'type' => Category::TYPE_PENGELUARAN],
             ['name' => 'Cetak Spanduk', 'type' => Category::TYPE_PENGELUARAN],
+            ['name' => 'Lainnya', 'type' => Category::TYPE_PENGELUARAN],
         ];
 
         foreach ($categories as $category) {

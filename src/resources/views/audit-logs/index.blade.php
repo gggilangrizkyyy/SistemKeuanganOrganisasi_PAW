@@ -47,7 +47,7 @@
             </select>
         </div>
 
-        <div class="col-6 col-lg-2">
+        <div class="col-6 col-lg-3">
             <label for="auditTransaction" class="form-label">ID Transaksi</label>
             <input
                 type="number"
@@ -60,7 +60,7 @@
             >
         </div>
 
-        <div class="col-6 col-lg-2">
+        <div class="col-6 col-lg-3">
             <label for="auditDateFrom" class="form-label">Dari tanggal</label>
             <input
                 type="date"
@@ -71,7 +71,7 @@
             >
         </div>
 
-        <div class="col-6 col-lg-2">
+        <div class="col-6 col-lg-3">
             <label for="auditDateTo" class="form-label">Sampai tanggal</label>
             <input
                 type="date"
@@ -85,11 +85,11 @@
             @enderror
         </div>
 
-        <div class="col-12 col-lg-3 d-flex flex-wrap align-items-end gap-2">
-            <button type="submit" class="btn btn-primary">
+        <div class="col-12 col-lg-6 d-flex flex-wrap justify-content-lg-end align-items-end gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1 flex-lg-grow-0">
                 <i class="bi bi-funnel me-1" aria-hidden="true"></i> Terapkan
             </button>
-            <a href="{{ route('audit-logs.index') }}" class="btn btn-outline-secondary">Reset</a>
+            <a href="{{ route('audit-logs.index') }}" class="btn btn-outline-secondary flex-grow-1 flex-lg-grow-0">Reset</a>
         </div>
     </x-filter-bar>
 

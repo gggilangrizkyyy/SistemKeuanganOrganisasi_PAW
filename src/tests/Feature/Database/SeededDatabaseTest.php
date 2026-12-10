@@ -27,9 +27,24 @@ class SeededDatabaseTest extends TestCase
     {
         $this->assertSame(2, Role::count());
         $this->assertSame(2, User::count());
-        $this->assertSame(4, Category::count());
+        $this->assertSame(6, Category::count());
         $this->assertSame(7, Transaction::count());
         $this->assertSame(2, TransactionAttachment::count());
+    }
+
+    public function test_seed_provides_lainnya_category_for_both_types(): void
+    {
+        $this->assertDatabaseHas('categories', [
+            'name' => 'Lainnya',
+            'type' => Category::TYPE_PEMASUKAN,
+            'is_active' => true,
+        ]);
+
+        $this->assertDatabaseHas('categories', [
+            'name' => 'Lainnya',
+            'type' => Category::TYPE_PENGELUARAN,
+            'is_active' => true,
+        ]);
     }
 
     public function test_seed_produces_expected_balance(): void

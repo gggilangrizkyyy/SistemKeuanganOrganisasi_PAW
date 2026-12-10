@@ -20,7 +20,7 @@
 
 | Pemeriksaan | Hasil |
 | --- | --- |
-| `php artisan test` | **195 lulus, 0 gagal (1.218 assertions)** |
+| `php artisan test` | **196 lulus, 0 gagal (1.220 assertions)** |
 | `./vendor/bin/pint --test` | **100 file, 0 pelanggaran gaya** |
 | Uji layout 360/768/1280 px (Chrome) | **15/15 pemeriksaan lulus** |
 | axe-core WCAG 2.0/2.1 A–AA (Chrome) | **22 pemindaian, 0 pelanggaran** |
@@ -186,7 +186,7 @@ Uji Playwright Firefox dijalankan pada dashboard, transaksi, detail transaksi, k
 
 ## 10. Kesimpulan
 
-- Seluruh test otomatis prioritas Must dan fitur opsional F17 lulus: **195 test, 1.218 assertions, 0 gagal**.
+- Seluruh test otomatis prioritas Must dan fitur opsional F17 lulus: **196 test, 1.220 assertions, 0 gagal**.
 - Pint bersih pada **100 file** (NFR-06).
 - Uji aksesibilitas dan responsif Chrome: **0 pelanggaran axe**, 15/15 layout lulus.
 - TC-24 dan TC-N01 terverifikasi; TC-25 terverifikasi di Chrome dan Firefox.

@@ -1,0 +1,48 @@
+<x-guest-layout>
+    <form method="POST" action="{{ route('login') }}" novalidate>
+        @csrf
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+                id="email"
+                type="email"
+                name="email"
+                value="{{ old('email') }}"
+                class="form-control @error('email') is-invalid @enderror"
+                required
+                autofocus
+                autocomplete="username"
+                placeholder="nama@yakusa.test"
+            >
+            @error('email')
+                <div class="invalid-feedback" role="alert" aria-live="polite">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input
+                id="password"
+                type="password"
+                name="password"
+                class="form-control @error('password') is-invalid @enderror"
+                required
+                autocomplete="current-password"
+                placeholder="Masukkan password"
+            >
+            @error('password')
+                <div class="invalid-feedback" role="alert" aria-live="polite">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" name="remember" id="remember_me" @checked(old('remember'))>
+            <label class="form-check-label" for="remember_me">Ingat saya</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2">
+            <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i> Masuk
+        </button>
+    </form>
+</x-guest-layout>

@@ -137,7 +137,7 @@ class ReportController extends Controller
             // BOM agar Excel membaca karakter Indonesia dengan benar.
             fwrite($out, "\xEF\xBB\xBF");
 
-            fputcsv($out, ['Laporan Keuangan Kas HIMATIF'], ',', '"', '');
+            fputcsv($out, ['Laporan Keuangan YAKUSA'], ',', '"', '');
             fputcsv($out, ['Periode', Formatters::date($data['start']).' s.d. '.Formatters::date($data['end'])], ',', '"', '');
             fputcsv($out, ['Total Pemasukan (Rp)', $this->csvNumber($data['income'])], ',', '"', '');
             fputcsv($out, ['Total Pengeluaran (Rp)', $this->csvNumber($data['expense'])], ',', '"', '');

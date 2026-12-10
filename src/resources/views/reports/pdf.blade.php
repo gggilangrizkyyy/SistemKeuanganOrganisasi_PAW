@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <title>Laporan Keuangan Kas HIMATIF</title>
+    <title>Laporan Keuangan YAKUSA</title>
     <style>
         @page {
             margin: 24mm 16mm 22mm 16mm;
@@ -161,7 +161,7 @@
         $statusLabels = \App\Models\Transaction::statusLabels();
     @endphp
 
-    <div class="brand">Kas HIMATIF</div>
+    <div class="brand">YAKUSA</div>
     <h1>Laporan Keuangan Organisasi</h1>
     <p class="period">
         Periode {{ \App\Support\Formatters::date($start) }} s.d. {{ \App\Support\Formatters::date($end) }}
@@ -231,7 +231,7 @@
     @endif
 
     <div class="footer">
-        Dokumen dihasilkan otomatis oleh Sistem Keuangan Organisasi HIMATIF.
+        Dokumen dihasilkan otomatis oleh YAKUSA (Yakin Kas Selalu Aman).
         Laporan hanya memuat transaksi berstatus terverifikasi pada periode terpilih.
     </div>
 </body>

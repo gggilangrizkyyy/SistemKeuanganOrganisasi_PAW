@@ -1,4 +1,4 @@
-@props(['title' => 'Masuk — Kas HIMATIF'])
+@props(['title' => 'Masuk — YAKUSA'])
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -14,8 +14,8 @@
         <div class="auth-card">
             <div class="text-center mb-4">
                 <x-monogram :size="52" class="mb-3" />
-                <h1 class="h4 fw-bold mb-1">Sistem Keuangan HIMATIF</h1>
-                <p class="text-body-secondary small mb-0">Masuk untuk mengelola kas organisasi</p>
+                <h1 class="h4 fw-bold mb-1">Yakin Kas Selalu Aman</h1>
+                <p class="text-body-secondary small mb-0">YAKUSA · sistem keuangan organisasi</p>
             </div>
 
             <div class="card">

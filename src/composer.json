@@ -2,8 +2,8 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "laravel/laravel",
     "type": "project",
-    "description": "Kas HIMATIF — sistem keuangan organisasi (Laravel 12, Blade, Bootstrap 5).",
-    "keywords": ["laravel", "himatif", "keuangan"],
+    "description": "YAKUSA (Yakin Kas Selalu Aman) — sistem keuangan organisasi (Laravel 12, Blade, Bootstrap 5).",
+    "keywords": ["laravel", "yakusa", "keuangan"],
     "license": "MIT",
     "require": {
         "php": "^8.2",

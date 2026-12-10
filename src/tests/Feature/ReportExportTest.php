@@ -95,7 +95,7 @@ class ReportExportTest extends TestCase
 
             $csv = $response->streamedContent();
 
-            $this->assertStringContainsString('Laporan Keuangan Kas HIMATIF', $csv);
+            $this->assertStringContainsString('Laporan Keuangan YAKUSA', $csv);
             $this->assertStringContainsString('Iuran Anggota Oktober', $csv);
             $this->assertStringContainsString('Konsumsi Rapat', $csv);
             $this->assertStringNotContainsString('Belum Diverifikasi', $csv);
@@ -150,7 +150,7 @@ class ReportExportTest extends TestCase
 
         $csv = $response->streamedContent();
 
-        $this->assertStringContainsString('Laporan Keuangan Kas HIMATIF', $csv);
+        $this->assertStringContainsString('Laporan Keuangan YAKUSA', $csv);
         $this->assertStringContainsString('0.00', $csv);
     }
 

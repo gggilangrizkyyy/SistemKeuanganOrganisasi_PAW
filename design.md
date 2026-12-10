@@ -1,4 +1,4 @@
-# Design System UI — Sistem Keuangan Organisasi (HIMATIF)
+# Design System UI — YAKUSA (Yakin Kas Selalu Aman)
 
 **Proyek:** Tugas Besar Pengembangan Aplikasi Web  
 **Organisasi:** HIMATIF  
@@ -149,14 +149,14 @@ Font dimuat melalui Google Fonts CDN di `<head>` layout utama Blade, disertai *f
 | **Label Form & Header Tabel** | `0.8125rem` (13px) | `600` (SemiBold) | `1.4` | `.form-label .small .fw-semibold` |
 | **Teks Bantuan / Metadata** | `0.75rem` (12px) | `400` (Regular) | `1.4` | `.form-text .small .text-body-secondary` |
 
-### 3.3 Identitas Monogram HIMATIF
+### 3.3 Identitas Monogram YAKUSA
 
-Pengganti logo grafis menggunakan **Monogram Geometri Huruf "H"** yang dibentuk dengan CSS murni sehingga tajam di segala resolusi dan otomatis beradaptasi dengan mode terang/gelap:
+Pengganti logo grafis menggunakan **Monogram Geometri Huruf "Y"** yang dibentuk dengan CSS murni sehingga tajam di segala resolusi dan otomatis beradaptasi dengan mode terang/gelap:
 
-* **Bentuk:** Kotak membulat (`width: 36px; height: 36px; border-radius: 10px`) dengan latar belakang gradien hijau `linear-gradient(135deg, #3F7A1E, #2F5F16)` dan teks huruf **`H`** tebal (`font-weight: 700; color: #ffffff; letter-spacing: -0.03em`). Di mode gelap gradien menjadi `linear-gradient(135deg, #8FD654, #6FB63B)` dengan teks `#102008`.
+* **Bentuk:** Kotak membulat (`width: 36px; height: 36px; border-radius: 10px`) dengan latar belakang gradien hijau `linear-gradient(135deg, #3F7A1E, #2F5F16)` dan teks huruf **`Y`** tebal (`font-weight: 700; color: #ffffff; letter-spacing: -0.03em`). Di mode gelap gradien menjadi `linear-gradient(135deg, #8FD654, #6FB63B)` dengan teks `#102008`.
 * **Penempatan:**
-  * **Navbar:** Monogram `36x36px` di sisi kiri diikuti teks **"Kas HIMATIF"** (`fw-bold`).
-  * **Halaman Login (PG-01):** Monogram diperbesar (`52x52px`, `border-radius: 14px`) di atas judul *"Sistem Keuangan HIMATIF"*.
+  * **Navbar:** Monogram `36x36px` di sisi kiri diikuti teks **"YAKUSA"** (`fw-bold`).
+  * **Halaman Login (PG-01):** Monogram diperbesar (`52x52px`, `border-radius: 14px`) di atas judul *"Yakin Kas Selalu Aman"*.
 
 ### 3.4 Kelas Utilitas Keuangan
 
@@ -193,7 +193,7 @@ Seluruh komponen menggunakan pembulatan sudut yang lembut (`border-radius: 0.75r
 ### 4.1 Navbar & Tombol Toggle Tema
 
 * **Tipe:** Top Navbar responsif (`navbar-expand-lg`) dengan latar `--app-surface-card` dan garis bawah `1px solid var(--bs-border-color)`.
-* **Struktur Kiri:** Monogram **H** + Teks **"Kas HIMATIF"**.
+* **Struktur Kiri:** Monogram **Y** + Teks **"YAKUSA"**.
 * **Menu Tengah (Dinamis sesuai Role):**
   * **Semua Role:** `Dashboard`, `Transaksi`, `Kategori`, `Laporan`.
   * **Khusus Ketua/Pengawas:** `Verifikasi` (disertai *pill badge* jumlah antrean menunggu verifikasi berwarna `--bs-warning`), `Jejak Audit`.

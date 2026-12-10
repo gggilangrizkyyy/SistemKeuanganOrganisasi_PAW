@@ -39,8 +39,8 @@ class SeededDatabaseTest extends TestCase
 
     public function test_seeded_users_have_expected_roles(): void
     {
-        $bendahara = User::query()->where('email', 'bendahara@himatif.test')->firstOrFail();
-        $ketua = User::query()->where('email', 'ketua@himatif.test')->firstOrFail();
+        $bendahara = User::query()->where('email', 'bendahara@yakusa.test')->firstOrFail();
+        $ketua = User::query()->where('email', 'ketua@yakusa.test')->firstOrFail();
 
         $this->assertTrue($bendahara->isBendahara());
         $this->assertTrue($ketua->isKetuaPengawas());
@@ -52,7 +52,7 @@ class SeededDatabaseTest extends TestCase
     {
         foreach (User::query()->get() as $user) {
             $this->assertStringEndsWith('Fiktif', $user->name);
-            $this->assertStringEndsWith('@himatif.test', $user->email);
+            $this->assertStringEndsWith('@yakusa.test', $user->email);
         }
     }
 

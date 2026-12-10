@@ -61,7 +61,7 @@ class AuthenticationTest extends TestCase
         Storage::fake('private');
         $this->seed();
 
-        $hash = DB::table('users')->where('email', 'bendahara@himatif.test')->value('password');
+        $hash = DB::table('users')->where('email', 'bendahara@yakusa.test')->value('password');
 
         $this->assertIsString($hash);
         $this->assertStringStartsWith('$2y$', $hash);

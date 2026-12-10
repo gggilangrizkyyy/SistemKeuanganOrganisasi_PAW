@@ -1,4 +1,4 @@
-# PRD — Sistem Keuangan Organisasi
+# PRD — YAKUSA (Yakin Kas Selalu Aman)
 
 **Proyek:** Tugas Besar Pengembangan Aplikasi Web · **Organisasi contoh:** HIMATIF (data fiktif) · **Tim:** 6 anggota · **Tenggat:** 10 Desember 2026 · **Versi:** 0.1 (Bagian 1 dari 4: Bab 1–6)
 
@@ -6,7 +6,7 @@
 
 ## 1. Ringkasan Eksekutif
 
-Sistem Keuangan Organisasi adalah aplikasi web full-stack untuk mencatat pemasukan dan pengeluaran, memverifikasi transaksi, menghitung saldo otomatis, serta menyajikan grafik dan laporan keuangan HIMATIF. Dua role dipakai: **Bendahara** (pencatat) dan **Ketua/Pengawas** (pemverifikasi dan pemantau).
+YAKUSA (Yakin Kas Selalu Aman) adalah aplikasi web full-stack untuk mencatat pemasukan dan pengeluaran, memverifikasi transaksi, menghitung saldo otomatis, serta menyajikan grafik dan laporan keuangan HIMATIF. Dua role dipakai: **Bendahara** (pencatat) dan **Ketua/Pengawas** (pemverifikasi dan pemantau).
 
 Prinsip utama: **saldo hanya dihitung dari transaksi berstatus terverifikasi**, dan setiap perubahan pada transaksi terverifikasi tercatat dalam audit trail. Teknologi sudah ditetapkan: Laravel 11/12, PostgreSQL, Blade + Bootstrap 5 + Chart.js, Laravel Breeze, dan Docker Compose di VPS Linux dengan HTTPS.
 
@@ -562,8 +562,8 @@ erDiagram
 
 | id | role | name | email |
 | --- | --- | --- | --- |
-| 1 | bendahara | Rina Fiktif | bendahara@himatif.test |
-| 2 | ketua\_pengawas | Dimas Fiktif | ketua@himatif.test |
+| 1 | bendahara | Rina Fiktif | bendahara@yakusa.test |
+| 2 | ketua\_pengawas | Dimas Fiktif | ketua@yakusa.test |
 
 **categories:** Iuran Anggota (pemasukan), Sponsor (pemasukan), Konsumsi Acara (pengeluaran), Cetak Spanduk (pengeluaran).
 

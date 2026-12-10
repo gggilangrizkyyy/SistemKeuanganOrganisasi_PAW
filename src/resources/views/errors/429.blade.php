@@ -1,4 +1,4 @@
-<x-guest-layout title="Terlalu Banyak Percobaan — Kas HIMATIF">
+<x-guest-layout title="Terlalu Banyak Percobaan — YAKUSA">
     <div class="text-center" role="alert" aria-live="assertive">
         <i class="bi bi-shield-exclamation text-warning" style="font-size: 2.5rem;" aria-hidden="true"></i>
         <h2 class="h5 fw-semibold mt-3 mb-2">Terlalu banyak percobaan masuk</h2>

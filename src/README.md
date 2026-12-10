@@ -1,6 +1,6 @@
 # `src/` — Aplikasi Laravel
 
-Aplikasi **Kas HIMATIF** (Sistem Keuangan Organisasi). Fondasi F1: Laravel 12 + Breeze (Blade) dengan layout **Bootstrap 5** dan aset CDN — tanpa Vite/Tailwind/npm (PRD A-05).
+Aplikasi **YAKUSA** (Yakin Kas Selalu Aman). Fondasi F1: Laravel 12 + Breeze (Blade) dengan layout **Bootstrap 5** dan aset CDN — tanpa Vite/Tailwind/npm (PRD A-05).
 
 ## Struktur penting
 

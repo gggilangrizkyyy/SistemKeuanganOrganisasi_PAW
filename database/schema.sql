@@ -1,5 +1,5 @@
 -- ==========================================================
--- Database schema for Kas HIMATIF
+-- Database schema for YAKUSA
 -- Generated from migrations and PRD specifications
 -- ==========================================================
 

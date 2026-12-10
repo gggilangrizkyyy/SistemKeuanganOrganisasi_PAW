@@ -103,7 +103,7 @@ Smoke test live melalui Caddy: login Bendahara → `GET /profil` **200** → `GE
 | TC-S10 | Path berkas bukti tidak dapat diakses langsung | `AttachmentManagementTest::test_attachment_not_accessible_via_public_url`; uji browser `GET /storage/attachments/1/seed-iuran-anggota.pdf` → **403** | Lulus |
 | TC-S11 | Login gagal ke-6 dibatasi | `Security\AuthenticationSecurityTest::test_login_is_throttled_after_five_failures` → **HTTP 429** | Lulus |
 | TC-S12 | Hanya 80/443 terbuka; PostgreSQL tertutup; `APP_DEBUG=false` | `docker inspect` menunjukkan `db` dan `app` tanpa port host (`null`); hanya `web` memetakan 80/443. Port 5432 pada mesin uji berasal dari instalasi PostgreSQL lokal terpisah, bukan container. Pemeriksaan port VPS dan `APP_DEBUG=false` produksi dilakukan pada **F15**. | Sebagian (lokal lulus; produksi F15) |
-| TC-S13 | Seluruh data seed fiktif | `SeededDatabaseTest::test_seeded_users_use_fictional_identities` — nama berakhiran `Fiktif`, email `@himatif.test` | Lulus |
+| TC-S13 | Seluruh data seed fiktif | `SeededDatabaseTest::test_seeded_users_use_fictional_identities` — nama berakhiran `Fiktif`, email `@yakusa.test` | Lulus |
 | TC-S14 | Tidak ada fitur ubah/hapus audit log | `AuditLogTest::test_audit_logs_have_no_update_or_delete_routes` — hanya route `GET /audit-logs` | Lulus |
 
 ## 6. Deployment dan non-fungsional (TC-D01…TC-N02)

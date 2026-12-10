@@ -10,9 +10,9 @@
 
     <nav class="navbar navbar-expand-lg app-navbar sticky-top">
         <div class="container-xxl">
-            <a class="navbar-brand" href="{{ route('dashboard') }}">
+            <a class="navbar-brand" href="{{ route('dashboard') }}" aria-label="YAKUSA — Yakin Kas Selalu Aman">
                 <x-monogram />
-                <span>Kas HIMATIF</span>
+                <span>YAKUSA</span>
             </a>
 
             <button
@@ -149,7 +149,7 @@
     </main>
 
     <footer class="container-xxl py-4 text-center small text-body-secondary">
-        Kas HIMATIF · Sistem Keuangan Organisasi · {{ date('Y') }}
+        YAKUSA · Yakin Kas Selalu Aman · {{ date('Y') }}
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

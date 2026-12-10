@@ -1,4 +1,4 @@
-# Checkpoint Pengerjaan — Sistem Keuangan Organisasi (HIMATIF)
+# Checkpoint Pengerjaan — YAKUSA (Yakin Kas Selalu Aman)
 
 **Sumber acuan:** `PRD.md` (Bab 1–18) dan `design.md` (Design System UI)
 **Tenggat:** 10 Desember 2026 · **Tim:** 6 anggota · **Status awal:** repository masih kosong (baru berisi PRD + design)
@@ -57,7 +57,7 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 - [x] Sepakati konvensi commit (`feat|fix|docs|test|refactor|chore: ringkasan`) dan format PR (ID FR, cara uji, screenshot) — lihat `CONTRIBUTING.md` + `.github/pull_request_template.md`.
 - [x] Sepakati Definition of Done: jalan di Docker lokal, AC lulus, test ditulis, PR di-review 1 orang — lihat `CONTRIBUTING.md` §6.
 - [x] Tentukan 1 pemilik `routes/web.php` per bagian + komentar pemisah (mitigasi R-03) — lihat `CONTRIBUTING.md` §5.
-- [x] Siapkan daftar akun uji: `bendahara@himatif.test`, `ketua@himatif.test` (data fiktif, BR-13) — ada di `README.md` dan `.env.example`.
+- [x] Siapkan daftar akun uji: `bendahara@yakusa.test`, `ketua@yakusa.test` (data fiktif, BR-13) — ada di `README.md` dan `.env.example`.
 
 **Berkas yang dihasilkan F0:** `README.md`, `CONTRIBUTING.md`, `.gitignore`, `.env.example`, `.editorconfig`, `.github/pull_request_template.md`, `src/README.md`, `database/README.md`, `docker/README.md`, `docs/deployment.md`, `docs/testing.md`.
 
@@ -148,7 +148,7 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 **Catatan F2**
 - Migrasi PostgreSQL memakai `CHECK` constraint, indeks ekspresi `(type, LOWER(name))`, indeks parsial, dan `JSONB`; constraint/index khusus PostgreSQL dilewati saat test memakai SQLite.
-- Seeder deterministik: 2 role, 2 akun (`bendahara@himatif.test`, `ketua@himatif.test`, password dari `config/seed.php`/env), 4 kategori, 7 transaksi, 2 lampiran. Saldo terverifikasi **Rp 1.250.000,00**.
+- Seeder deterministik: 2 role, 2 akun (`bendahara@yakusa.test`, `ketua@yakusa.test`, password dari `config/seed.php`/env), 4 kategori, 7 transaksi, 2 lampiran. Saldo terverifikasi **Rp 1.250.000,00**.
 - Verifikasi manual PostgreSQL: count `roles=2, users=2, categories=4, transactions=7, attachments=2`; saldo `1250000.00`; insert amount `0`, status invalid, ukuran lampiran >2 MB, dan kategori duplikat beda kapital semuanya ditolak constraint.
 - `migrate:fresh --seed` dan `migrate:rollback` berjalan bersih.
 - `php artisan test` **11 lulus (24 assertions)**; `pint --test` **55 file bersih**.
@@ -190,13 +190,13 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 **Tujuan:** satu layout Blade konsisten yang dipakai semua halaman.
 
 - [x] `resources/views/layouts/app.blade.php`: navbar `navbar-expand-lg`, `container-xxl`, `<main>`.
-- [x] Navbar: monogram + "Kas HIMATIF"; menu Dashboard, Transaksi, Kategori, Laporan; Ketua melihat Verifikasi (pill badge jumlah antrean) + Jejak Audit; dropdown tema (Terang/Gelap/Ototomatis) dan dropdown profil + Logout.
+- [x] Navbar: monogram + "YAKUSA"; menu Dashboard, Transaksi, Kategori, Laporan; Ketua melihat Verifikasi (pill badge jumlah antrean) + Jejak Audit; dropdown tema (Terang/Gelap/Ototomatis) dan dropdown profil + Logout.
 - [x] Partial: `status-badge.blade.php` (4 status + ikon, design 4.3), `kpi-card.blade.php`, `empty-state.blade.php` (`bi-inbox` 2.5rem), `filter-bar.blade.php` (collapse di <768px).
 - [x] Komponen tabel: `table-responsive`, nominal `text-end tabular-nums`, header `--app-surface-subtle`.
 - [x] Komponen form: `input-group` awalan `Rp`, `.is-invalid`/`.invalid-feedback`, label eksplisit `for`, `role="alert"`/`aria-live`.
 - [x] Modal konfirmasi alasan + **live character counter** (`0 / 10 karakter minimal`) untuk BR-05/BR-08/BR-11.
 - [x] Helper format Rupiah & tanggal `dd-mm-yyyy` (NFR-10) — mis. `app/Support/Formatters.php` + Blade directive.
-- [x] Layout login (PG-01) memakai monogram 52×52 dan judul "Sistem Keuangan HIMATIF".
+- [x] Layout login (PG-01) memakai monogram 52×52 dan judul "Yakin Kas Selalu Aman".
 
 **DoD F4:** semua halaman memakai satu layout; tidak ada logika bisnis di Blade (NFR-06); badge status selalu teks+ikon. — **Terpenuhi.**
 
@@ -600,6 +600,7 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 | --- | --- | --- | --- | --- |
 | 2026-12-03 | F0 | Struktur repo, README, CONTRIBUTING, `.gitignore`, `.env.example`, branch `develop` | Konfirmasi Q-01…Q-09; branch protection GitHub (manual) | Mulai efektif 3 Des → pakai jadwal pemadatan 16.2. Default PRD dipakai sampai ada keputusan dosen. |
 | 2026-12-10 | F17 | Ekspor laporan CSV/PDF, halaman profil, ganti password | — | Fitur Could dikerjakan setelah seluruh Must lulus (F14). F15 (deploy) dan F16 (dokumentasi/presentasi) tetap terbuka. |
+| 2026-12-10 | — | Rebranding aplikasi menjadi **YAKUSA** (Yakin Kas Selalu Aman) | — | Nama aplikasi, monogram (H→Y), navbar, judul halaman, PDF/CSV, email seeder, dan nama database (`yakusa`) diperbarui. HIMATIF tetap dipakai sebagai organisasi contoh pada studi kasus. |
 | | | | | |
 
 ---

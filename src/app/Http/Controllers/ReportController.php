@@ -3,9 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaction;
+use App\Support\Formatters;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
 {
@@ -19,17 +24,7 @@ class ReportController extends Controller
      */
     public function index(Request $request): View
     {
-        $validated = $request->validate([
-            'date_from' => ['nullable', 'date'],
-            'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
-        ], [
-            'date_from.date' => 'Format tanggal awal tidak valid.',
-            'date_to.date' => 'Format tanggal akhir tidak valid.',
-            'date_to.after_or_equal' => 'Tanggal akhir tidak boleh lebih awal dari tanggal awal.',
-        ]);
-
-        $start = Carbon::parse($validated['date_from'] ?? now()->startOfMonth())->startOfDay();
-        $end = Carbon::parse($validated['date_to'] ?? now()->endOfMonth())->startOfDay();
+        [$start, $end] = $this->period($request);
 
         $verifiedInPeriod = Transaction::query()->verified()->byPeriod($start, $end);
 
@@ -56,6 +51,133 @@ class ReportController extends Controller
             'monthlyChart' => $hasData ? $this->monthlyChart($start, $end) : ['labels' => [], 'income' => [], 'expense' => []],
             'categoryChart' => $hasData ? $this->categoryChart($start, $end) : ['labels' => [], 'totals' => []],
         ]);
+    }
+
+    /**
+     * Ekspor laporan periode terpilih ke CSV atau PDF (FR-12).
+     */
+    public function export(Request $request): StreamedResponse|Response
+    {
+        $request->validate([
+            'format' => ['required', 'in:csv,pdf'],
+        ], [
+            'format.required' => 'Format ekspor wajib dipilih.',
+            'format.in' => 'Format ekspor harus CSV atau PDF.',
+        ]);
+
+        [$start, $end] = $this->period($request);
+
+        $transactions = Transaction::query()
+            ->verified()
+            ->byPeriod($start, $end)
+            ->with(['category', 'creator'])
+            ->orderBy('transaction_date')
+            ->orderBy('id')
+            ->get();
+
+        $income = (float) $transactions
+            ->where('type', Transaction::TYPE_PEMASUKAN)
+            ->sum('amount');
+        $expense = (float) $transactions
+            ->where('type', Transaction::TYPE_PENGELUARAN)
+            ->sum('amount');
+
+        $data = [
+            'start' => $start,
+            'end' => $end,
+            'income' => $income,
+            'expense' => $expense,
+            'endingBalance' => $income - $expense,
+            'transactions' => $transactions,
+            'generatedAt' => now(),
+        ];
+
+        $basename = 'laporan-'.$start->format('Y-m-d').'_sd_'.$end->format('Y-m-d');
+
+        if ($request->string('format')->toString() === 'csv') {
+            return $this->exportCsv($data, $basename.'.csv');
+        }
+
+        return Pdf::loadView('reports.pdf', $data)
+            ->setPaper('a4', 'portrait')
+            ->setOption('defaultFont', 'DejaVu Sans')
+            ->download($basename.'.pdf');
+    }
+
+    /**
+     * Validasi rentang tanggal dan kembalikan batas periode (inklusif).
+     *
+     * @return array{0: Carbon, 1: Carbon}
+     */
+    private function period(Request $request): array
+    {
+        $validated = $request->validate([
+            'date_from' => ['nullable', 'date'],
+            'date_to' => ['nullable', 'date', 'after_or_equal:date_from'],
+        ], [
+            'date_from.date' => 'Format tanggal awal tidak valid.',
+            'date_to.date' => 'Format tanggal akhir tidak valid.',
+            'date_to.after_or_equal' => 'Tanggal akhir tidak boleh lebih awal dari tanggal awal.',
+        ]);
+
+        return [
+            Carbon::parse($validated['date_from'] ?? now()->startOfMonth())->startOfDay(),
+            Carbon::parse($validated['date_to'] ?? now()->endOfMonth())->startOfDay(),
+        ];
+    }
+
+    /**
+     * @param  array{start: Carbon, end: Carbon, income: float, expense: float, endingBalance: float, transactions: Collection<int, Transaction>, generatedAt: Carbon}  $data
+     */
+    private function exportCsv(array $data, string $filename): StreamedResponse
+    {
+        return response()->streamDownload(function () use ($data): void {
+            $out = fopen('php://output', 'w');
+
+            // BOM agar Excel membaca karakter Indonesia dengan benar.
+            fwrite($out, "\xEF\xBB\xBF");
+
+            fputcsv($out, ['Laporan Keuangan Kas HIMATIF'], ',', '"', '');
+            fputcsv($out, ['Periode', Formatters::date($data['start']).' s.d. '.Formatters::date($data['end'])], ',', '"', '');
+            fputcsv($out, ['Total Pemasukan (Rp)', $this->csvNumber($data['income'])], ',', '"', '');
+            fputcsv($out, ['Total Pengeluaran (Rp)', $this->csvNumber($data['expense'])], ',', '"', '');
+            fputcsv($out, ['Saldo Akhir Periode (Rp)', $this->csvNumber($data['endingBalance'])], ',', '"', '');
+            fputcsv($out, ['Dicetak pada', Formatters::dateTime($data['generatedAt'])], ',', '"', '');
+            fputcsv($out, [], ',', '"', '');
+
+            fputcsv($out, ['Tanggal', 'Keterangan', 'Kategori', 'Jenis', 'Nominal (Rp)', 'Status', 'Dicatat oleh'], ',', '"', '');
+
+            foreach ($data['transactions'] as $transaction) {
+                fputcsv($out, [
+                    Formatters::date($transaction->transaction_date),
+                    $this->csvText($transaction->description),
+                    $this->csvText($transaction->category?->name ?? '-'),
+                    $transaction->type,
+                    $this->csvNumber((float) $transaction->amount),
+                    $transaction->status,
+                    $this->csvText($transaction->creator?->name ?? '-'),
+                ], ',', '"', '');
+            }
+
+            fclose($out);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
+
+    /**
+     * Cegah formula injection saat CSV dibuka di aplikasi spreadsheet.
+     */
+    private function csvText(?string $value): string
+    {
+        $value = $value ?? '';
+
+        return preg_match('/^[=+\-@\t\r]/', $value) === 1 ? "'".$value : $value;
+    }
+
+    private function csvNumber(float $value): string
+    {
+        return number_format($value, 2, '.', '');
     }
 
     /**

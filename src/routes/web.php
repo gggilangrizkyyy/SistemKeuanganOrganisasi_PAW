@@ -4,6 +4,7 @@ use App\Http\Controllers\AttachmentController;
 use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\VerificationController;
@@ -26,6 +27,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
+    // Profil & ganti password: semua pengguna yang login (FR-12 opsional).
+    Route::get('/profil', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+    Route::put('/profil', [ProfileController::class, 'update'])
+        ->name('profile.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])
+        ->name('profile.password');
+
     // Kategori: daftar dapat dilihat kedua role (PG-03).
     Route::get('/categories', [CategoryController::class, 'index'])
         ->name('categories.index');
@@ -40,6 +49,10 @@ Route::middleware('auth')->group(function () {
     // Laporan & grafik: kedua role (FR-07).
     Route::get('/laporan', [ReportController::class, 'index'])
         ->name('reports.index');
+
+    // Ekspor CSV/PDF periode terpilih: kedua role (FR-12 opsional).
+    Route::get('/laporan/ekspor', [ReportController::class, 'export'])
+        ->name('reports.export');
 
     // Bukti: unduh/pratinjau untuk kedua role (PG-07, PG-08).
     Route::get('/attachments/{attachment}', [AttachmentController::class, 'show'])

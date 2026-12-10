@@ -1,6 +1,6 @@
 # Pengujian — Rencana dan Hasil
 
-> **Status:** F14 selesai — 6 Desember 2026.
+> **Status:** F14 selesai — 6 Desember 2026. F17 opsional selesai — 10 Desember 2026.
 > **Acuan:** PRD Bab 14 (TC-01…TC-25, TC-S01…S14, TC-D01…D04, TC-N01…N02).
 > **Penguji:** pengujian otomatis dijalankan oleh tim melalui Docker Compose; uji browser dijalankan dengan Chrome headless (Puppeteer) dan Firefox (Playwright).
 
@@ -13,15 +13,15 @@
 | Database uji manual | PostgreSQL 16 di Docker Compose |
 | Web server | Caddy 2 (`http://localhost`) |
 | Browser | Chrome terbaru (Puppeteer) dan Firefox terbaru (Playwright) |
-| Tanggal eksekusi | 6 Desember 2026 |
+| Tanggal eksekusi | 6 Desember 2026 (F14); 10 Desember 2026 (F17) |
 | Zona waktu | Asia/Jakarta |
 
 ## 2. Ringkasan hasil
 
 | Pemeriksaan | Hasil |
 | --- | --- |
-| `php artisan test` | **176 lulus, 0 gagal (1.117 assertions)** |
-| `./vendor/bin/pint --test` | **95 file, 0 pelanggaran gaya** |
+| `php artisan test` | **195 lulus, 0 gagal (1.218 assertions)** |
+| `./vendor/bin/pint --test` | **100 file, 0 pelanggaran gaya** |
 | Uji layout 360/768/1280 px (Chrome) | **15/15 pemeriksaan lulus** |
 | axe-core WCAG 2.0/2.1 A–AA (Chrome) | **22 pemindaian, 0 pelanggaran** |
 | Uji layout 360/768/1280 px (Firefox) | **21/21 pemeriksaan lulus** |
@@ -75,6 +75,17 @@ docker compose exec app php artisan migrate:fresh --seed
 | TC-23 | Kombinasi filter + paginasi | `SearchFilterTest::test_tc23_combined_filters_return_only_matching_rows`, `test_filters_survive_pagination_with_query_string` | Lulus |
 | TC-24 | Login valid/salah, akses tanpa login, logout lalu Back | `Auth\AuthenticationTest`, `Security\AuthenticationSecurityTest`, uji browser §7.1 | Lulus |
 | TC-25 | Semua halaman pada 360/768/1280 px | `AccessibilityTest`, uji browser §7.2–7.3 | Lulus |
+
+### 4.1 Fitur opsional F17 (FR-12)
+
+| ID | Skenario | Test utama | Status |
+| --- | --- | --- | --- |
+| TC-26 | Ekspor CSV periode terpilih oleh Bendahara dan Ketua | `ReportExportTest::test_bendahara_and_ketua_can_export_csv`, `test_csv_orders_transactions_chronologically_and_contains_header_columns` — hanya transaksi terverifikasi, ringkasan tepat, urut kronologis | Lulus |
+| TC-27 | Ekspor PDF periode terpilih oleh Bendahara dan Ketua | `ReportExportTest::test_bendahara_can_export_pdf`, `test_ketua_can_export_pdf` — `application/pdf`, berkas diawali `%PDF` | Lulus |
+| TC-28 | Validasi ekspor dan keamanan CSV | `ReportExportTest::test_invalid_export_format_is_rejected`, `test_invalid_period_is_rejected_for_export`, `test_csv_escapes_spreadsheet_formulas_from_user_input`, `test_empty_period_exports_csv_without_error` | Lulus |
+| TC-29 | Profil dan ganti password | `ProfileTest` — kedua role dapat membuka profil, nama/email tervalidasi dan tersimpan, email duplikat ditolak, `role_id` tidak dapat diubah, password lama wajib benar, konfirmasi/minimal 8 karakter, login dengan password baru berhasil | Lulus |
+
+Smoke test live melalui Caddy: login Bendahara → `GET /profil` **200** → `GET /laporan/ekspor?format=csv&date_from=2026-10-01&date_to=2026-10-31` **200** (`text/csv`, ringkasan + rincian) → `format=pdf` **200** (`application/pdf`, 880.193 byte, diawali `%PDF`).
 
 ## 5. Hasil uji keamanan dan hak akses (TC-S01…TC-S14)
 
@@ -175,8 +186,9 @@ Uji Playwright Firefox dijalankan pada dashboard, transaksi, detail transaksi, k
 
 ## 10. Kesimpulan
 
-- Seluruh test otomatis prioritas Must lulus: **176 test, 1.117 assertions, 0 gagal**.
-- Pint bersih pada **95 file** (NFR-06).
+- Seluruh test otomatis prioritas Must dan fitur opsional F17 lulus: **195 test, 1.218 assertions, 0 gagal**.
+- Pint bersih pada **100 file** (NFR-06).
 - Uji aksesibilitas dan responsif Chrome: **0 pelanggaran axe**, 15/15 layout lulus.
 - TC-24 dan TC-N01 terverifikasi; TC-25 terverifikasi di Chrome dan Firefox.
+- TC-26–TC-29 (ekspor CSV/PDF, profil, ganti password) lulus otomatis dan smoke test live.
 - TC-D03, TC-D04, dan TC-N02 bergantung pada lingkungan produksi/tim manusia dan dijadwalkan pada F15–F16; tidak ada bug blocker yang menghalangi demo.

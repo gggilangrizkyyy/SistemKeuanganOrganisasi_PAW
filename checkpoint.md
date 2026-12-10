@@ -541,10 +541,20 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 
 ## F17 — Opsional (hanya setelah semua Must lulus)
 
-- [ ] FR-12 ekspor laporan CSV.
-- [ ] FR-12 ekspor PDF (`barryvdh/laravel-dompdf`).
-- [ ] Halaman profil & ganti password.
-- [ ] Mode gelap sudah termasuk F13 (bukan opsional lagi karena ada di design.md).
+- [x] FR-12 ekspor laporan CSV.
+- [x] FR-12 ekspor PDF (`barryvdh/laravel-dompdf`).
+- [x] Halaman profil & ganti password.
+- [x] Mode gelap sudah termasuk F13 (bukan opsional lagi karena ada di design.md).
+
+**DoD F17:** ekspor CSV/PDF dan pengelolaan profil berjalan untuk kedua role, tervalidasi, dan teruji. — **Terpenuhi.**
+
+**Catatan F17**
+
+- Route `GET /laporan/ekspor?format=csv|pdf` (EP-23) memakai filter periode yang sama dengan halaman laporan dan hanya memuat transaksi `terverifikasi`.
+- CSV memakai BOM UTF-8, ringkasan periode, rincian kronologis, dan proteksi formula injection; PDF dirender `barryvdh/laravel-dompdf` dengan ringkasan, rincian, serta identitas dokumen.
+- Halaman `GET /profil` menyatukan data akun dan ganti password. `ProfileUpdateRequest` memvalidasi nama/email (unik, dinormalisasi), sedangkan `PasswordUpdateRequest` mewajibkan password saat ini, konfirmasi, dan minimal 8 karakter.
+- Profil dapat diakses kedua role; perubahan `role_id` atau field lain di luar nama/email diabaikan. Setelah ganti password, sesi diregenerasi dan login memakai password baru.
+- `php artisan test` **195 lulus (1.218 assertions)**; `pint --test` **100 file bersih**. Rincian di `docs/testing.md` TC-26–TC-29.
 
 ---
 
@@ -563,7 +573,7 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 | FR-09 Cari/Filter | F6, F12 | TC-23 |
 | FR-10 Responsif | F13 | TC-25 |
 | FR-11 Audit | F11 | TC-17–19 |
-| FR-12 Ekspor (Could) | F17 | — |
+| FR-12 Ekspor/Profil (Could) | F17 | TC-26–TC-29 |
 | Keamanan NFR-S | F3, F7, F14 | TC-S01–S14 |
 | Deployment DEP | F1, F15 | TC-D01–D04 |
 | Performa NFR-01/02 | F6, F14 | TC-N01 |
@@ -589,7 +599,7 @@ Dokumen ini adalah papan kendali pengerjaan. Setiap fase punya tujuan, daftar tu
 | Tanggal | Fase | Selesai | Terhambat | Catatan / keputusan |
 | --- | --- | --- | --- | --- |
 | 2026-12-03 | F0 | Struktur repo, README, CONTRIBUTING, `.gitignore`, `.env.example`, branch `develop` | Konfirmasi Q-01…Q-09; branch protection GitHub (manual) | Mulai efektif 3 Des → pakai jadwal pemadatan 16.2. Default PRD dipakai sampai ada keputusan dosen. |
-| | | | | |
+| 2026-12-10 | F17 | Ekspor laporan CSV/PDF, halaman profil, ganti password | — | Fitur Could dikerjakan setelah seluruh Must lulus (F14). F15 (deploy) dan F16 (dokumentasi/presentasi) tetap terbuka. |
 | | | | | |
 
 ---

@@ -110,6 +110,12 @@
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
+                                <a href="{{ route('profile.edit') }}" class="dropdown-item d-flex align-items-center gap-2">
+                                    <i class="bi bi-person-gear" aria-hidden="true"></i> Profil &amp; Keamanan
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
                                     <button type="submit" class="dropdown-item d-flex align-items-center gap-2">

@@ -41,6 +41,24 @@
             </button>
             <a href="{{ route('reports.index') }}" class="btn btn-outline-secondary">Reset</a>
         </div>
+
+        <div class="col-12 d-flex flex-wrap align-items-center gap-2 pt-2 border-top">
+            <span class="small text-body-secondary me-1">
+                <i class="bi bi-download me-1" aria-hidden="true"></i>Ekspor periode ini:
+            </span>
+            <a
+                href="{{ route('reports.export', ['format' => 'csv', 'date_from' => $start->toDateString(), 'date_to' => $end->toDateString()]) }}"
+                class="btn btn-outline-secondary btn-sm"
+            >
+                <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i> CSV
+            </a>
+            <a
+                href="{{ route('reports.export', ['format' => 'pdf', 'date_from' => $start->toDateString(), 'date_to' => $end->toDateString()]) }}"
+                class="btn btn-outline-secondary btn-sm"
+            >
+                <i class="bi bi-filetype-pdf me-1" aria-hidden="true"></i> PDF
+            </a>
+        </div>
     </x-filter-bar>
 
     <div class="row g-3">

@@ -1,4 +1,4 @@
-# Sistem Keuangan Organisasi — Mobile UI Concept “Clarity Green”
+# YAKUSA (Yakin Kas Selalu Aman) — Mobile UI Concept "Clarity Green"
 
 **Tipe artefak:** eksplorasi desain mobile (bukan implementasi Blade)  
 **Frame:** 390 × 844 px, margin layar 16 px, grid spasi 4 pt  

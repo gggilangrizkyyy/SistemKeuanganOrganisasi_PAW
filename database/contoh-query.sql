@@ -1,5 +1,5 @@
 -- ==========================================================
--- Contoh query untuk Kas HIMATIF
+-- Contoh query untuk YAKUSA
 -- ==========================================================
 
 -- 1. Saldo organisasi (hanya transaksi terverifikasi yang tidak di-soft-delete)

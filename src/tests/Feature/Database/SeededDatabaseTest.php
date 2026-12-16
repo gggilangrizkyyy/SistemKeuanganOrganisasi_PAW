@@ -27,9 +27,24 @@ class SeededDatabaseTest extends TestCase
     {
         $this->assertSame(2, Role::count());
         $this->assertSame(2, User::count());
-        $this->assertSame(4, Category::count());
+        $this->assertSame(6, Category::count());
         $this->assertSame(7, Transaction::count());
         $this->assertSame(2, TransactionAttachment::count());
+    }
+
+    public function test_seed_provides_lainnya_category_for_both_types(): void
+    {
+        $this->assertDatabaseHas('categories', [
+            'name' => 'Lainnya',
+            'type' => Category::TYPE_PEMASUKAN,
+            'is_active' => true,
+        ]);
+
+        $this->assertDatabaseHas('categories', [
+            'name' => 'Lainnya',
+            'type' => Category::TYPE_PENGELUARAN,
+            'is_active' => true,
+        ]);
     }
 
     public function test_seed_produces_expected_balance(): void
@@ -39,8 +54,8 @@ class SeededDatabaseTest extends TestCase
 
     public function test_seeded_users_have_expected_roles(): void
     {
-        $bendahara = User::query()->where('email', 'bendahara@himatif.test')->firstOrFail();
-        $ketua = User::query()->where('email', 'ketua@himatif.test')->firstOrFail();
+        $bendahara = User::query()->where('email', 'bendahara@yakusa.test')->firstOrFail();
+        $ketua = User::query()->where('email', 'ketua@yakusa.test')->firstOrFail();
 
         $this->assertTrue($bendahara->isBendahara());
         $this->assertTrue($ketua->isKetuaPengawas());
@@ -52,7 +67,7 @@ class SeededDatabaseTest extends TestCase
     {
         foreach (User::query()->get() as $user) {
             $this->assertStringEndsWith('Fiktif', $user->name);
-            $this->assertStringEndsWith('@himatif.test', $user->email);
+            $this->assertStringEndsWith('@yakusa.test', $user->email);
         }
     }
 

@@ -1,5 +1,5 @@
 /**
- * Kas HIMATIF — perilaku UI kecil (design.md §4.5)
+ * YAKUSA — perilaku UI kecil (design.md §4.5)
  * Penghitung karakter langsung untuk alasan wajib (modal maupun form).
  */
 (function () {

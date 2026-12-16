@@ -1,6 +1,6 @@
 # Panduan Kontribusi
 
-Aturan kerja tim untuk proyek Sistem Keuangan Organisasi. Ringkasan dari PRD Bab 15.2 dan Definition of Done.
+Aturan kerja tim untuk proyek YAKUSA (Yakin Kas Selalu Aman). Ringkasan dari PRD Bab 15.2 dan Definition of Done.
 
 ## 1. Model branch
 

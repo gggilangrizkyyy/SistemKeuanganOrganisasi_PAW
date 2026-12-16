@@ -31,7 +31,7 @@ class AuthenticationSecurityTest extends TestCase
 
     public function test_login_is_throttled_after_five_failures(): void
     {
-        $email = 'throttle@himatif.test';
+        $email = 'throttle@yakusa.test';
         RateLimiter::clear($email.'|127.0.0.1');
 
         for ($attempt = 1; $attempt <= 5; $attempt++) {

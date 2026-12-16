@@ -13,7 +13,7 @@
                 required
                 autofocus
                 autocomplete="username"
-                placeholder="nama@himatif.test"
+                placeholder="nama@yakusa.test"
             >
             @error('email')
                 <div class="invalid-feedback" role="alert" aria-live="polite">{{ $message }}</div>

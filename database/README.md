@@ -21,5 +21,5 @@ docker compose exec app php artisan migrate:fresh --seed
 Saldo data uji harus **Rp 1.250.000** (TC-15). Untuk membuat ulang `schema.sql` dari PostgreSQL:
 
 ```bash
-docker compose exec -T db pg_dump -U keuangan -d keuangan_himatif --schema-only --no-owner --no-privileges
+docker compose exec -T db pg_dump -U keuangan -d yakusa --schema-only --no-owner --no-privileges
 ```

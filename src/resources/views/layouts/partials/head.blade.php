@@ -3,7 +3,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="color-scheme" content="light dark">
 
-<title>{{ $title ?? config('app.name', 'Kas HIMATIF') }}</title>
+<title>{{ $title ?? config('app.name', 'Yakin Kas Selalu Aman') }}</title>
 
 {{-- Anti-flicker: set tema sebelum CSS dimuat (design.md §2.3) --}}
 <script>

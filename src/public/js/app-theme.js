@@ -1,5 +1,5 @@
 /**
- * Kas HIMATIF — pengelola tema (design.md §2.3)
+ * YAKUSA — pengelola tema (design.md §2.3)
  * Mode: light | dark | auto (mengikuti prefers-color-scheme)
  * Menyimpan pilihan di localStorage dan memancarkan event "themeChanged".
  */

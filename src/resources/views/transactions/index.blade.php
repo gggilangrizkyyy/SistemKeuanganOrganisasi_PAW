@@ -20,7 +20,7 @@
     </x-slot>
 
     <x-filter-bar id="transactionFilter" action="{{ route('transactions.index') }}">
-        <div class="col-12 col-lg-3">
+        <div class="col-12 col-lg-4">
             <label for="q" class="form-label">Cari keterangan</label>
             <input
                 type="search"
@@ -52,7 +52,7 @@
             </select>
         </div>
 
-        <div class="col-12 col-lg-3">
+        <div class="col-12 col-lg-4">
             <label for="filterCategory" class="form-label">Kategori</label>
             <select id="filterCategory" name="category_id" class="form-select">
                 <option value="">Semua kategori</option>
@@ -64,21 +64,21 @@
             </select>
         </div>
 
-        <div class="col-6 col-lg-2">
+        <div class="col-6 col-lg-3">
             <label for="dateFrom" class="form-label">Dari tanggal</label>
             <input type="date" id="dateFrom" name="date_from" value="{{ $filters['date_from'] ?? '' }}" class="form-control @error('date_from') is-invalid @enderror">
         </div>
 
-        <div class="col-6 col-lg-2">
+        <div class="col-6 col-lg-3">
             <label for="dateTo" class="form-label">Sampai tanggal</label>
             <input type="date" id="dateTo" name="date_to" value="{{ $filters['date_to'] ?? '' }}" class="form-control @error('date_to') is-invalid @enderror">
         </div>
 
-        <div class="col-12 col-lg-2 d-flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-primary flex-grow-1">
+        <div class="col-12 col-lg-6 d-flex flex-wrap justify-content-lg-end gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1 flex-lg-grow-0">
                 <i class="bi bi-search me-1" aria-hidden="true"></i> Terapkan
             </button>
-            <a href="{{ route('transactions.index') }}" class="btn btn-outline-secondary">Reset</a>
+            <a href="{{ route('transactions.index') }}" class="btn btn-outline-secondary flex-grow-1 flex-lg-grow-0">Reset</a>
         </div>
     </x-filter-bar>
 

@@ -1,9 +1,6 @@
-# YAKUSA — Yakin Kas Selalu Aman
+# YAKUSA — Yakin Kas Selalu Aman (https://kashimatif.my.id/login)
 
 **YAKUSA** (Yakin Kas Selalu Aman) adalah aplikasi web pencatatan keuangan organisasi mahasiswa (studi kasus **HIMATIF**, seluruh data fiktif). Mencatat pemasukan dan pengeluaran, melampirkan bukti, memverifikasi transaksi, menghitung saldo otomatis, serta menyajikan grafik dan laporan.
-
-> **Status:** F0–F14 dan F17 selesai. Laravel 12 + Breeze + layout Bootstrap 5 berjalan di Docker, dengan skema PostgreSQL, model, seeder data uji, otorisasi dua role, komponen UI, modul kategori dan transaksi, unggah/pratinjau bukti, verifikasi transaksi, dashboard saldo otomatis, laporan dan grafik Chart.js, jejak audit otomatis, pencarian dan filter lengkap, tampilan responsif, mode gelap, aksesibilitas WCAG AA, ekspor laporan CSV/PDF, profil dan ganti password, serta pengujian otomatis dan manual yang terdokumentasi di `docs/testing.md`. F15 (deploy VPS/HTTPS) dan F16 (dokumentasi akhir/presentasi) masih terbuka.
-> Papan progres lengkap ada di [`checkpoint.md`](checkpoint.md).
 
 ## Prinsip utama
 
@@ -80,12 +77,12 @@ docker compose exec app php artisan test
 docker compose exec app ./vendor/bin/pint
 ```
 
-## Akun demo (data fiktif)
+## Akun 
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Bendahara | `bendahara@yakusa.test` | dari `SEED_BENDAHARA_PASSWORD` di `.env` |
-| Ketua/Pengawas | `ketua@yakusa.test` | dari `SEED_KETUA_PASSWORD` di `.env` |
+| Bendahara | `bendahara@himatif.test` | dari `SEED_BENDAHARA_PASSWORD` di `.env` |
+| Ketua/Pengawas | `ketua@himatif.test` | dari `SEED_KETUA_PASSWORD` di `.env` |
 
 Akun dibuat lewat seeder; tidak ada registrasi publik (BR-13).
 
@@ -115,4 +112,4 @@ Pembagian vertikal (migration → model → controller → view → test) sesuai
 
 ## Lisensi
 
-Proyek tugas besar akademik. Data dan nama yang dipakai bersifat fiktif.
+Proyek tugas besar (UAS) mata kuliah "Pengembangan Aplikasi Web"

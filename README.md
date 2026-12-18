@@ -1,115 +1,54 @@
-# YAKUSA — Yakin Kas Selalu Aman (https://kashimatif.my.id/login)
+# YAKUSA — Yakin Kas Selalu Aman
 
-**YAKUSA** (Yakin Kas Selalu Aman) adalah aplikasi web pencatatan keuangan organisasi mahasiswa (studi kasus **HIMATIF**, seluruh data fiktif). Mencatat pemasukan dan pengeluaran, melampirkan bukti, memverifikasi transaksi, menghitung saldo otomatis, serta menyajikan grafik dan laporan.
+**YAKUSA (Yakin Kas Selalu Aman)** adalah aplikasi web Sistem Keuangan Organisasi untuk studi kasus **HIMATIF** *(seluruh data pada aplikasi bersifat fiktif)*. Aplikasi ini mendukung pencatatan pemasukan dan pengeluaran, unggah bukti transaksi, verifikasi oleh pihak berwenang, perhitungan saldo otomatis, grafik & laporan (CSV/PDF), serta jejak audit perubahan.
 
-## Prinsip utama
+- **URL Aplikasi:** https://kashimatif.my.id/login
+- **Repository:** https://github.com/gggilangrizkyyy/SistemKeuanganOrganisasi_PAW
+- **Mata Kuliah:** Pengembangan Aplikasi Web — Kelompok 5 (B5), Jurusan Informatika, Fakultas Sains dan Teknologi, UIN Sunan Gunung Djati Bandung (2026)
 
-1. **Saldo hanya dihitung dari transaksi terverifikasi** yang tidak di-soft-delete.
-2. Setiap perubahan pada transaksi terverifikasi tercatat di **audit trail**.
-3. Dua role: **Bendahara** (pencatat) dan **Ketua/Pengawas** (pemverifikasi dan pemantau).
+---
 
-## Stack
+## Prinsip Utama & Aturan Bisnis
 
-| Komponen | Versi / pilihan |
+1. **Pemisahan Peran:** **Bendahara** mencatat transaksi dan mengunggah bukti; **Ketua/Pengawas** memeriksa dan memverifikasi transaksi.
+2. **Saldo dari Transaksi Sah:** Dihitung terpusat oleh `BalanceService` **hanya dari transaksi berstatus Terverifikasi** (tidak termasuk *Draft*, *Menunggu Verifikasi*, *Ditolak*, maupun *soft-delete*).
+3. **Alur Status & Kunci:** Transaksi baru berstatus *Draft*; pengajuan wajib memiliki minimal 1 bukti; status *Menunggu Verifikasi* terkunci; perubahan/penghapusan transaksi *Terverifikasi* wajib menyertakan alasan ($\ge 10$ karakter), mengembalikan status ke *Menunggu Verifikasi* (jika diubah), dan tercatat di audit log.
+4. **Keamanan Berlapis:** Hash *bcrypt*, pembatasan login (HTTP 429 setelah 5 gagal), CSRF (419), middleware peran & *Policy* (403), `PreventBackHistory`, serta penyimpanan bukti di **disk privat** (`storage/app/private/attachments/{id_transaksi}/`) dengan nama UUID acak.
+5. **Audit Trail Immutable:** `TransactionObserver` mencatat nilai lama & baru ke `transaction_audit_logs` (`JSONB`); tidak ada route ubah/hapus log.
+
+---
+
+## Teknologi yang Digunakan
+
+| Komponen | Teknologi / Keterangan |
 | --- | --- |
-| Bahasa | PHP 8.3+ |
-| Framework | Laravel 11/12 (monolit MVC, tanpa SPA/queue/WebSocket) |
-| Database | PostgreSQL 16 |
-| Tampilan | Blade + Bootstrap 5.3 + Bootstrap Icons + Chart.js 4 |
-| Ekspor PDF | `barryvdh/laravel-dompdf` (FR-12 opsional) |
+| Bahasa & Framework | PHP 8.4 (8.4.28 saat uji), Laravel 12 (12.75 saat uji; monolit MVC + Service, Policy, Observer) |
+| Database | PostgreSQL 16 (pengujian otomatis memakai SQLite in-memory) |
+| Frontend | Blade, Bootstrap 5.3, Bootstrap Icons, JavaScript (mode terang/gelap/otomatis) |
+| Grafik & Ekspor | Chart.js 4, `barryvdh/laravel-dompdf` (ekspor laporan CSV & PDF) |
 | Autentikasi | Laravel Breeze (registrasi publik dinonaktifkan) |
-| Deployment | Docker Compose + Caddy (HTTPS otomatis) di VPS Linux |
-| Zona waktu | Asia/Jakarta (WIB) |
+| Deployment | Docker Compose (`compose.yaml` & `compose.prod.yaml`), Caddy 2 (HTTPS otomatis) di VPS Ubuntu 26.04 |
+| Pengujian | PHPUnit, Laravel Pint, Puppeteer (Chrome), Playwright (Firefox), axe-core |
+| Zona Waktu | `Asia/Jakarta` (WIB) |
 
-## Struktur repository
+---
 
-```
+## Struktur Repository
+
+```text
 .
-├── src/                  # aplikasi Laravel (F1)
-├── database/             # artefak DB: ERD, dump skema, contoh query (F2)
-├── docker/               # Caddyfile & entrypoint (F1)
+├── src/                  # Aplikasi Laravel 12 (Controllers, Services, Policies, Views, Tests)
+├── database/             # Artefak DB: ERD, schema.sql, contoh query
+├── docker/               # Caddyfile (dev & prod) dan entrypoint container
 ├── docs/
-│   ├── deployment.md     # panduan deploy (F15)
-│   └── testing.md        # rencana & hasil uji (F14)
-├── .github/              # template Pull Request
-├── Dockerfile            # (F1)
-├── compose.yaml          # (F1)
+│   ├── deployment.md     # Panduan deployment VPS + HTTPS
+│   └── testing.md        # Rencana & hasil pengujian
+├── .github/              # Template Pull Request
+├── Dockerfile
+├── compose.yaml          # Konfigurasi Docker Compose (pengembangan)
+├── compose.prod.yaml     # Konfigurasi Docker Compose (produksi)
 ├── .env.example
-├── .gitignore
-├── PRD.md                # kebutuhan produk lengkap
-├── design.md             # design system UI
-├── checkpoint.md         # fase & to-do pengerjaan
+├── PRD.md                # Kebutuhan produk & aturan bisnis
+├── design.md             # Design system UI & aksesibilitas
+├── checkpoint.md         # Progres fase F0–F17 & to-do
 └── README.md
-```
-
-## Prasyarat
-
-- **Docker Desktop** + Docker Compose (jalur utama)
-- **Git**
-- Opsional untuk kerja tanpa Docker: PHP 8.3+, Composer, PostgreSQL 16
-
-## Menjalankan secara lokal
-
-Prasyarat: **Docker Desktop** aktif.
-
-```bash
-cp .env.example .env
-
-# Buat APP_KEY (salin hasilnya ke APP_KEY=... di .env):
-docker run --rm -v "$PWD/src:/app" -w /app composer:2 php artisan key:generate --show
-
-# Isi juga DB_PASSWORD di .env, lalu:
-docker compose up -d --build
-```
-
-Aplikasi: `http://localhost` · halaman login: `http://localhost/login`.
-Migrasi berjalan otomatis saat container `app` start (`RUN_MIGRATIONS=true`).
-
-Akun demo dibuat oleh seeder (`php artisan migrate:fresh --seed`); lihat `SEED_BENDAHARA_*` dan `SEED_KETUA_*` di `.env.example`.
-
-### Perintah harian
-
-```bash
-docker compose ps
-docker compose logs -f app
-docker compose exec app php artisan migrate
-docker compose exec app php artisan test
-docker compose exec app ./vendor/bin/pint
-```
-
-## Akun 
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Bendahara | `bendahara@himatif.test` | dari `SEED_BENDAHARA_PASSWORD` di `.env` |
-| Ketua/Pengawas | `ketua@himatif.test` | dari `SEED_KETUA_PASSWORD` di `.env` |
-
-Akun dibuat lewat seeder; tidak ada registrasi publik (BR-13).
-
-## Dokumentasi
-
-| Dokumen | Isi |
-| --- | --- |
-| [`PRD.md`](PRD.md) | Kebutuhan fungsional, aturan bisnis, rancangan data/endpoint, rencana uji |
-| [`design.md`](design.md) | Token warna, tipografi, komponen, layout responsif, aksesibilitas |
-| [`checkpoint.md`](checkpoint.md) | Fase F0–F17, to-do, matriks FR → fase → test |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Aturan branch, commit, PR, dan Definition of Done |
-| [`docs/deployment.md`](docs/deployment.md) | Langkah deploy VPS + HTTPS |
-| [`docs/testing.md`](docs/testing.md) | Rencana dan hasil pengujian |
-
-## Tim
-
-Pembagian vertikal (migration → model → controller → view → test) sesuai PRD 15.1; ganti nama di bawah dengan anggota sebenarnya.
-
-| Anggota | Peran | Fokus |
-| --- | --- | --- |
-| Anggota 1 | Koordinator & DevOps | Repo, Docker, Caddy, VPS, HTTPS, `docs/deployment.md` |
-| Anggota 2 | Auth, hak akses, layout | Breeze, `EnsureRole`, Policy, layout Bootstrap, dashboard |
-| Anggota 3 | Data & kategori | Migration roles/users/categories, seeder, ERD, CRUD kategori |
-| Anggota 4 | Transaksi | Migration transactions, pencatatan, filter/cari, alur status |
-| Anggota 5 | Bukti, verifikasi, audit | Upload aman, verifikasi, Observer & audit log |
-| Anggota 6 | Saldo, laporan, pengujian | `BalanceService`, grafik/laporan, feature test, `docs/testing.md` |
-
-## Lisensi
-
-Proyek tugas besar (UAS) mata kuliah "Pengembangan Aplikasi Web"
